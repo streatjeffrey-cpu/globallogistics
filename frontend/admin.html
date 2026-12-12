@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobalLogistics | Admin Dashboard</title>
+<style>
+:root {
+  --purple:#24105b;
+  --orange:#f28c18;
+  --light:#f5f6fa;
+  --white:#ffffff;
+  --text:#25233a;
+  --muted:#77778b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+}
+header{
+  background:var(--purple);
+  color:white;
+  padding:20px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{font-size:21px;font-weight:bold}
+.brand span{color:var(--orange)}
+header small{display:block;font-size:11px;margin-top:5px;color:#ddd}
+.container{max-width:1250px;margin:auto;padding:25px}
+.login{
+  max-width:400px;
+  margin:70px auto;
+  background:white;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 5px 25px #0001;
+}
+h2{color:var(--purple)}
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:7px;
+  margin:8px 0 15px;
+  font-size:14px;
+}
+button{
+  border:0;
+  background:var(--purple);
+  color:white;
+  padding:12px 17px;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:bold;
+}
+button.orange{background:var(--orange);color:#24105b}
+button:hover{opacity:.9}
+.dashboard{display:none}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin:25px 0;
+}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 2px 8px #00000008;
+}
+.card small{color:var(--muted)}
+.card h2{font-size:27px;margin:12px 0}
+.section{
+  background:white;
+  padding:22px;
+  border-radius:10px;
+  margin-bottom:22px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+}
+th,td{
+  padding:13px;
+  border-bottom:1px solid #eee;
+  text-align:left;
+  font-size:13px;
+}
+th{color:var(--purple)}
+.table-wrap{overflow-x:auto}
+.status{color:#a65b00;font-weight:bold}
+.message{font-size:13px;margin-top:10px;color:#b00020}
+.logout{background:var(--orange);color:var(--purple)}
+@media(max-width:750px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+  .container{padding:15px}
+  header{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    GLOBAL<span>LOGISTICS</span>
+    <small>Worldwide Shipping Solutions</small>
+  </div>
+  <button class="logout" id="logoutBtn" style="display:none" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+  <div class="login" id="loginPanel">
+    <h2>Administrator Login</h2>
+    <p>Secure access to GlobalLogistics operations.</p>
+
+    <form id="loginForm">
+      <label>Email address</label>
+      <input type="email" id="email" required placeholder="Admin email">
+
+      <label>Password</label>
+      <input type="password" id="password" required placeholder="Password">
+
+      <button type="submit" style="width:100%">Sign In</button>
+      <div class="message" id="loginMessage"></div>
+    </form>
+  </div>
+
+  <div class="dashboard" id="dashboard">
+    <h1>Operations Dashboard</h1>
+    <p>Moving Your World Forward.</p>
+
+    <div class="stats">
+      <div class="card"><small>Total Shipments</small><h2 id="total">—</h2></div>
+      <div class="card"><small>In Transit</small><h2 id="transit">—</h2></div>
+      <div class="card"><small>Delivered</small><h2 id="delivered">—</h2></div>
+      <div class="card"><small>Exceptions</small><h2 id="exceptions">—</h2></div>
+    </div>
+
+    <div class="section">
+      <h2>Create New Shipment</h2>
+      <form id="shipmentForm">
+        <div class="grid">
+          <div>
+            <label>Sender Name</label>
+            <input name="sender_name" required>
+          </div>
+          <div>
+            <label>Recipient Name</label>
+            <input name="recipient_name" required>
+          </div>
+          <div>
+            <label>Sender Contact</label>
+            <input name="sender_contact">
+          </div>
+          <div>
+            <label>Recipient Contact</label>
+            <input name="recipient_contact">
+          </div>
+          <div>
+            <label>Origin</label>
+            <input name="origin" required>
+          </div>
+          <div>
+            <label>Destination</label>
+            <input name="destination" required>
+          </div>
+          <div>
+            <label>Estimated Delivery</label>
+            <input type="datetime-local" name="eta">
+          </div>
+        </div>
+        <button class="orange" type="submit">Create Shipment</button>
+        <p id="createMessage" class="message"></p>
+      </form>
+    </div>
+
+    <div class="section">
+      <h2>Shipment Management</h2>
+      <button onclick="loadShipments()">Refresh Shipments</button>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tracking Code</th>
+              <th>Recipient</th>
+              <th>Destination</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="shipmentRows">
+            <tr><td colspan="4">Sign in to load shipments.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Update Shipment Status</h2>
+      <form id="statusForm">
+        <label>Tracking Code</label>
+        <input name="tracking_code" required>
+        <label>New Status</label>
+        <select name="status" required>
+          <option value="created">Created</option>
+          <option value="picked_up">Picked Up</option>
+          <option value="in_transit">In Transit</option>
+          <option value="out_for_delivery">Out for Delivery</option>
+          <option value="delivered">Delivered</option>
+          <option value="exception">Exception</option>
+        </select>
+        <button type="submit">Update Status</button>
+        <p id="statusMessage" class="message"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = "https://globallogistics-2.onrender.com";
+let token = sessionStorage.getItem("gl_admin_token");
+
+function showDashboard(){
+  document.getElementById("loginPanel").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+  document.getElementById("logoutBtn").style.display="inline-block";
+  loadShipments();
+}
+
+function logout(){
+  sessionStorage.removeItem("gl_admin_token");
+  token=null;
+  location.reload();
+}
+
+async function api(path,options={}){
+  const response=await fetch(API+path,{
+    ...options,
+    headers:{
+      "Content-Type":"application/json",
+      "Authorization":"Bearer "+token,
+      ...(options.headers||{})
+    }
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.detail||"Request failed");
+  return data;
+}
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const message=document.getElementById("loginMessage");
+  message.textContent="Signing in...";
+  try{
+    const result=await api("/api/auth/login",{
+      method:"POST",
+      body:JSON.stringify({
+        email:document.getElementById("email").value,
+        password:document.getElementById("password").value
+      })
+    });
+    if(result.role!=="superadmin"){
+      throw new Error("Owner access required.");
+    }
+    token=result.access_token;
+    sessionStorage.setItem("gl_admin_token",token);
+    showDashboard();
+  }catch(error){
+    message.textContent=error.message;
+  }
+});
+
+async function loadShipments(){
+  try{
+    const data=await api("/api/admin/shipments");
+    const shipments=Array.isArray(data)?data:(data.items||[]);
+    document.getElementById("total").textContent=shipments.length;
+    document.getElementById("transit").textContent=shipments.filter(s=>s.status==="in_transit").length;
+    document.getElementById("delivered").textContent=shipments.filter(s=>s.status==="delivered").length;
+    document.getElementById("exceptions").textContent=shipments.filter(s=>s.status==="exception").length;
+
+    const rows=document.getElementById("shipmentRows");
+    rows.innerHTML="";
+    if(!shipments.length){
+      rows.innerHTML="<tr><td colspan='4'>No shipments found.</td></tr>";
+      return;
+    }
+    shipments.forEach(s=>{
+      const tr=document.createElement("tr");
+      [s.tracking_code,s.recipient_name,s.destination,s.status].forEach(value=>{
+        const td=document.createElement("td");
+        td.textContent=value||"—";
+        tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    });
+  }catch(error){
+    document.getElementById("shipmentRows").innerHTML=
+      "<tr><td colspan='4'>"+escapeHtml(error.message)+"</td></tr>";
+  }
+}
+
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+document.getElementById("shipmentForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const message=document.getElementById("createMessage");
+  const values=Object.fromEntries(new FormData(e.target).entries());
+  if(values.eta) values.eta=new Date(values.eta).toISOString();
+  else delete values.eta;
+  try{
+    const result=await api("/api/admin/shipments",{
+      method:"POST",
+      body:JSON.stringify(values)
+    });
+    message.textContent="Shipment created. Tracking code: "+result.tracking_code;
+    e.target.reset();
+    loadShipments();
+  }catch(error){
+    message.textContent=error.message;
+  }
+});
+
+document.getElementById("statusForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const values=Object.fromEntries(new FormData(e.target).entries());
+  const message=document.getElementById("statusMessage");
+  try{
+    const shipments=await api("/api/admin/shipments");
+    const list=Array.isArray(shipments)?shipments:(shipments.items||[]);
+    const shipment=list.find(s=>s.tracking_code===values.tracking_code.trim());
+    if(!shipment) throw new Error("Tracking code not found.");
+    await api("/api/admin/shipments/"+shipment.id+"/status",{
+      method:"PATCH",
+      body:JSON.stringify({status:values.status})
+    });
+    message.textContent="Shipment status updated.";
+    loadShipments();
+  }catch(error){
+    message.textContent=error.message;
+  }
+});
+
+if(token) showDashboard();
+</script>
+</body>
+</html>
