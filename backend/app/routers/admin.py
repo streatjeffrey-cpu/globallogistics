@@ -13,7 +13,10 @@ from ..security import get_current_user, hash_password, require_role
 from ..tracking_codes import generate_tracking_code
 from ..ws import manager
 
-router = APIRouter(prefix="/api/admin", dependencies=[Depends(get_current_user)])
+router = APIRouter(
+    prefix="/api/admin",
+    dependencies=[Depends(require_role(Role.superadmin))]
+)
 
 
 @router.get("/shipments", response_model=list[ShipmentOut])
