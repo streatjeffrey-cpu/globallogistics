@@ -1,0 +1,8 @@
+.gitignore
+venv/
+   .env
+   node_modules/
+   __pycache__/
+   dist/
+   *.pyc
+   .DS_Store
