@@ -1,8 +1,10 @@
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
-from .routers import admin, auth, tracking
-from .ws import manager
+from .config import settings
+from .routers import admin, auth, tracking, ws
+
 
 app = FastAPI(
     title="GlobalLogistics API",
@@ -11,38 +13,34 @@ app = FastAPI(
 )
 
 
-# REGISTER API ROUTERS
+# CORS CONFIGURATION
+allowed_origins = [
+    origin.strip()
+    for origin in settings.cors_origins.split(",")
+    if origin.strip()
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# API ROUTERS
 app.include_router(auth.router)
 app.include_router(admin.router)
 app.include_router(tracking.router)
+app.include_router(ws.router)
 
 
+# HOME ENDPOINT
 @app.get("/")
 async def home():
     return {
         "status": "Server is running",
         "application": "GlobalLogistics",
+        "version": "1.0.0",
     }
-
-
-# LIVE TRACKING WEBSOCKET
-@app.websocket("/ws/{room}")
-async def websocket_endpoint(
-    websocket: WebSocket,
-    room: str,
-):
-    await websocket.accept()
-    manager.join(room, websocket)
-
-    try:
-        while True:
-            data = await websocket.receive_json()
-            await manager.broadcast(room, data)
-
-    except WebSocketDisconnect:
-        manager.leave(room, websocket)
-
-    except Exception:
-        manager.leave(room, websocket)
-        raise
-
