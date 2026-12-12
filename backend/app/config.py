@@ -1,19 +1,36 @@
-from pydantic_settings import BaseSettings
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
 
 class Settings(BaseSettings):
-    database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5432/livetrack"
-    secret_key: str = "CHANGE_ME"
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    # DATABASE
+    database_url: str
+
+    # SECURITY
+    secret_key: str = Field(min_length=32)
     access_token_expire_minutes: int = 480
+
+    # FRONTEND
     cors_origins: str = "http://localhost:5173"
-    admin_email: str = "admin@livetrack.local"
-    admin_password: str = "ChangeMe123!"
+
+    # OWNER ACCOUNT
+    admin_email: str
+    admin_password: str = Field(min_length=12)
+
+    # EMAIL NOTIFICATIONS
     smtp_host: str = ""
     smtp_port: int = 587
     smtp_user: str = ""
     smtp_pass: str = ""
-    smtp_from: str = "noreply@livetrack.local"
+    smtp_from: str = "noreply@globallogistics.com"
 
-    class Config:
-        env_file = ".env"
 
 settings = Settings()
