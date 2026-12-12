@@ -1,6 +1,5 @@
 from datetime import datetime, timedelta, timezone
 import bcrypt
-
 import jwt
 
 from fastapi import Depends, HTTPException, status
