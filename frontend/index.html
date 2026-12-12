@@ -1,369 +1,999 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Global Logistics - Reliable international shipping, freight and delivery solutions.">
-    <title>Global Logistics | Worldwide Shipping Solutions</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Global Logistics provides international air freight, sea freight, road transportation and cargo solutions.">
+<meta name="theme-color" content="#071b36">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<title>Global Logistics | Worldwide Shipping Solutions</title>
 
-        body {
-            font-family: Arial, sans-serif;
-            color: #17243b;
-            line-height: 1.6;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        header {
-            background: #071b36;
-            color: white;
-            padding: 20px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
+<style>
+:root {
+    --navy: #071b36;
+    --navy-light: #102b4d;
+    --gold: #d5ad55;
+    --white: #ffffff;
+    --muted: #697586;
+    --light: #f4f6f9;
+    --border: #e5e9ef;
+}
 
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: #d5ad55;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 22px;
-            font-size: 14px;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        nav a:hover {
-            color: #d5ad55;
-        }
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+    line-height: 1.7;
+}
 
-        .hero {
-            min-height: 550px;
-            padding: 100px 7%;
-            display: flex;
-            align-items: center;
-            color: white;
-            background:
-            linear-gradient(90deg, rgba(4,20,43,.95), rgba(4,20,43,.45)),
-            url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=1800')
-            center/cover;
-        }
+a {
+    text-decoration: none;
+}
 
-        .hero-content {
-            max-width: 650px;
-        }
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: auto;
+}
 
-        .hero h1 {
-            font-size: clamp(38px, 6vw, 65px);
-            line-height: 1.15;
-            margin-bottom: 20px;
-        }
+/* HEADER */
 
-        .hero p {
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
+header {
+    background: var(--navy);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,.12);
+}
 
-        .btn {
-            display: inline-block;
-            padding: 14px 27px;
-            background: #d5ad55;
-            color: #071b36;
-            text-decoration: none;
-            border-radius: 4px;
-            font-weight: bold;
-            border: none;
-            cursor: pointer;
-        }
+.header-inner {
+    min-height: 84px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
 
-        .btn:hover {
-            background: #edc875;
-        }
+.logo {
+    color: var(--gold);
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
 
-        section {
-            padding: 75px 7%;
-        }
+.logo small {
+    display: block;
+    color: white;
+    font-size: 9px;
+    letter-spacing: 4px;
+    font-weight: 500;
+}
 
-        .section-title {
-            text-align: center;
-            margin-bottom: 40px;
-        }
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
 
-        .section-title h2 {
-            font-size: 34px;
-            color: #071b36;
-        }
+nav a {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
 
-        .section-title p {
-            color: #667085;
-        }
+nav a:hover {
+    color: var(--gold);
+}
 
-        .services {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-        }
+.nav-quote {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 11px 19px;
+    border-radius: 4px;
+}
 
-        .service-card {
-            padding: 30px;
-            background: #f5f7fa;
-            border-radius: 8px;
-            border-bottom: 4px solid #d5ad55;
-        }
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid #53647a;
+    color: white;
+    padding: 8px 12px;
+    font-size: 22px;
+    cursor: pointer;
+}
 
-        .service-card h3 {
-            margin: 15px 0;
-            color: #071b36;
-        }
+/* HERO */
 
-        .service-icon {
-            font-size: 38px;
-        }
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+    linear-gradient(90deg, rgba(4,18,39,.96), rgba(4,18,39,.65), rgba(4,18,39,.2)),
+    url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=2000')
+    center/cover no-repeat;
+}
 
-        .about {
-            background: #f5f7fa;
-            text-align: center;
-        }
+.hero-content {
+    max-width: 740px;
+    padding: 100px 0;
+}
 
-        .about-content {
-            max-width: 800px;
-            margin: auto;
-        }
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
 
-        .tracking {
-            background: #071b36;
-            color: white;
-            text-align: center;
-        }
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.12;
+    margin-bottom: 25px;
+}
 
-        .tracking h2 {
-            font-size: 34px;
-            margin-bottom: 15px;
-        }
+.hero h1 span {
+    color: var(--gold);
+}
 
-        .tracking form {
-            display: flex;
-            max-width: 600px;
-            margin: 30px auto 0;
-            gap: 10px;
-        }
+.hero p {
+    color: #e2e8f0;
+    font-size: 17px;
+    max-width: 590px;
+    margin-bottom: 35px;
+}
 
-        input, textarea {
-            padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            width: 100%;
-            font-size: 15px;
-        }
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
 
-        .tracking input {
-            flex: 1;
-        }
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 800;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    transition: .3s;
+}
 
-        .contact-form {
-            max-width: 600px;
-            margin: auto;
-            display: grid;
-            gap: 15px;
-        }
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+}
 
-        textarea {
-            min-height: 120px;
-        }
+.btn-gold:hover {
+    background: #edc875;
+    transform: translateY(-2px);
+}
 
-        footer {
-            background: #041225;
-            color: white;
-            padding: 35px 7%;
-            text-align: center;
-        }
+.btn-outline {
+    color: white;
+    background: transparent;
+}
 
-        footer span {
-            color: #d5ad55;
-        }
+.btn-outline:hover {
+    background: white;
+    color: var(--navy);
+}
 
-        @media(max-width: 700px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
+/* INTRO STRIP */
 
-            nav {
-                text-align: center;
-            }
+.intro-strip {
+    background: var(--gold);
+    padding: 24px 0;
+}
 
-            nav a {
-                display: inline-block;
-                margin: 5px;
-            }
+.strip-inner {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
 
-            .hero {
-                padding: 75px 7%;
-            }
+.strip-item {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--navy);
+}
 
-            .tracking form {
-                flex-direction: column;
-            }
-        }
-    </style>
+/* GENERAL SECTIONS */
+
+section {
+    padding: 90px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 48px;
+}
+
+.section-heading .eyebrow {
+    color: #ad8333;
+}
+
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(29px, 4vw, 42px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--light);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-image {
+    min-height: 390px;
+    border-radius: 10px;
+    background:
+    url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200')
+    center/cover;
+}
+
+.about-text h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 37px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    padding: 30px 23px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(7,27,54,.10);
+    border-color: var(--gold);
+}
+
+.service-icon {
+    font-size: 36px;
+    margin-bottom: 17px;
+}
+
+.service-card h3 {
+    font-family: 'Manrope', sans-serif;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.service-card p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* TRACKING */
+
+.tracking {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+}
+
+.tracking .section-heading h2 {
+    color: white;
+}
+
+.tracking .section-heading p {
+    color: #bdc8d8;
+}
+
+.tracking-box {
+    background: white;
+    max-width: 720px;
+    padding: 30px;
+    margin: auto;
+    border-radius: 9px;
+}
+
+.tracking-form {
+    display: flex;
+    gap: 12px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dce2e9;
+    border-radius: 5px;
+    font: inherit;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--gold);
+}
+
+.tracking-form input {
+    flex: 1;
+}
+
+.tracking-form button {
+    white-space: nowrap;
+}
+
+.result {
+    color: var(--navy);
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* PROCESS */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.process-card {
+    padding: 25px;
+}
+
+.process-number {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.process-card h3 {
+    margin-bottom: 10px;
+}
+
+.process-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--light);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 55px;
+}
+
+.contact-info h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.contact-info p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.contact-form {
+    background: white;
+    padding: 30px;
+    border-radius: 9px;
+    display: grid;
+    gap: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.04);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.contact-form button {
+    justify-self: start;
+}
+
+.form-result {
+    font-size: 14px;
+    color: var(--navy);
+}
+
+/* FOOTER */
+
+footer {
+    background: #041225;
+    color: white;
+    padding: 55px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 35px;
+}
+
+footer h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+footer p, footer a {
+    color: #b9c4d2;
+    font-size: 14px;
+}
+
+footer a {
+    display: block;
+    margin: 8px 0;
+}
+
+footer a:hover {
+    color: var(--gold);
+}
+
+.copyright {
+    border-top: 1px solid #25364b;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #aeb9c8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        gap: 15px;
+    }
+}
+
+@media(max-width: 700px) {
+    .container {
+        width: 90%;
+    }
+
+    .header-inner {
+        min-height: 75px;
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 0 20px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        padding: 9px 0;
+    }
+
+    .hero {
+        min-height: 530px;
+    }
+
+    .hero-content {
+        padding: 75px 0;
+    }
+
+    .about-grid,
+    .contact-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image {
+        min-height: 280px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tracking-form {
+        flex-direction: column;
+    }
+
+    .tracking-box {
+        padding: 20px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">GLOBAL LOGISTICS</div>
+    <div class="container header-inner">
+        <a href="#home" class="logo">
+            GLOBAL LOGISTICS
+            <small>WORLDWIDE SHIPPING SOLUTIONS</small>
+        </a>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#tracking">Track Shipment</a>
-        <a href="#contact">Contact</a>
-    </nav>
+        <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="mainNav">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#tracking">Track Shipment</a>
+            <a href="#contact">Contact</a>
+            <a href="#contact" class="nav-quote">Get a Quote</a>
+        </nav>
+    </div>
 </header>
 
+<main>
+
 <section class="hero" id="home">
-    <div class="hero-content">
-        <h1>Moving Your World Forward</h1>
+    <div class="container">
+        <div class="hero-content">
+            <div class="eyebrow">Your Global Logistics Partner</div>
 
-        <p>
-            Reliable global shipping and logistics solutions.
-            Connecting businesses and people through secure,
-            efficient and worldwide transportation.
-        </p>
+            <h1>Moving Your World <span>Forward.</span></h1>
 
-        <a href="#services" class="btn">Explore Our Services</a>
-        <a href="#contact" class="btn">Get a Quote</a>
-    </div>
+            <p>
+                Connecting businesses and people through dependable
+                international freight, transportation and cargo
+                management solutions.
+            </p>
+
+            <div class="buttons">
+                <a href="#services" class="btn btn-gold">
+                    Explore Our Services
+                </a>
+
+                <a href="#tracking" class="btn btn-outline">
+                    Track Your Shipment
+                </a>
+            </div>
+        </div>
+    </div>
 </section>
 
-<section id="about" class="about">
-    <div class="about-content">
-        <div class="section-title">
-            <h2>About Global Logistics</h2>
-        </div>
+<div class="intro-strip">
+    <div class="container strip-inner">
+        <div class="strip-item">✈ Air Freight</div>
+        <div class="strip-item">🚢 Sea Freight</div>
+        <div class="strip-item">🚛 Road Transport</div>
+        <div class="strip-item">📦 Cargo Solutions</div>
+    </div>
+</div>
 
-        <p>
-            Global Logistics is committed to providing dependable
-            shipping and transportation solutions. Our goal is to
-            simplify international logistics through efficient
-            freight management and reliable customer service.
-        </p>
-    </div>
+<section class="about" id="about">
+    <div class="container about-grid">
+
+        <div class="about-image"
+        role="img" aria-label="Modern logistics warehouse"></div>
+
+        <div class="about-text">
+            <div class="eyebrow">About Our Company</div>
+
+            <h2>Delivering More Than Just Cargo.</h2>
+
+            <p>
+                Global Logistics is committed to providing dependable
+                shipping and transportation solutions for businesses
+                and individuals.
+            </p>
+
+            <p>
+                Our focus is on simplifying international logistics
+                through organized freight management, professional
+                cargo coordination and customer-focused service.
+            </p>
+
+            <a href="#contact" class="btn btn-gold">
+                Contact Our Team
+            </a>
+        </div>
+
+    </div>
 </section>
 
 <section id="services">
-    <div class="section-title">
-        <h2>Our Shipping Services</h2>
-        <p>Flexible transportation solutions for your business.</p>
-    </div>
+    <div class="container">
 
-    <div class="services">
+        <div class="section-heading">
+            <div class="eyebrow">What We Do</div>
+            <h2>Our Shipping Services</h2>
+            <p>
+                Transportation and freight solutions designed
+                to support your shipping requirements.
+            </p>
+        </div>
 
-        <div class="service-card">
-            <div class="service-icon">✈️</div>
-            <h3>Air Freight</h3>
-            <p>Fast and reliable air cargo transportation
-            for international shipments.</p>
-        </div>
+        <div class="services-grid">
 
-        <div class="service-card">
-            <div class="service-icon">🚢</div>
-            <h3>Sea Freight</h3>
-            <p>Cost-effective ocean freight solutions
-            for large and commercial cargo.</p>
-        </div>
+            <article class="service-card">
+                <div class="service-icon">✈️</div>
+                <h3>Air Freight</h3>
+                <p>
+                    International air cargo transportation
+                    for time-sensitive shipments.
+                </p>
+            </article>
 
-        <div class="service-card">
-            <div class="service-icon">🚛</div>
-            <h3>Road Transport</h3>
-            <p>Dependable ground transportation
-            and cargo distribution.</p>
-        </div>
+            <article class="service-card">
+                <div class="service-icon">🚢</div>
+                <h3>Sea Freight</h3>
+                <p>
+                    Ocean freight solutions for commercial
+                    cargo and larger shipments.
+                </p>
+            </article>
 
-        <div class="service-card">
-            <div class="service-icon">📦</div>
-            <h3>Cargo Handling</h3>
-            <p>Professional cargo handling and
-            shipment coordination.</p>
-        </div>
+            <article class="service-card">
+                <div class="service-icon">🚛</div>
+                <h3>Road Transport</h3>
+                <p>
+                    Ground transportation and cargo
+                    distribution solutions.
+                </p>
+            </article>
 
-    </div>
+            <article class="service-card">
+                <div class="service-icon">📦</div>
+                <h3>Cargo Handling</h3>
+                <p>
+                    Cargo coordination and shipment
+                    handling services.
+                </p>
+            </article>
+
+        </div>
+    </div>
 </section>
 
-<section id="tracking" class="tracking">
-    <h2>Track Your Shipment</h2>
+<section class="tracking" id="tracking">
+    <div class="container">
 
-    <p>Enter your tracking number to check your shipment.</p>
+        <div class="section-heading">
+            <div class="eyebrow">Shipment Information</div>
+            <h2>Track Your Shipment</h2>
+            <p>
+                Enter your shipment reference number
+                to request the latest tracking information.
+            </p>
+        </div>
 
-    <form id="trackingForm">
-        <input
-            type="text"
-            id="trackingNumber"
-            placeholder="Enter tracking number"
-            required
-        >
+        <div class="tracking-box">
+            <form class="tracking-form" id="trackingForm">
 
-        <button type="submit" class="btn">Track Now</button>
-    </form>
+                <input
+                    type="text"
+                    id="trackingNumber"
+                    placeholder="Enter tracking number"
+                    aria-label="Tracking number"
+                    required
+                >
 
-    <p id="trackingResult" style="margin-top:20px;"></p>
+                <button type="submit" class="btn btn-gold">
+                    Track Shipment
+                </button>
+
+            </form>
+
+            <div class="result" id="trackingResult"
+            aria-live="polite"></div>
+        </div>
+
+    </div>
 </section>
 
-<section id="contact">
-    <div class="section-title">
-        <h2>Contact Us</h2>
-        <p>Have questions? Our team is ready to assist you.</p>
-    </div>
+<section id="process">
+    <div class="container">
 
-    <form class="contact-form" id="contactForm">
+        <div class="section-heading">
+            <div class="eyebrow">How It Works</div>
+            <h2>Simple Shipping Process</h2>
+            <p>
+                A straightforward approach to organizing
+                your transportation requirements.
+            </p>
+        </div>
 
-        <input type="text" placeholder="Your full name" required>
+        <div class="process-grid">
 
-        <input type="email" placeholder="Your email address" required>
+            <div class="process-card">
+                <div class="process-number">01</div>
+                <h3>Request a Quote</h3>
+                <p>
+                    Share your shipment details and
+                    transportation requirements.
+                </p>
+            </div>
 
-        <input type="text" placeholder="Subject" required>
+            <div class="process-card">
+                <div class="process-number">02</div>
+                <h3>Shipment Coordination</h3>
+                <p>
+                    Coordinate the shipping arrangements
+                    and relevant cargo documentation.
+                </p>
+            </div>
 
-        <textarea placeholder="Your message" required></textarea>
+            <div class="process-card">
+                <div class="process-number">03</div>
+                <h3>Track Your Cargo</h3>
+                <p>
+                    Use your shipment reference to
+                    request delivery progress updates.
+                </p>
+            </div>
 
-        <button type="submit" class="btn">Send Message</button>
-
-    </form>
-
-    <p id="contactResult" style="text-align:center;margin-top:15px;"></p>
+        </div>
+    </div>
 </section>
+
+<section class="contact" id="contact">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">Get In Touch</div>
+            <h2>Let's Move Your Business Forward</h2>
+            <p>
+                Contact our team for shipping enquiries
+                and quotation requests.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-info">
+                <h3>How Can We Help?</h3>
+
+                <p>
+                    Whether you need freight transportation,
+                    cargo coordination or shipping information,
+                    send us your enquiry.
+                </p>
+
+                <p><strong>GLOBAL LOGISTICS</strong></p>
+                <p>Worldwide Shipping Solutions</p>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+
+                <input type="text" id="customerName"
+                placeholder="Your full name" required>
+
+                <input type="email" id="customerEmail"
+                placeholder="Your email address" required>
+
+                <input type="text" id="subject"
+                placeholder="Subject" required>
+
+                <textarea id="message"
+                placeholder="How can we help you?" required></textarea>
+
+                <button type="submit" class="btn btn-gold">
+                    Send Enquiry
+                </button>
+
+                <div class="form-result" id="contactResult"
+                aria-live="polite"></div>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+</main>
 
 <footer>
-    <h3><span>GLOBAL LOGISTICS</span></h3>
+    <div class="container">
 
-    <p>Connecting the World Through Reliable Shipping.</p>
+        <div class="footer-grid">
 
-    <p>&copy; 2026 Global Logistics. All Rights Reserved.</p>
+            <div>
+                <h3>GLOBAL LOGISTICS</h3>
+                <p>
+                    Connecting the world through organized
+                    freight management and dependable
+                    transportation solutions.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#tracking">Track Shipment</a>
+            </div>
+
+            <div>
+                <h3>Our Services</h3>
+                <a href="#services">Air Freight</a>
+                <a href="#services">Sea Freight</a>
+                <a href="#services">Road Transport</a>
+                <a href="#services">Cargo Handling</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 Global Logistics. All Rights Reserved.
+        </div>
+
+    </div>
 </footer>
 
 <script>
-    document.getElementById("trackingForm").addEventListener("submit", function(e) {
-        e.preventDefault();
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
 
-        document.getElementById("trackingResult").textContent =
-            "Tracking system is being connected. Please check back soon.";
-    });
+menuToggle.addEventListener("click", function() {
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+});
 
-    document.getElementById("contactForm").addEventListener("submit", function(e) {
-        e.preventDefault();
+mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+    });
+});
 
-        document.getElementById("contactResult").textContent =
-            "Thank you! The contact system will be connected soon.";
-    });
+// Tracking requires a backend API.
+// Expected endpoint: GET /api/track?number=TRACKING_NUMBER
+document.getElementById("trackingForm").addEventListener("submit",
+async function(e) {
+    e.preventDefault();
+
+    const number = document.getElementById("trackingNumber").value.trim();
+    const result = document.getElementById("trackingResult");
+
+    if (!number) return;
+
+    result.textContent = "Checking shipment information...";
+
+    try {
+        const response = await fetch(
+            "/api/track?number=" + encodeURIComponent(number)
+        );
+
+        if (!response.ok) {
+            throw new Error("Tracking service is not available yet.");
+        }
+
+        const data = await response.json();
+
+        result.textContent = data.message ||
+            ("Shipment status: " + (data.status || "Information received"));
+
+    } catch (error) {
+        result.textContent =
+            "Tracking service is awaiting backend connection. Please try again later.";
+    }
+});
+
+// Contact requires a backend API.
+// Expected endpoint: POST /api/contact
+document.getElementById("contactForm").addEventListener("submit",
+async function(e) {
+    e.preventDefault();
+
+    const result = document.getElementById("contactResult");
+
+    const payload = {
+        name: document.getElementById("customerName").value.trim(),
+        email: document.getElementById("customerEmail").value.trim(),
+        subject: document.getElementById("subject").value.trim(),
+        message: document.getElementById("message").value.trim()
+    };
+
+    result.textContent = "Sending enquiry...";
+
+    try {
+        const response = await fetch("/api/contact", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+            throw new Error("Contact service is not available yet.");
+        }
+
+        result.textContent = "Your enquiry has been submitted.";
+
+        document.getElementById("contactForm").reset();
+
+    } catch (error) {
+        result.textContent =
+            "The contact service is awaiting backend connection. Please try again later.";
+    }
+});
 </script>
 
 </body>
