@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Global Logistics - Reliable international shipping, freight and delivery solutions.">
+    <title>Global Logistics | Worldwide Shipping Solutions</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #17243b;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #071b36;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #d5ad55;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #d5ad55;
+        }
+
+        .hero {
+            min-height: 550px;
+            padding: 100px 7%;
+            display: flex;
+            align-items: center;
+            color: white;
+            background:
+            linear-gradient(90deg, rgba(4,20,43,.95), rgba(4,20,43,.45)),
+            url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=1800')
+            center/cover;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 27px;
+            background: #d5ad55;
+            color: #071b36;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #edc875;
+        }
+
+        section {
+            padding: 75px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+            color: #071b36;
+        }
+
+        .section-title p {
+            color: #667085;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            padding: 30px;
+            background: #f5f7fa;
+            border-radius: 8px;
+            border-bottom: 4px solid #d5ad55;
+        }
+
+        .service-card h3 {
+            margin: 15px 0;
+            color: #071b36;
+        }
+
+        .service-icon {
+            font-size: 38px;
+        }
+
+        .about {
+            background: #f5f7fa;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .tracking {
+            background: #071b36;
+            color: white;
+            text-align: center;
+        }
+
+        .tracking h2 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .tracking form {
+            display: flex;
+            max-width: 600px;
+            margin: 30px auto 0;
+            gap: 10px;
+        }
+
+        input, textarea {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 15px;
+        }
+
+        .tracking input {
+            flex: 1;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: auto;
+            display: grid;
+            gap: 15px;
+        }
+
+        textarea {
+            min-height: 120px;
+        }
+
+        footer {
+            background: #041225;
+            color: white;
+            padding: 35px 7%;
+            text-align: center;
+        }
+
+        footer span {
+            color: #d5ad55;
+        }
+
+        @media(max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .hero {
+                padding: 75px 7%;
+            }
+
+            .tracking form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GLOBAL LOGISTICS</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#tracking">Track Shipment</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Moving Your World Forward</h1>
+
+        <p>
+            Reliable global shipping and logistics solutions.
+            Connecting businesses and people through secure,
+            efficient and worldwide transportation.
+        </p>
+
+        <a href="#services" class="btn">Explore Our Services</a>
+        <a href="#contact" class="btn">Get a Quote</a>
+    </div>
+</section>
+
+<section id="about" class="about">
+    <div class="about-content">
+        <div class="section-title">
+            <h2>About Global Logistics</h2>
+        </div>
+
+        <p>
+            Global Logistics is committed to providing dependable
+            shipping and transportation solutions. Our goal is to
+            simplify international logistics through efficient
+            freight management and reliable customer service.
+        </p>
+    </div>
+</section>
+
+<section id="services">
+    <div class="section-title">
+        <h2>Our Shipping Services</h2>
+        <p>Flexible transportation solutions for your business.</p>
+    </div>
+
+    <div class="services">
+
+        <div class="service-card">
+            <div class="service-icon">✈️</div>
+            <h3>Air Freight</h3>
+            <p>Fast and reliable air cargo transportation
+            for international shipments.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🚢</div>
+            <h3>Sea Freight</h3>
+            <p>Cost-effective ocean freight solutions
+            for large and commercial cargo.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🚛</div>
+            <h3>Road Transport</h3>
+            <p>Dependable ground transportation
+            and cargo distribution.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📦</div>
+            <h3>Cargo Handling</h3>
+            <p>Professional cargo handling and
+            shipment coordination.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="tracking" class="tracking">
+    <h2>Track Your Shipment</h2>
+
+    <p>Enter your tracking number to check your shipment.</p>
+
+    <form id="trackingForm">
+        <input
+            type="text"
+            id="trackingNumber"
+            placeholder="Enter tracking number"
+            required
+        >
+
+        <button type="submit" class="btn">Track Now</button>
+    </form>
+
+    <p id="trackingResult" style="margin-top:20px;"></p>
+</section>
+
+<section id="contact">
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Have questions? Our team is ready to assist you.</p>
+    </div>
+
+    <form class="contact-form" id="contactForm">
+
+        <input type="text" placeholder="Your full name" required>
+
+        <input type="email" placeholder="Your email address" required>
+
+        <input type="text" placeholder="Subject" required>
+
+        <textarea placeholder="Your message" required></textarea>
+
+        <button type="submit" class="btn">Send Message</button>
+
+    </form>
+
+    <p id="contactResult" style="text-align:center;margin-top:15px;"></p>
+</section>
+
+<footer>
+    <h3><span>GLOBAL LOGISTICS</span></h3>
+
+    <p>Connecting the World Through Reliable Shipping.</p>
+
+    <p>&copy; 2026 Global Logistics. All Rights Reserved.</p>
+</footer>
+
+<script>
+    document.getElementById("trackingForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        document.getElementById("trackingResult").textContent =
+            "Tracking system is being connected. Please check back soon.";
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        document.getElementById("contactResult").textContent =
+            "Thank you! The contact system will be connected soon.";
+    });
+</script>
+
+</body>
+</html>
