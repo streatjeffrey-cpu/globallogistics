@@ -1,14 +1,26 @@
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from . import models
 from .config import settings
+from .database import engine
 from .routers import admin, auth, tracking, ws
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    models.Base.metadata.create_all(bind=engine)
+    yield
+
 
 app = FastAPI(
     title="GlobalLogistics API",
     description="GlobalLogistics shipment management and tracking API",
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 allowed_origins = [
