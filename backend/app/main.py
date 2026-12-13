@@ -16,6 +16,9 @@ allowed_origins = [
     for origin in settings.cors_origins.split(",")
     if origin.strip()
 ]
+live_frontend_origin = "https://globallogistics-3.onrender.com"
+if live_frontend_origin not in allowed_origins:
+    allowed_origins.append(live_frontend_origin)
 
 app.add_middleware(
     CORSMiddleware,
