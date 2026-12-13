@@ -14,4 +14,4 @@ async def track_socket(websocket: WebSocket, code: str):
         while True:
             await websocket.receive_text()  # keeps connection open
     except WebSocketDisconnect:
-        manager.leave(room, websocket)
+        await manager.leave(room, websocket)

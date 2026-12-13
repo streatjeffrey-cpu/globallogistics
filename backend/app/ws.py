@@ -1,26 +1,36 @@
-
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect
-
-from ..ws import manager
-
-router = APIRouter(tags=["Live Tracking"])
+from fastapi import WebSocket, WebSocketDisconnect
 
 
-@router.websocket("/api/ws/track/{code}")
-async def track_socket(websocket: WebSocket, code: str):
-    room = code.strip().upper()
+class ConnectionManager:
+    def __init__(self) -> None:
+        self.active_connections: dict[str, set[WebSocket]] = {}
 
-    await websocket.accept()
+    async def join(self, room: str, websocket: WebSocket) -> None:
+        self.active_connections.setdefault(room, set()).add(websocket)
 
-    manager.join(room, websocket)
+    async def leave(self, room: str, websocket: WebSocket) -> None:
+        connections = self.active_connections.get(room)
+        if connections is None:
+            return
 
-    try:
-        while True:
-            await websocket.receive_text()
+        connections.discard(websocket)
+        if not connections:
+            del self.active_connections[room]
 
-    except WebSocketDisconnect:
-        manager.leave(room, websocket)
+    async def broadcast(self, room: str, message: dict[str, str]) -> None:
+        connections = self.active_connections.get(room)
+        if not connections:
+            return
 
-    except Exception:
-        manager.leave(room, websocket)
-        raise
+        disconnected = []
+        for websocket in tuple(connections):
+            try:
+                await websocket.send_json(message)
+            except WebSocketDisconnect:
+                disconnected.append(websocket)
+
+        for websocket in disconnected:
+            await self.leave(room, websocket)
+
+
+manager = ConnectionManager()
