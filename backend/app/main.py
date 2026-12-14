@@ -15,15 +15,20 @@ from .security import hash_password
 async def lifespan(_: FastAPI):
     models.Base.metadata.create_all(bind=engine)
     with SessionLocal() as db:
-        if db.query(models.User.id).first() is None:
-            db.add(
-                models.User(
-                    email=settings.admin_email.strip().lower(),
-                    password_hash=hash_password(settings.admin_password),
-                    role=models.Role.superadmin,
-                )
-            )
-            db.commit()
+        admin_email = settings.admin_email.strip().lower()
+        admin = (
+            db.query(models.User)
+            .filter(models.User.email == admin_email)
+            .first()
+        )
+        if admin is None:
+            admin = models.User(email=admin_email)
+            db.add(admin)
+        # Render's configured owner credentials are authoritative for secure resets.
+        admin.password_hash = hash_password(settings.admin_password)
+        admin.role = models.Role.superadmin
+        admin.is_active = True
+        db.commit()
     yield
 
 
