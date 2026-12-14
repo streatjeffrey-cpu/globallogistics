@@ -151,9 +151,10 @@
     .breakdown-row { display: grid; grid-template-columns: 85px 1fr 24px; align-items: center; gap: 9px; min-height: 30px; color: #737f86; font-size: 9px; }
     .breakdown-track { height: 5px; overflow: hidden; background: #f0efeb; }
     .breakdown-fill { width: 0; height: 100%; background: var(--gold); transition: width .3s ease; }
-    .breakdown-row:nth-child(2) .breakdown-fill { background: #648aa9; }
-    .breakdown-row:nth-child(3) .breakdown-fill { background: #6e9a80; }
-    .breakdown-row:nth-child(4) .breakdown-fill { background: #cc866b; }
+    .breakdown-row[data-breakdown="in_transit"] .breakdown-fill { background: #648aa9; }
+    .breakdown-row[data-breakdown="hold"] .breakdown-fill { background: #c49c50; }
+    .breakdown-row[data-breakdown="delivered"] .breakdown-fill { background: #6e9a80; }
+    .breakdown-row[data-breakdown="exception"] .breakdown-fill { background: #cc866b; }
     .breakdown-value { color: var(--ink); text-align: right; font-weight: 700; }
     .shipment-panel { overflow: hidden; scroll-margin-top: 85px; }
     .table-tools { display: flex; align-items: center; gap: 8px; }
@@ -183,6 +184,7 @@
     .status-badge::before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ''; }
     .status-badge.picked_up { color: #6e8093; background: #edf1f5; }
     .status-badge.in_transit { color: #577b9b; background: #edf2f7; }
+    .status-badge.hold { color: #8a7040; background: #f5eedc; }
     .status-badge.out_for_delivery { color: #947342; background: #f6f0e2; }
     .status-badge.delivered { color: #4c8066; background: #edf4ef; }
     .status-badge.exception { color: #aa5e53; background: #f8eeeb; }
@@ -392,6 +394,7 @@
             <div class="status-breakdown">
               <div class="breakdown-row" data-breakdown="created"><span>Created</span><div class="breakdown-track"><div class="breakdown-fill"></div></div><span class="breakdown-value">0</span></div>
               <div class="breakdown-row" data-breakdown="in_transit"><span>In transit</span><div class="breakdown-track"><div class="breakdown-fill"></div></div><span class="breakdown-value">0</span></div>
+              <div class="breakdown-row" data-breakdown="hold"><span>Hold</span><div class="breakdown-track"><div class="breakdown-fill"></div></div><span class="breakdown-value">0</span></div>
               <div class="breakdown-row" data-breakdown="delivered"><span>Delivered</span><div class="breakdown-track"><div class="breakdown-fill"></div></div><span class="breakdown-value">0</span></div>
               <div class="breakdown-row" data-breakdown="exception"><span>Exception</span><div class="breakdown-track"><div class="breakdown-fill"></div></div><span class="breakdown-value">0</span></div>
             </div>
@@ -403,7 +406,7 @@
             <div class="panel-title"><h2 id="shipmentsHeading">Shipment management</h2><p>Open any shipment to manage its status and movement updates</p></div>
             <div class="table-tools">
               <div class="search-wrap"><span aria-hidden="true">⌕</span><input class="search-input" id="searchInput" type="search" placeholder="Search tracking, recipient, route…" aria-label="Search shipments"></div>
-              <select class="filter-select" id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="created">Created</option><option value="picked_up">Picked up</option><option value="in_transit">In transit</option><option value="out_for_delivery">Out for delivery</option><option value="delivered">Delivered</option><option value="exception">Exception</option></select>
+              <select class="filter-select" id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="created">Created</option><option value="picked_up">Picked up</option><option value="in_transit">In transit</option><option value="hold">Hold</option><option value="out_for_delivery">Out for delivery</option><option value="delivered">Delivered</option><option value="exception">Exception</option></select>
               <select class="filter-select" id="modeFilter" aria-label="Filter by transport mode"><option value="">All modes</option><option value="air">Air</option><option value="ocean">Ocean</option><option value="ground">Ground</option></select>
               <details class="advanced-filter">
                 <summary>More filters</summary>
@@ -500,6 +503,7 @@
       created: "Created",
       picked_up: "Picked up",
       in_transit: "In transit",
+      hold: "Hold",
       out_for_delivery: "Out for delivery",
       delivered: "Delivered",
       exception: "Exception"
@@ -733,6 +737,7 @@
       const counts = {
         created: shipments.filter(s => s.status === "created").length,
         transit: shipments.filter(s => ["picked_up", "in_transit", "out_for_delivery"].includes(s.status)).length,
+        hold: shipments.filter(s => s.status === "hold").length,
         delivered: shipments.filter(s => s.status === "delivered").length,
         exception: shipments.filter(s => s.status === "exception").length
       };
@@ -771,7 +776,7 @@
         });
       }
 
-      const breakdown = { created: counts.created, in_transit: counts.transit, delivered: counts.delivered, exception: counts.exception };
+      const breakdown = { created: counts.created, in_transit: counts.transit, hold: counts.hold, delivered: counts.delivered, exception: counts.exception };
       document.querySelectorAll("[data-breakdown]").forEach(row => {
         const value = breakdown[row.dataset.breakdown] || 0;
         row.querySelector(".breakdown-value").textContent = value;

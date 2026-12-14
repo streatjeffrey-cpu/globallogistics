@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 
 from . import models
 from .config import settings
@@ -14,6 +15,11 @@ from .security import hash_password
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     models.Base.metadata.create_all(bind=engine)
+    if engine.dialect.name == "postgresql":
+        with engine.begin() as connection:
+            connection.execute(
+                text("ALTER TYPE shipment_status ADD VALUE IF NOT EXISTS 'hold'")
+            )
     with SessionLocal() as db:
         admin_email = settings.admin_email.strip().lower()
         admin = (
