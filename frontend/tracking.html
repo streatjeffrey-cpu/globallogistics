@@ -80,6 +80,8 @@
     .status-value { display: block; overflow: hidden; color: var(--ink); font: 700 12px Manrope, sans-serif; text-overflow: ellipsis; white-space: nowrap; }
     .status-value.large { font-size: 15px; text-transform: uppercase; }
     .status-pill { display: inline-flex; align-items: center; gap: 7px; color: #1c6e58; }
+    .status-pill.hold { color: #8a7040; }
+    .status-pill.hold::before { background: #c49c50; }
     .status-pill::before { width: 7px; height: 7px; content: ""; border-radius: 50%; background: #46a587; }
     .data-banner { margin-top: 14px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #596973; background: #e8eef1; border: 1px solid #dbe3e7; font-size: 10px; }
     .data-banner strong { color: #314858; letter-spacing: .08em; }
@@ -409,6 +411,7 @@
       created: "Created",
       picked_up: "Picked up",
       in_transit: "In transit",
+      hold: "Hold",
       out_for_delivery: "Out for delivery",
       delivered: "Delivered",
       exception: "Exception"
@@ -832,6 +835,7 @@
       const latestStatus = movementDataLabel(latest);
 
       setText("summaryStatus", displayStatus(shipment.status));
+      document.getElementById("summaryStatus").classList.toggle("hold", shipment.status === "hold");
       setText("summaryCode", shipment.tracking_code);
       setText("summaryLocation", safeText(latestLocation, "Awaiting first verified update"));
       setText("summaryEta", formatEta(eta));

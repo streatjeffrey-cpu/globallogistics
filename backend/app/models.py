@@ -29,6 +29,7 @@ class Status(str, enum.Enum):
     created = "created"
     picked_up = "picked_up"
     in_transit = "in_transit"
+    hold = "hold"
     out_for_delivery = "out_for_delivery"
     delivered = "delivered"
     exception = "exception"
