@@ -143,13 +143,10 @@
     .route-eta { display: grid; gap: 4px; text-align: right; }
     .route-eta strong { font-size: 11px; }
     .route-eta small { color: #879197; font-size: 8px; }
-    .route-track { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0; margin: 27px 9px 0; }
-    .route-track::before { position: absolute; top: 50%; right: 12px; left: 12px; height: 2px; background: linear-gradient(90deg, var(--gold) 0%, var(--gold) 48%, #e6e5df 48%, #e6e5df 100%); content: ''; transform: translateY(-50%); }
-    .route-stop { position: relative; z-index: 1; width: 11px; height: 11px; border: 2px solid var(--gold); border-radius: 50%; background: var(--white); }
-    .route-stop.complete { border-color: var(--green); background: var(--green); box-shadow: 0 0 0 5px rgba(70,133,106,.1); }
-    .route-stop.current { width: 15px; height: 15px; background: var(--white); box-shadow: 0 0 0 5px rgba(211,174,99,.15); }
-    .route-labels { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: #79858b; font-size: 8px; }
-    .route-labels span:nth-child(2) { color: #8d7443; font-weight: 700; }
+    .route-list { display: grid; gap: 8px; max-height: 105px; margin-top: 15px; overflow-y: auto; }
+    .route-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border: 1px solid rgba(23,35,44,.08); background: rgba(255,255,255,.72); font-size: 9px; }
+    .route-name { min-width: 0; overflow: hidden; color: #46545d; text-overflow: ellipsis; white-space: nowrap; }
+    .route-total { flex: 0 0 auto; color: #8d7443; font-weight: 700; }
     .status-breakdown { padding: 12px 18px 17px; }
     .breakdown-row { display: grid; grid-template-columns: 85px 1fr 24px; align-items: center; gap: 9px; min-height: 30px; color: #737f86; font-size: 9px; }
     .breakdown-track { height: 5px; overflow: hidden; background: #f0efeb; }
@@ -166,6 +163,14 @@
     .search-input { width: clamp(140px, 20vw, 230px); padding: 0 10px 0 29px; }
     .filter-select { min-width: 112px; padding: 0 25px 0 9px; }
     .search-input:focus, .filter-select:focus { border-color: #b29459; }
+    .advanced-filter { position: relative; }
+    .advanced-filter summary { min-height: 34px; padding: 0 10px; display: flex; align-items: center; color: #5f6b72; background: var(--white); border: 1px solid var(--line); font-size: 9px; cursor: pointer; list-style: none; white-space: nowrap; }
+    .advanced-filter summary::-webkit-details-marker { display: none; }
+    .advanced-filter summary::after { margin-left: 9px; content: "＋"; color: #a8843e; }
+    .advanced-filter[open] summary::after { content: "−"; }
+    .advanced-filter-panel { position: absolute; top: 40px; right: 0; z-index: 8; width: min(390px, calc(100vw - 40px)); padding: 13px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 14px 32px rgba(19,32,44,.14); }
+    .advanced-filter-panel input { width: 100%; min-width: 0; height: 34px; padding: 0 8px; border: 1px solid var(--line); color: var(--ink); background: var(--white); font-size: 9px; }
+    .advanced-filter-panel label { display: grid; gap: 4px; color: #758188; font-size: 8px; text-transform: uppercase; }
     .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
     th { height: 37px; padding: 0 13px; color: #8a9499; background: #fbfbf9; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
@@ -259,6 +264,7 @@
       .search-wrap { flex: 1; }
       .search-input { width: 100%; }
       .filter-select { flex-shrink: 0; }
+      .advanced-filter-panel { right: auto; left: 0; }
       .manage-columns { grid-template-columns: 1fr; }
       .page-footer { flex-direction: column; }
     }
@@ -336,7 +342,7 @@
         <button class="side-link" id="newShipmentNav" type="button"><span class="side-icon" aria-hidden="true">＋</span> Create shipment</button>
       </nav>
       <div class="sidebar-spacer"></div>
-      <div class="service-card"><span class="service-indicator"></span><span class="service-copy">Operations online<small>Connected to live tracking</small></span></div>
+      <div class="service-card"><span class="service-indicator"></span><span class="service-copy">Secure operations<small>Shipment records · refresh on demand</small></span></div>
       <div class="sidebar-footer"><a href="index.html">← Public website</a><button class="logout-link" id="sidebarLogout" type="button">Sign out</button></div>
     </aside>
 
@@ -360,14 +366,14 @@
             <p>See what’s moving, what’s next, and where every shipment stands.</p>
           </div>
           <div class="welcome-actions">
-            <span class="sync-label"><span class="sync-dot"></span><span id="lastUpdated">Live operations</span></span>
+            <span class="sync-label"><span class="sync-dot"></span><span id="lastUpdated">Awaiting shipment records</span></span>
             <button class="button button-outline" id="refreshButton" type="button"><span class="button-icon" aria-hidden="true">↻</span> Refresh</button>
             <button class="button button-dark" id="newShipmentButton" type="button"><span class="button-icon" aria-hidden="true">＋</span> New shipment</button>
           </div>
         </div>
 
         <section class="stats-grid" aria-label="Shipment overview">
-          <article class="stat-card"><div class="stat-top"><span class="stat-label">Total shipments</span><span class="stat-icon" aria-hidden="true">▤</span></div><strong class="stat-value" id="totalStat">—</strong><div class="stat-foot">Across your active operations</div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">Total shipments</span><span class="stat-icon" aria-hidden="true">▤</span></div><strong class="stat-value" id="totalStat">—</strong><div class="stat-foot">All recorded bookings</div></article>
           <article class="stat-card"><div class="stat-top"><span class="stat-label">In transit</span><span class="stat-icon" aria-hidden="true">↗</span></div><strong class="stat-value" id="transitStat">—</strong><div class="stat-foot"><strong>On the move</strong> to their destination</div></article>
           <article class="stat-card"><div class="stat-top"><span class="stat-label">Delivered</span><span class="stat-icon" aria-hidden="true">✓</span></div><strong class="stat-value" id="deliveredStat">—</strong><div class="stat-foot">Successfully completed</div></article>
           <article class="stat-card"><div class="stat-top"><span class="stat-label">Needs attention</span><span class="stat-icon" aria-hidden="true">!</span></div><strong class="stat-value" id="exceptionsStat">—</strong><div class="stat-foot">Shipments with an exception</div></article>
@@ -375,11 +381,10 @@
 
         <section class="overview-grid" aria-label="Operational overview">
           <article class="panel">
-            <div class="panel-heading"><div class="panel-title"><h2>Network overview</h2><p>Your live shipments, from origin to destination</p></div><span class="status-badge in_transit">Live operations</span></div>
+            <div class="panel-heading"><div class="panel-title"><h2>Route overview</h2><p>Booking routes from recorded shipment origins and destinations</p></div><span class="status-badge created">Shipment records</span></div>
             <div class="route-panel">
-              <div class="route-header"><div class="route-caption"><strong id="routeTitle">Your global logistics network</strong><small id="routeSubtitle">A clear view of movement across every active route</small></div><div class="route-eta"><strong id="routeCount">— shipments</strong><small>in your workspace</small></div></div>
-              <div class="route-track" aria-hidden="true"><span class="route-stop complete"></span><span class="route-stop complete"></span><span class="route-stop current"></span><span class="route-stop"></span><span class="route-stop"></span></div>
-              <div class="route-labels"><span>Pickup</span><span>In transit</span><span>Destination</span></div>
+              <div class="route-header"><div class="route-caption"><strong id="routeTitle">Recorded shipment routes</strong><small id="routeSubtitle">Origin-to-destination booking details · not live positions</small></div><div class="route-eta"><strong id="routeCount">— records</strong><small>in your workspace</small></div></div>
+              <div class="route-list" id="routeList" aria-live="polite"></div>
             </div>
           </article>
           <article class="panel">
@@ -399,6 +404,18 @@
             <div class="table-tools">
               <div class="search-wrap"><span aria-hidden="true">⌕</span><input class="search-input" id="searchInput" type="search" placeholder="Search tracking, recipient, route…" aria-label="Search shipments"></div>
               <select class="filter-select" id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="created">Created</option><option value="picked_up">Picked up</option><option value="in_transit">In transit</option><option value="out_for_delivery">Out for delivery</option><option value="delivered">Delivered</option><option value="exception">Exception</option></select>
+              <select class="filter-select" id="modeFilter" aria-label="Filter by transport mode"><option value="">All modes</option><option value="air">Air</option><option value="ocean">Ocean</option><option value="ground">Ground</option></select>
+              <details class="advanced-filter">
+                <summary>More filters</summary>
+                <div class="advanced-filter-panel">
+                  <input id="countryFilter" type="search" placeholder="Country" aria-label="Filter by country">
+                  <input id="regionFilter" type="search" placeholder="Region" aria-label="Filter by region">
+                  <input id="carrierFilter" type="search" placeholder="Carrier" aria-label="Filter by carrier">
+                  <input id="customerFilter" type="search" placeholder="Customer" aria-label="Filter by customer">
+                  <label>Created from <input id="dateFromFilter" type="date" aria-label="Created from date"></label>
+                  <label>Created to <input id="dateToFilter" type="date" aria-label="Created to date"></label>
+                </div>
+              </details>
             </div>
           </div>
           <div class="table-wrap">
@@ -433,8 +450,34 @@
         <div class="form-grid">
           <div class="field"><label for="origin">Pickup origin</label><input id="origin" name="origin" placeholder="City, country" required></div>
           <div class="field"><label for="destination">Delivery destination</label><input id="destination" name="destination" placeholder="City, country" required></div>
+          <div class="field"><label for="originCountry">Origin country</label><input id="originCountry" name="origin_country"></div>
+          <div class="field"><label for="destinationCountry">Destination country</label><input id="destinationCountry" name="destination_country"></div>
+          <div class="field"><label for="shipmentRegion">Region</label><input id="shipmentRegion" name="region" placeholder="e.g. North America"></div>
           <div class="field full"><label for="eta">Estimated delivery</label><input id="eta" type="datetime-local" name="eta"></div>
         </div>
+        <div class="form-divider">Transport &amp; cargo profile</div>
+        <div class="form-grid">
+          <div class="field"><label for="shipmentReference">Shipment reference</label><input id="shipmentReference" name="shipment_reference" placeholder="Optional customer reference"></div>
+          <div class="field"><label for="transportMode">Transport mode</label><select id="transportMode" name="transport_mode"><option value="air">Air freight</option><option value="ocean">Ocean freight</option><option value="ground" selected>Ground transport</option></select></div>
+          <div class="field"><label for="shipmentType">Shipment type</label><input id="shipmentType" name="shipment_type" value="General cargo"></div>
+          <div class="field"><label for="carrier">Carrier</label><input id="carrier" name="carrier" placeholder="Carrier or logistics provider"></div>
+          <div class="field"><label for="serviceLevel">Service level</label><input id="serviceLevel" name="service_level" placeholder="e.g. Priority"></div>
+          <div class="field"><label for="packageCount">Package count</label><input id="packageCount" name="package_count" type="number" min="1" step="1" value="1"></div>
+          <div class="field"><label for="weight">Total weight (kg)</label><input id="weight" name="total_weight_kg" type="number" min="0" step="any"></div>
+          <div class="field"><label for="dimensions">Dimensions</label><input id="dimensions" name="dimensions" placeholder="L × W × H"></div>
+          <div class="field"><label for="deliveryWindow">Delivery time window</label><input id="deliveryWindow" name="delivery_window" placeholder="e.g. 09:00–17:00"></div>
+          <div class="field"><label for="estimateConfidence">Estimate confidence</label><input id="estimateConfidence" name="estimate_confidence" placeholder="e.g. Carrier estimate"></div>
+          <div class="field full"><label for="specialInstructions">Special instructions</label><textarea id="specialInstructions" name="special_instructions" placeholder="Internal handling or delivery instructions"></textarea></div>
+        </div>
+        <div class="form-divider">Optional map coordinates</div>
+        <p class="dialog-hint" style="margin:0 0 14px">Coordinates entered by operations are displayed as last verified—not live GPS. Leave blank when coordinates are unknown.</p>
+        <div class="form-grid">
+          <div class="field"><label for="originLat">Origin latitude</label><input id="originLat" name="origin_lat" type="number" min="-90" max="90" step="any"></div>
+          <div class="field"><label for="originLng">Origin longitude</label><input id="originLng" name="origin_lng" type="number" min="-180" max="180" step="any"></div>
+          <div class="field"><label for="destinationLat">Destination latitude</label><input id="destinationLat" name="destination_lat" type="number" min="-90" max="90" step="any"></div>
+          <div class="field"><label for="destinationLng">Destination longitude</label><input id="destinationLng" name="destination_lng" type="number" min="-180" max="180" step="any"></div>
+        </div>
+        <div id="modeFields" class="form-grid"></div>
         <div class="dialog-actions"><span class="dialog-hint">A tracking number will be generated automatically.</span><button class="button button-dark" id="createButton" type="submit">Create shipment <span class="button-icon" aria-hidden="true">↗</span></button></div>
       </div>
     </form>
@@ -460,6 +503,40 @@
       out_for_delivery: "Out for delivery",
       delivered: "Delivered",
       exception: "Exception"
+    };
+    const modeLabels = {
+      air: "Air freight",
+      ocean: "Ocean freight",
+      ground: "Ground transport"
+    };
+    const transportFieldDefinitions = {
+      air: [
+        ["Flight number", "flight_number"],
+        ["Aircraft", "aircraft"],
+        ["Departure airport", "departure_airport"],
+        ["Arrival airport", "arrival_airport"],
+        ["Departure time", "departure_time", "datetime-local"],
+        ["Air waybill", "air_waybill"],
+        ["Current position", "current_position"],
+        ["Flight status", "flight_status"]
+      ],
+      ocean: [
+        ["Vessel name", "vessel_name"],
+        ["Voyage number", "voyage_number"],
+        ["Container number", "container_number"],
+        ["Departure port", "departure_port"],
+        ["Destination port", "destination_port"],
+        ["Bill of lading", "bill_of_lading"],
+        ["Current vessel position", "current_position"],
+        ["Estimated port arrival", "estimated_port_arrival", "datetime-local"],
+        ["Voyage status", "voyage_status"]
+      ],
+      ground: [
+        ["Vehicle", "vehicle"],
+        ["Origin facility", "origin_facility"],
+        ["Destination facility", "destination_facility"],
+        ["Driver / vehicle status", "driver_status"]
+      ]
     };
     const loginPanel = document.getElementById("loginPanel");
     const appShell = document.getElementById("appShell");
@@ -519,6 +596,30 @@
       loadShipments();
     }
 
+    function renderTransportFields() {
+      const mode = document.getElementById("transportMode").value;
+      const fields = document.getElementById("modeFields");
+      fields.replaceChildren();
+      const heading = document.createElement("div");
+      heading.className = "form-divider full";
+      heading.textContent = `${modeLabels[mode]} details`;
+      fields.appendChild(heading);
+      transportFieldDefinitions[mode].forEach(([label, name, type]) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "field";
+        const input = document.createElement("input");
+        input.id = `transport-${name}`;
+        input.name = name;
+        input.type = type || "text";
+        input.placeholder = "Optional";
+        const caption = document.createElement("label");
+        caption.htmlFor = input.id;
+        caption.textContent = label;
+        wrapper.append(caption, input);
+        fields.appendChild(wrapper);
+      });
+    }
+
     function formatDate(value) {
       if (!value) return "Not scheduled";
       const date = new Date(value);
@@ -543,10 +644,32 @@
     function renderShipments() {
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const status = document.getElementById("statusFilter").value;
+      const mode = document.getElementById("modeFilter").value;
+      const country = document.getElementById("countryFilter").value.trim().toLowerCase();
+      const region = document.getElementById("regionFilter").value.trim().toLowerCase();
+      const carrier = document.getElementById("carrierFilter").value.trim().toLowerCase();
+      const customer = document.getElementById("customerFilter").value.trim().toLowerCase();
+      const dateFrom = document.getElementById("dateFromFilter").value;
+      const dateTo = document.getElementById("dateToFilter").value;
       const visible = shipments.filter(shipment => {
         const matchesStatus = !status || shipment.status === status;
-        const searchable = [shipment.tracking_code, shipment.sender_name, shipment.recipient_name, shipment.origin, shipment.destination].join(" ").toLowerCase();
-        return matchesStatus && (!query || searchable.includes(query));
+        const profile = shipment.profile || {};
+        const searchable = [
+          shipment.tracking_code, shipment.sender_name, shipment.recipient_name,
+          shipment.origin, shipment.destination, profile.shipment_reference, profile.carrier
+        ].join(" ").toLowerCase();
+        const created = shipment.created_at ? new Date(shipment.created_at).toISOString().slice(0, 10) : "";
+        const countryValue = [profile.origin_country, profile.destination_country].join(" ").toLowerCase();
+        const customerValue = [shipment.sender_name, shipment.recipient_name].join(" ").toLowerCase();
+        return matchesStatus &&
+          (!mode || profile.transport_mode === mode) &&
+          (!query || searchable.includes(query)) &&
+          (!country || countryValue.includes(country)) &&
+          (!region || String(profile.region || "").toLowerCase().includes(region)) &&
+          (!carrier || String(profile.carrier || "").toLowerCase().includes(carrier)) &&
+          (!customer || customerValue.includes(customer)) &&
+          (!dateFrom || created >= dateFrom) &&
+          (!dateTo || created <= dateTo);
       });
       const rows = document.getElementById("shipmentRows");
       rows.replaceChildren();
@@ -617,9 +740,36 @@
       document.getElementById("transitStat").textContent = counts.transit;
       document.getElementById("deliveredStat").textContent = counts.delivered;
       document.getElementById("exceptionsStat").textContent = counts.exception;
-      document.getElementById("routeCount").textContent = `${counts.transit} active`;
-      document.getElementById("routeTitle").textContent = counts.transit ? "Cargo moving through your network" : "Your global logistics network";
-      document.getElementById("routeSubtitle").textContent = counts.transit ? "Active handoffs and deliveries across your routes" : "A clear view of movement across every active route";
+      document.getElementById("routeCount").textContent = `${count} record${count === 1 ? "" : "s"}`;
+      const routes = new Map();
+      shipments.forEach(shipment => {
+        const origin = shipment.origin || "Origin not recorded";
+        const destination = shipment.destination || "Destination not recorded";
+        const key = `${origin} → ${destination}`;
+        routes.set(key, (routes.get(key) || 0) + 1);
+      });
+      const routeList = document.getElementById("routeList");
+      routeList.replaceChildren();
+      const routeEntries = [...routes.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
+      if (!routeEntries.length) {
+        const empty = document.createElement("div");
+        empty.className = "table-empty";
+        empty.textContent = "Shipment routes will appear here after records are created.";
+        routeList.appendChild(empty);
+      } else {
+        routeEntries.forEach(([route, total]) => {
+          const row = document.createElement("div");
+          row.className = "route-row";
+          const name = document.createElement("span");
+          name.className = "route-name";
+          name.textContent = route;
+          const routeTotal = document.createElement("span");
+          routeTotal.className = "route-total";
+          routeTotal.textContent = `${total} shipment${total === 1 ? "" : "s"}`;
+          row.append(name, routeTotal);
+          routeList.appendChild(row);
+        });
+      }
 
       const breakdown = { created: counts.created, in_transit: counts.transit, delivered: counts.delivered, exception: counts.exception };
       document.querySelectorAll("[data-breakdown]").forEach(row => {
@@ -638,7 +788,7 @@
         const cell = document.createElement("td");
         cell.className = "table-empty";
         cell.colSpan = 6;
-        cell.textContent = "Loading live shipments…";
+        cell.textContent = "Loading shipments…";
         loading.appendChild(cell);
         rows.appendChild(loading);
         const data = await api("/api/admin/shipments");
@@ -673,17 +823,33 @@
       parent.appendChild(cell);
     }
 
-    function renderTimeline(events) {
+    function renderTimeline(events, updates = []) {
       const timeline = document.createElement("div");
       timeline.className = "timeline";
-      if (!events || !events.length) {
+      const entries = updates.length ? updates.map(update => ({
+        location_label: update.location_label,
+        note: update.note,
+        event_at: update.event_at,
+        status: update.status,
+        previous_status: update.previous_status,
+        new_status: update.new_status,
+        data_status: update.data_status,
+        updated_by_email: update.updated_by_email
+      })) : (events || []).map(event => ({
+        location_label: event.location_label,
+        note: event.note,
+        event_at: event.created_at,
+        data_status: "last_verified",
+        updated_by_email: event.scanned_by_email
+      }));
+      if (!entries.length) {
         const empty = document.createElement("p");
         empty.className = "timeline-empty";
         empty.textContent = "No movement events yet. Add the first checkpoint when the shipment is collected or scanned.";
         timeline.appendChild(empty);
         return timeline;
       }
-      events.forEach(event => {
+      entries.forEach(event => {
         const item = document.createElement("div");
         item.className = "timeline-item";
         const title = document.createElement("strong");
@@ -691,8 +857,19 @@
         const note = document.createElement("p");
         note.textContent = event.note || "Shipment checkpoint recorded";
         const time = document.createElement("time");
-        time.textContent = formatDateTime(event.created_at);
+        time.textContent = formatDateTime(event.event_at);
         item.append(title, note, time);
+        if (event.status || event.data_status || event.updated_by_email) {
+          const meta = document.createElement("small");
+          const details = [];
+          if (event.previous_status || event.new_status) {
+            details.push(`Status: ${statusLabels[event.previous_status] || event.previous_status} → ${statusLabels[event.new_status] || event.new_status}`);
+          } else if (event.status) details.push(`Status: ${statusLabels[event.status] || event.status}`);
+          if (event.data_status) details.push(`Data: ${event.data_status.replaceAll("_", " ")}`);
+          if (event.updated_by_email) details.push(`Updated by ${event.updated_by_email}`);
+          meta.textContent = details.join(" · ");
+          item.appendChild(meta);
+        }
         timeline.appendChild(item);
       });
       return timeline;
@@ -719,6 +896,8 @@
         addSummaryCell(summary, "Sender", managedShipment.sender_name);
         addSummaryCell(summary, "Current status", statusLabels[managedShipment.status] || managedShipment.status);
         addSummaryCell(summary, "Estimated delivery", formatDate(managedShipment.eta));
+        addSummaryCell(summary, "Transport mode", modeLabels[managedShipment.profile?.transport_mode] || "Not recorded");
+        addSummaryCell(summary, "Shipment reference", managedShipment.profile?.shipment_reference);
         body.appendChild(summary);
 
         const statusPanel = document.createElement("section");
@@ -760,14 +939,15 @@
         movementTitle.textContent = "Record a movement update";
         const scanForm = document.createElement("form");
         scanForm.id = "scanForm";
-        scanForm.innerHTML = `<div class="field"><label for="scanLocation">Checkpoint / location</label><input id="scanLocation" name="location_label" placeholder="e.g. Los Angeles Distribution Center" required></div><div class="field"><label for="scanNote">Movement notes</label><textarea id="scanNote" name="note" placeholder="Add a handoff, customs, or delivery update"></textarea></div><div class="form-grid"><div class="field"><label for="scanLat">Latitude <span style="font-weight:400;letter-spacing:0;text-transform:none">(optional)</span></label><input id="scanLat" name="lat" type="number" step="any" min="-90" max="90" placeholder="37.7749"></div><div class="field"><label for="scanLng">Longitude <span style="font-weight:400;letter-spacing:0;text-transform:none">(optional)</span></label><input id="scanLng" name="lng" type="number" step="any" min="-180" max="180" placeholder="-122.4194"></div></div><button class="button button-dark manage-submit" type="submit">Add tracking update <span class="button-icon" aria-hidden="true">↗</span></button>`;
+        scanForm.innerHTML = `<div class="field"><label for="scanLocation">Checkpoint / location</label><input id="scanLocation" name="location_label" placeholder="e.g. Los Angeles Distribution Center" required></div><div class="form-grid"><div class="field"><label for="scanStatus">Shipment status</label><select id="scanStatus" name="status"><option value="">Keep current status</option>${Object.entries(statusLabels).map(([value,label]) => `<option value="${value}">${label}</option>`).join("")}</select></div><div class="field"><label for="scanMode">Transport mode</label><select id="scanMode" name="transport_mode"><option value="">Use shipment mode</option><option value="air">Air</option><option value="ocean">Ocean</option><option value="ground">Ground</option></select></div><div class="field"><label for="scanDataStatus">Data classification</label><select id="scanDataStatus" name="data_status"><option value="last_verified">Last verified</option><option value="estimated">Estimated</option><option value="scheduled">Scheduled</option></select></div><div class="field"><label for="scanTime">Event time (optional)</label><input id="scanTime" name="event_at" type="datetime-local"></div><div class="field"><label for="scanEta">New estimated delivery</label><input id="scanEta" name="eta" type="datetime-local"></div><div class="field"><label for="estimateReason">Estimate change reason</label><input id="estimateReason" name="estimate_reason" placeholder="Required when changing an estimate"></div></div><div class="field"><label for="scanNote">Movement notes</label><textarea id="scanNote" name="note" placeholder="Add a handoff, customs, or delivery update"></textarea></div><div class="form-grid"><div class="field"><label for="scanLat">Latitude (optional)</label><input id="scanLat" name="lat" type="number" step="any" min="-90" max="90" placeholder="Only enter a verified position"></div><div class="field"><label for="scanLng">Longitude (optional)</label><input id="scanLng" name="lng" type="number" step="any" min="-180" max="180" placeholder="Only enter a verified position"></div></div><p class="dialog-hint">Operator-entered positions are never shown as live GPS data.</p><button class="button button-dark manage-submit" type="submit">Add tracking update <span class="button-icon" aria-hidden="true">↗</span></button>`;
         movement.append(movementTitle, scanForm);
 
         const history = document.createElement("section");
         history.className = "manage-block";
         const historyTitle = document.createElement("h3");
-        historyTitle.textContent = `Movement history · ${(data.events || []).length} checkpoints`;
-        history.append(historyTitle, renderTimeline(data.events));
+        const historyItems = data.updates && data.updates.length ? data.updates : data.events || [];
+        historyTitle.textContent = `Movement history · ${historyItems.length} checkpoints`;
+        history.append(historyTitle, renderTimeline(data.events, data.updates || []));
         columns.append(movement, history);
         body.appendChild(columns);
 
@@ -786,14 +966,24 @@
       event.preventDefault();
       const form = event.currentTarget;
       const values = Object.fromEntries(new FormData(form).entries());
+      if (values.eta && !values.estimate_reason.trim()) {
+        showToast("Add a reason for changing the delivery estimate.", true);
+        return;
+      }
       const payload = {
         location_label: values.location_label.trim(),
         note: values.note.trim() || null,
         lat: values.lat === "" ? null : Number(values.lat),
-        lng: values.lng === "" ? null : Number(values.lng)
+        lng: values.lng === "" ? null : Number(values.lng),
+        status: values.status || null,
+        transport_mode: values.transport_mode || null,
+        data_status: values.data_status,
+        event_at: values.event_at ? new Date(values.event_at).toISOString() : null,
+        eta: values.eta ? new Date(values.eta).toISOString() : null,
+        estimate_reason: values.estimate_reason.trim() || null
       };
       try {
-        await api(`/api/admin/shipments/${encodeURIComponent(shipmentId)}/scan`, { method: "POST", body: JSON.stringify(payload) });
+        await api(`/api/admin/shipments/${encodeURIComponent(shipmentId)}/updates`, { method: "POST", body: JSON.stringify(payload) });
         showToast("Movement checkpoint added. The tracking timeline is up to date.");
         await openShipment(shipmentId);
         await loadShipments();
@@ -825,6 +1015,44 @@
       const values = Object.fromEntries(new FormData(form).entries());
       if (values.eta) values.eta = new Date(values.eta).toISOString();
       else delete values.eta;
+      const mode = values.transport_mode;
+      const shipmentReference = values.shipment_reference.trim() || null;
+      const containerNumber = values.container_number || null;
+      const airWaybill = values.air_waybill || null;
+      const billOfLading = values.bill_of_lading || null;
+      const transportData = {};
+      (transportFieldDefinitions[mode] || []).forEach(([, name]) => {
+        if (values[name]) transportData[name] = values[name].trim();
+        delete values[name];
+      });
+      values.profile = {
+        shipment_reference: shipmentReference,
+        container_number: containerNumber,
+        air_waybill: airWaybill,
+        bill_of_lading: billOfLading,
+        shipment_type: values.shipment_type.trim() || "General cargo",
+        transport_mode: mode,
+        carrier: values.carrier.trim() || null,
+        service_level: values.service_level.trim() || null,
+        origin_country: values.origin_country.trim() || null,
+        destination_country: values.destination_country.trim() || null,
+        region: values.region.trim() || null,
+        package_count: Number(values.package_count || 1),
+        total_weight_kg: values.total_weight_kg === "" ? null : Number(values.total_weight_kg),
+        dimensions: values.dimensions.trim() || null,
+        delivery_window: values.delivery_window.trim() || null,
+        estimate_confidence: values.estimate_confidence.trim() || null,
+        origin_lat: values.origin_lat === "" ? null : Number(values.origin_lat),
+        origin_lng: values.origin_lng === "" ? null : Number(values.origin_lng),
+        destination_lat: values.destination_lat === "" ? null : Number(values.destination_lat),
+        destination_lng: values.destination_lng === "" ? null : Number(values.destination_lng),
+        transport_data: transportData,
+        special_instructions: values.special_instructions.trim() || null
+      };
+      ["shipment_reference", "transport_mode", "shipment_type", "carrier", "service_level", "package_count",
+        "origin_country", "destination_country", "region", "total_weight_kg", "dimensions", "delivery_window",
+        "estimate_confidence", "origin_lat", "origin_lng",
+        "destination_lat", "destination_lng", "special_instructions"].forEach(name => delete values[name]);
       button.disabled = true;
       button.textContent = "Creating shipment…";
       try {
@@ -870,8 +1098,13 @@
     });
 
     document.getElementById("shipmentForm").addEventListener("submit", createShipment);
+    document.getElementById("transportMode").addEventListener("change", renderTransportFields);
     document.getElementById("searchInput").addEventListener("input", renderShipments);
     document.getElementById("statusFilter").addEventListener("change", renderShipments);
+    ["countryFilter", "regionFilter", "carrierFilter", "customerFilter"]
+      .forEach(id => document.getElementById(id).addEventListener("input", renderShipments));
+    ["modeFilter", "dateFromFilter", "dateToFilter"]
+      .forEach(id => document.getElementById(id).addEventListener("change", renderShipments));
     document.getElementById("refreshButton").addEventListener("click", loadShipments);
     document.getElementById("newShipmentButton").addEventListener("click", () => createDialog.showModal());
     document.getElementById("newShipmentNav").addEventListener("click", () => {
@@ -903,6 +1136,7 @@
     }
 
     if (token) showDashboard();
+    renderTransportFields();
   </script>
 </body>
 </html>
