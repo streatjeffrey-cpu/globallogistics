@@ -1,364 +1,908 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GlobalLogistics | Admin Dashboard</title>
-<style>
-:root {
-  --purple:#24105b;
-  --orange:#f28c18;
-  --light:#f5f6fa;
-  --white:#ffffff;
-  --text:#25233a;
-  --muted:#77778b;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--light);
-  color:var(--text);
-}
-header{
-  background:var(--purple);
-  color:white;
-  padding:20px 25px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-.brand{font-size:21px;font-weight:bold}
-.brand span{color:var(--orange)}
-header small{display:block;font-size:11px;margin-top:5px;color:#ddd}
-.container{max-width:1250px;margin:auto;padding:25px}
-.login{
-  max-width:400px;
-  margin:70px auto;
-  background:white;
-  padding:30px;
-  border-radius:12px;
-  box-shadow:0 5px 25px #0001;
-}
-h2{color:var(--purple)}
-input,select,textarea{
-  width:100%;
-  padding:13px;
-  border:1px solid #ddd;
-  border-radius:7px;
-  margin:8px 0 15px;
-  font-size:14px;
-}
-button{
-  border:0;
-  background:var(--purple);
-  color:white;
-  padding:12px 17px;
-  border-radius:7px;
-  cursor:pointer;
-  font-weight:bold;
-}
-button.orange{background:var(--orange);color:#24105b}
-button:hover{opacity:.9}
-.dashboard{display:none}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-  margin:25px 0;
-}
-.card{
-  background:white;
-  padding:20px;
-  border-radius:10px;
-  box-shadow:0 2px 8px #00000008;
-}
-.card small{color:var(--muted)}
-.card h2{font-size:27px;margin:12px 0}
-.section{
-  background:white;
-  padding:22px;
-  border-radius:10px;
-  margin-bottom:22px;
-}
-.grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-}
-table{
-  width:100%;
-  border-collapse:collapse;
-  min-width:650px;
-}
-th,td{
-  padding:13px;
-  border-bottom:1px solid #eee;
-  text-align:left;
-  font-size:13px;
-}
-th{color:var(--purple)}
-.table-wrap{overflow-x:auto}
-.status{color:#a65b00;font-weight:bold}
-.message{font-size:13px;margin-top:10px;color:#b00020}
-.logout{background:var(--orange);color:var(--purple)}
-@media(max-width:750px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .grid{grid-template-columns:1fr}
-  .container{padding:15px}
-  header{padding:16px}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b25">
+  <meta name="description" content="Secure Global Logistics operations management. Create shipments, manage package movement, and keep every delivery on track.">
+  <title>Operations Control | Global Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17232c;
+      --ink-strong: #101b25;
+      --ink-soft: #253641;
+      --paper: #f5f4f0;
+      --white: #fff;
+      --gold: #d3ae63;
+      --gold-light: #ead9b2;
+      --muted: #74808a;
+      --line: #e8e7e2;
+      --green: #46856a;
+      --red: #bb685e;
+      --blue: #6684a2;
+      --font: 'DM Sans', sans-serif;
+      --display: 'Manrope', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; color: var(--ink); background: var(--paper); font-family: var(--font); font-size: 13px; -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .hidden { display: none !important; }
+
+    .login-screen { min-height: 100vh; display: grid; grid-template-columns: minmax(340px, .92fr) 1.08fr; background: var(--white); }
+    .login-story { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 38px clamp(32px, 6vw, 88px); color: var(--white); background: var(--ink-strong); }
+    .login-story::before { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,21,30,.4), rgba(10,21,30,.9)), url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1400&q=85') center / cover no-repeat; content: ''; opacity: .8; }
+    .login-story::after { position: absolute; inset: 20px; border: 1px solid rgba(255,255,255,.18); content: ''; pointer-events: none; }
+    .login-story > * { position: relative; z-index: 1; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; transform: rotate(45deg); border: 1px solid rgba(211,174,99,.75); color: var(--gold-light); font-family: var(--display); font-weight: 800; letter-spacing: -.08em; }
+    .brand-mark span { transform: rotate(-45deg); }
+    .brand-copy { display: grid; gap: 5px; font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+    .brand-copy small { color: #b6c0c6; font-family: var(--font); font-size: 8px; font-weight: 500; letter-spacing: .18em; }
+    .story-copy { max-width: 470px; padding-block: 70px; }
+    .eyebrow { color: #b99451; font-size: 9px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .login-story .eyebrow { color: var(--gold-light); }
+    .story-copy h1 { margin: 22px 0 18px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(42px, 6vw, 74px); font-weight: 400; letter-spacing: -.055em; line-height: 1.04; }
+    .story-copy p { max-width: 395px; color: #d0d5d8; font-size: 14px; line-height: 1.9; }
+    .story-promise { display: flex; align-items: center; gap: 11px; color: #d6dcdf; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .story-promise::before { width: 31px; height: 1px; background: var(--gold); content: ''; }
+    .login-area { display: grid; place-items: center; padding: 42px; }
+    .login-card { width: min(390px, 100%); }
+    .login-kicker { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px; color: #62706e; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .login-kicker::before { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px #46856a1c; content: ''; }
+    .login-card h2 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 42px; font-weight: 400; letter-spacing: -.04em; }
+    .login-description { margin: 10px 0 32px; color: var(--muted); line-height: 1.8; }
+    .field { display: grid; gap: 8px; margin-bottom: 19px; }
+    .field label { color: #52606a; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .field input, .field select, .field textarea { width: 100%; min-width: 0; min-height: 46px; padding: 12px 13px; border: 1px solid #dedfdb; border-radius: 0; outline: 0; color: var(--ink); background: var(--white); transition: border-color .2s ease, box-shadow .2s ease; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #ae8c4b; box-shadow: 0 0 0 3px rgba(211,174,99,.13); }
+    .field input::placeholder, .field textarea::placeholder { color: #a4aaad; }
+    .field textarea { min-height: 88px; resize: vertical; }
+    .button { min-height: 43px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 15px; border: 1px solid transparent; background: transparent; font-size: 9px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; cursor: pointer; }
+    .button:hover { transform: translateY(-1px); }
+    .button-dark { color: var(--white); background: var(--ink); }
+    .button-dark:hover { background: #2a3d49; }
+    .button-gold { color: var(--ink-strong); background: var(--gold); }
+    .button-gold:hover { background: #e4c57e; }
+    .button-outline { border-color: #dedfdb; color: #50606a; background: var(--white); }
+    .button-outline:hover { border-color: #bdad86; color: var(--ink); }
+    .button-quiet { min-height: 34px; padding: 0 10px; border-color: var(--line); background: var(--white); font-size: 8px; }
+    .button-full { width: 100%; min-height: 49px; }
+    .button-icon { font-size: 15px; line-height: 1; }
+    .login-error { min-height: 20px; margin-top: 13px; color: var(--red); font-size: 11px; }
+    .login-security { margin-top: 27px; padding-top: 18px; border-top: 1px solid var(--line); color: #8a9398; font-size: 10px; line-height: 1.75; }
+    .login-security span { color: var(--green); }
+
+    .app-shell { min-height: 100vh; display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+    .sidebar { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: 24px 17px 18px; color: #e9edef; background: var(--ink-strong); }
+    .sidebar .brand { margin: 4px 8px 41px; }
+    .sidebar .brand-mark { width: 32px; height: 32px; font-size: 12px; }
+    .sidebar .brand-copy { font-size: 10px; }
+    .sidebar-label { padding: 0 12px; color: #77858c; font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .side-nav { display: grid; gap: 6px; margin-top: 11px; }
+    .side-link { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 43px; padding: 0 12px; border: 1px solid transparent; color: #bac3c8; background: transparent; text-align: left; font-size: 11px; transition: color .2s ease, background .2s ease; cursor: pointer; }
+    .side-link:hover, .side-link.active { border-color: rgba(255,255,255,.07); color: var(--white); background: rgba(255,255,255,.07); }
+    .side-link.active::before { width: 2px; height: 19px; margin-left: -13px; background: var(--gold); content: ''; }
+    .side-icon { width: 15px; color: var(--gold-light); text-align: center; font-size: 14px; }
+    .sidebar-spacer { flex: 1; }
+    .service-card { display: flex; align-items: center; gap: 10px; padding: 13px 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.035); }
+    .service-indicator { width: 8px; height: 8px; border-radius: 50%; background: #75b78e; box-shadow: 0 0 0 4px rgba(117,183,142,.12); }
+    .service-copy { display: grid; gap: 4px; color: #e3e8e9; font-size: 10px; font-weight: 600; }
+    .service-copy small { color: #93a0a6; font-size: 8px; font-weight: 400; }
+    .sidebar-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 3px 0; color: #9da9af; font-size: 9px; }
+    .sidebar-footer a:hover { color: var(--gold-light); }
+    .sidebar-footer .logout-link { border: 0; padding: 0; color: #bac3c8; background: transparent; font-size: 9px; cursor: pointer; }
+    .workspace { min-width: 0; }
+    .topbar { position: sticky; top: 0; z-index: 5; min-height: 69px; display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 0 clamp(20px, 4vw, 54px); border-bottom: 1px solid var(--line); background: rgba(255,255,255,.96); backdrop-filter: blur(12px); }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .breadcrumb { color: #849097; font-size: 10px; }
+    .breadcrumb strong { color: var(--ink); font-weight: 600; }
+    .topbar-divider { width: 1px; height: 18px; background: var(--line); }
+    .user-chip { display: flex; align-items: center; gap: 9px; }
+    .avatar { width: 30px; height: 30px; display: grid; place-items: center; color: #65532d; background: #eee5d3; font-size: 10px; font-weight: 700; }
+    .user-label { display: grid; gap: 2px; font-size: 9px; font-weight: 700; }
+    .user-label small { color: var(--muted); font-size: 8px; font-weight: 400; }
+    .menu-button { display: none; width: 37px; height: 37px; border: 1px solid var(--line); background: var(--white); font-size: 17px; cursor: pointer; }
+    .main-content { width: min(1440px, 100%); margin: 0 auto; padding: 31px clamp(20px, 4vw, 54px) 50px; }
+    .welcome-row { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 26px; }
+    .welcome-copy .eyebrow { display: flex; align-items: center; gap: 9px; }
+    .welcome-copy .eyebrow::before { width: 20px; height: 1px; background: currentColor; content: ''; }
+    .welcome-copy h1 { margin: 9px 0 5px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(32px, 4vw, 44px); font-weight: 400; letter-spacing: -.045em; line-height: 1.1; }
+    .welcome-copy p { margin: 0; color: var(--muted); font-size: 11px; }
+    .welcome-actions { display: flex; align-items: center; gap: 9px; }
+    .sync-label { display: flex; align-items: center; gap: 6px; margin-right: 7px; color: #7e8a90; font-size: 9px; }
+    .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: #75a989; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-bottom: 18px; }
+    .stat-card { min-height: 115px; padding: 18px; border: 1px solid var(--line); background: var(--white); }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .stat-label { color: #6d7980; font-size: 9px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+    .stat-icon { width: 27px; height: 27px; display: grid; place-items: center; color: #826a3b; background: #f4eddd; font-size: 13px; }
+    .stat-value { display: block; margin-top: 8px; font-family: var(--display); font-size: 27px; font-weight: 600; letter-spacing: -.055em; line-height: 1; }
+    .stat-foot { margin-top: 8px; color: #899399; font-size: 9px; }
+    .stat-foot strong { color: #4d876b; font-weight: 600; }
+    .overview-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, .8fr); gap: 15px; margin-bottom: 18px; }
+    .panel { min-width: 0; border: 1px solid var(--line); background: var(--white); }
+    .panel-heading { min-height: 61px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 18px; border-bottom: 1px solid var(--line); }
+    .panel-title { display: grid; gap: 4px; }
+    .panel-title h2 { margin: 0; font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: -.01em; }
+    .panel-title p { margin: 0; color: #859097; font-size: 9px; }
+    .route-panel { min-height: 185px; padding: 18px; overflow: hidden; background: radial-gradient(ellipse at 60% 48%, rgba(211,174,99,.1), transparent 56%), repeating-linear-gradient(0deg, transparent, transparent 35px, rgba(23,35,44,.035) 36px), repeating-linear-gradient(90deg, transparent, transparent 35px, rgba(23,35,44,.035) 36px); }
+    .route-header { display: flex; justify-content: space-between; gap: 15px; }
+    .route-caption { display: grid; gap: 4px; }
+    .route-caption strong { font-family: var(--display); font-size: 11px; }
+    .route-caption small { color: #879197; font-size: 9px; }
+    .route-eta { display: grid; gap: 4px; text-align: right; }
+    .route-eta strong { font-size: 11px; }
+    .route-eta small { color: #879197; font-size: 8px; }
+    .route-track { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0; margin: 27px 9px 0; }
+    .route-track::before { position: absolute; top: 50%; right: 12px; left: 12px; height: 2px; background: linear-gradient(90deg, var(--gold) 0%, var(--gold) 48%, #e6e5df 48%, #e6e5df 100%); content: ''; transform: translateY(-50%); }
+    .route-stop { position: relative; z-index: 1; width: 11px; height: 11px; border: 2px solid var(--gold); border-radius: 50%; background: var(--white); }
+    .route-stop.complete { border-color: var(--green); background: var(--green); box-shadow: 0 0 0 5px rgba(70,133,106,.1); }
+    .route-stop.current { width: 15px; height: 15px; background: var(--white); box-shadow: 0 0 0 5px rgba(211,174,99,.15); }
+    .route-labels { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: #79858b; font-size: 8px; }
+    .route-labels span:nth-child(2) { color: #8d7443; font-weight: 700; }
+    .status-breakdown { padding: 12px 18px 17px; }
+    .breakdown-row { display: grid; grid-template-columns: 85px 1fr 24px; align-items: center; gap: 9px; min-height: 30px; color: #737f86; font-size: 9px; }
+    .breakdown-track { height: 5px; overflow: hidden; background: #f0efeb; }
+    .breakdown-fill { width: 0; height: 100%; background: var(--gold); transition: width .3s ease; }
+    .breakdown-row:nth-child(2) .breakdown-fill { background: #648aa9; }
+    .breakdown-row:nth-child(3) .breakdown-fill { background: #6e9a80; }
+    .breakdown-row:nth-child(4) .breakdown-fill { background: #cc866b; }
+    .breakdown-value { color: var(--ink); text-align: right; font-weight: 700; }
+    .shipment-panel { overflow: hidden; scroll-margin-top: 85px; }
+    .table-tools { display: flex; align-items: center; gap: 8px; }
+    .search-wrap { position: relative; }
+    .search-wrap span { position: absolute; top: 50%; left: 10px; color: #859097; font-size: 13px; transform: translateY(-50%); pointer-events: none; }
+    .search-input, .filter-select { height: 34px; border: 1px solid var(--line); border-radius: 0; outline: 0; color: var(--ink); background: var(--white); font-size: 9px; }
+    .search-input { width: clamp(140px, 20vw, 230px); padding: 0 10px 0 29px; }
+    .filter-select { min-width: 112px; padding: 0 25px 0 9px; }
+    .search-input:focus, .filter-select:focus { border-color: #b29459; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+    th { height: 37px; padding: 0 13px; color: #8a9499; background: #fbfbf9; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    td { height: 56px; padding: 7px 13px; border-top: 1px solid #efeee9; color: #5f6b72; font-size: 10px; }
+    .shipment-code { color: var(--ink); font-family: var(--display); font-size: 10px; font-weight: 700; }
+    .shipment-sub { display: block; margin-top: 3px; color: #90999e; font-size: 8px; }
+    .route-cell { color: var(--ink); }
+    .route-cell span { padding-inline: 5px; color: #a48a54; }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; color: #8a7040; background: #f5eedc; font-size: 8px; font-weight: 700; text-transform: uppercase; }
+    .status-badge::before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ''; }
+    .status-badge.picked_up { color: #6e8093; background: #edf1f5; }
+    .status-badge.in_transit { color: #577b9b; background: #edf2f7; }
+    .status-badge.out_for_delivery { color: #947342; background: #f6f0e2; }
+    .status-badge.delivered { color: #4c8066; background: #edf4ef; }
+    .status-badge.exception { color: #aa5e53; background: #f8eeeb; }
+    .table-empty { padding: 37px 20px; color: #879197; text-align: center; font-size: 10px; }
+    .table-count { color: #869198; font-size: 9px; }
+    .page-footer { display: flex; justify-content: space-between; gap: 15px; padding-top: 20px; color: #8a9499; font-size: 9px; }
+    .page-footer a:hover { color: #8d7443; }
+    .toast { position: fixed; right: 24px; bottom: 23px; z-index: 30; max-width: min(420px, calc(100vw - 32px)); padding: 13px 17px; border: 1px solid rgba(255,255,255,.15); color: var(--white); background: var(--ink-strong); box-shadow: 0 12px 35px rgba(0,0,0,.2); font-size: 11px; line-height: 1.55; }
+    .toast.error { border-color: #bd766b; }
+    dialog { width: min(720px, calc(100vw - 28px)); max-height: min(90vh, 850px); padding: 0; border: 1px solid rgba(23,35,44,.12); color: var(--ink); background: var(--white); box-shadow: 0 28px 90px rgba(11,23,31,.32); }
+    dialog::backdrop { background: rgba(12,21,28,.58); backdrop-filter: blur(3px); }
+    .dialog-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: start; justify-content: space-between; gap: 15px; padding: 20px 23px; border-bottom: 1px solid var(--line); background: var(--white); }
+    .dialog-header h2 { margin: 6px 0 3px; font-family: Georgia, 'Times New Roman', serif; font-size: 27px; font-weight: 400; letter-spacing: -.03em; }
+    .dialog-header p { margin: 0; color: var(--muted); font-size: 9px; }
+    .dialog-close { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--white); font-size: 15px; cursor: pointer; }
+    .dialog-body { padding: 21px 23px 24px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 15px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .form-divider { display: flex; align-items: center; gap: 10px; margin: 3px 0 16px; color: #967945; font-size: 8px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .form-divider::after { height: 1px; flex: 1; background: var(--line); content: ''; }
+    .dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: 13px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .dialog-hint { color: #889298; font-size: 9px; }
+    .manage-dialog { width: min(820px, calc(100vw - 28px)); }
+    .manage-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+    .summary-cell { padding: 10px; border: 1px solid var(--line); background: #fbfbf9; }
+    .summary-cell small { display: block; margin-bottom: 5px; color: #8a9499; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+    .summary-cell strong { overflow-wrap: anywhere; color: var(--ink); font-size: 10px; font-weight: 600; }
+    .manage-status { margin-bottom: 16px; }
+    .status-form { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px; }
+    .status-form .field { margin: 0; }
+    .manage-columns { display: grid; grid-template-columns: 1.08fr .92fr; gap: 17px; }
+    .manage-block { padding: 15px; border: 1px solid var(--line); }
+    .manage-block h3 { margin: 0 0 13px; font-family: var(--display); font-size: 10px; }
+    .manage-block .field { margin-bottom: 12px; }
+    .manage-block .field:last-child { margin-bottom: 0; }
+    .timeline { max-height: 270px; overflow: auto; padding-left: 2px; }
+    .timeline-empty { color: #8a9499; font-size: 9px; line-height: 1.7; }
+    .timeline-item { position: relative; padding: 0 0 16px 21px; border-left: 1px solid #e6e4dc; }
+    .timeline-item:last-child { border-left-color: transparent; }
+    .timeline-item::before { position: absolute; top: 1px; left: -4px; width: 7px; height: 7px; border: 1px solid var(--gold); border-radius: 50%; background: var(--white); content: ''; }
+    .timeline-item strong { display: block; color: var(--ink); font-size: 9px; font-weight: 700; }
+    .timeline-item p { margin: 4px 0; color: #6d7980; font-size: 9px; line-height: 1.55; }
+    .timeline-item time { color: #98a0a4; font-size: 8px; }
+    .manage-submit { width: 100%; margin-top: 11px; }
+    .mobile-scrim { display: none; }
+    @media (max-width: 1050px) {
+      .app-shell { grid-template-columns: 218px minmax(0, 1fr); }
+      .sidebar { padding-inline: 13px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overview-grid { grid-template-columns: minmax(0, 1.25fr) minmax(220px, .85fr); }
+      .table-tools { flex-wrap: wrap; justify-content: end; }
+      th, td { padding-inline: 10px; }
+    }
+    @media (max-width: 760px) {
+      .login-screen { grid-template-columns: 1fr; }
+      .login-story { min-height: 240px; padding: 25px 27px; }
+      .login-story::after { inset: 11px; }
+      .story-copy { padding: 39px 0 25px; }
+      .story-copy h1 { margin: 13px 0 8px; font-size: 42px; }
+      .story-copy p { margin: 0; font-size: 11px; }
+      .story-promise { font-size: 8px; }
+      .login-area { padding: 37px 25px 48px; }
+      .app-shell { display: block; }
+      .sidebar { position: fixed; z-index: 12; top: 0; bottom: 0; left: 0; width: 260px; height: 100dvh; transform: translateX(-105%); transition: transform .23s ease; }
+      .app-shell.nav-open .sidebar { transform: translateX(0); }
+      .mobile-scrim { position: fixed; inset: 0; z-index: 11; display: none; background: rgba(12,21,28,.48); }
+      .app-shell.nav-open .mobile-scrim { display: block; }
+      .topbar { min-height: 61px; padding-inline: 16px; }
+      .menu-button { display: grid; place-items: center; }
+      .topbar-left, .topbar-right { gap: 10px; }
+      .user-label { display: none; }
+      .main-content { padding: 25px 16px 35px; }
+      .welcome-row { align-items: start; flex-direction: column; }
+      .welcome-actions { width: 100%; justify-content: space-between; }
+      .overview-grid { grid-template-columns: 1fr; }
+      .route-panel { min-height: 175px; }
+      .shipment-panel .panel-heading { align-items: start; flex-direction: column; }
+      .table-tools { width: 100%; justify-content: start; }
+      .search-wrap { flex: 1; }
+      .search-input { width: 100%; }
+      .filter-select { flex-shrink: 0; }
+      .manage-columns { grid-template-columns: 1fr; }
+      .page-footer { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { gap: 8px; }
+      .stat-card { min-height: 102px; padding: 13px; }
+      .stat-value { font-size: 24px; }
+      .stat-label { max-width: 100px; font-size: 8px; line-height: 1.5; }
+      .welcome-actions { flex-wrap: wrap; }
+      .sync-label { flex: 1; }
+      .welcome-actions .button { flex: 1; }
+      .panel-heading { padding-inline: 13px; }
+      .route-panel { padding: 14px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .full { grid-column: auto; }
+      .dialog-header, .dialog-body { padding-inline: 16px; }
+      .manage-summary { grid-template-columns: 1fr 1fr; }
+      .status-form { grid-template-columns: 1fr; }
+      .dialog-actions { align-items: stretch; flex-direction: column; }
+      .dialog-actions .button { width: 100%; }
+      .login-card h2 { font-size: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-
-<header>
-  <div class="brand">
-    GLOBAL<span>LOGISTICS</span>
-    <small>Worldwide Shipping Solutions</small>
-  </div>
-  <button class="logout" id="logoutBtn" style="display:none" onclick="logout()">Logout</button>
-</header>
-
-<div class="container">
-
-  <div class="login" id="loginPanel">
-    <h2>Administrator Login</h2>
-    <p>Secure access to GlobalLogistics operations.</p>
-
-    <form id="loginForm">
-      <label>Email address</label>
-      <input type="email" id="email" required placeholder="Admin email">
-
-      <label>Password</label>
-      <input type="password" id="password" required placeholder="Password">
-
-      <button type="submit" style="width:100%">Sign In</button>
-      <div class="message" id="loginMessage"></div>
-    </form>
-  </div>
-
-  <div class="dashboard" id="dashboard">
-    <h1>Operations Dashboard</h1>
-    <p>Moving Your World Forward.</p>
-
-    <div class="stats">
-      <div class="card"><small>Total Shipments</small><h2 id="total">—</h2></div>
-      <div class="card"><small>In Transit</small><h2 id="transit">—</h2></div>
-      <div class="card"><small>Delivered</small><h2 id="delivered">—</h2></div>
-      <div class="card"><small>Exceptions</small><h2 id="exceptions">—</h2></div>
+  <section class="login-screen" id="loginPanel">
+    <div class="login-story">
+      <a class="brand" href="index.html" aria-label="Global Logistics homepage">
+        <span class="brand-mark" aria-hidden="true"><span>GL</span></span>
+        <span class="brand-copy">GLOBAL LOGISTICS<small>OPERATIONS CONTROL</small></span>
+      </a>
+      <div class="story-copy">
+        <div class="eyebrow">Operational excellence</div>
+        <h1>Every shipment.<br>In your hands.</h1>
+        <p>One secure workspace to coordinate cargo, record every handoff, and keep every delivery moving with precision.</p>
+      </div>
+      <div class="story-promise">Trusted from pickup to delivery</div>
     </div>
-
-    <div class="section">
-      <h2>Create New Shipment</h2>
-      <form id="shipmentForm">
-        <div class="grid">
-          <div>
-            <label>Sender Name</label>
-            <input name="sender_name" required>
+    <div class="login-area">
+      <div class="login-card">
+        <div class="login-kicker">Secure operations portal</div>
+        <h2>Welcome back.</h2>
+        <p class="login-description">Sign in with your authorized administrator account to manage global operations.</p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginEmail">Work email</label>
+            <input id="loginEmail" type="email" name="email" placeholder="name@company.com" autocomplete="username" required>
           </div>
-          <div>
-            <label>Recipient Name</label>
-            <input name="recipient_name" required>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
           </div>
-          <div>
-            <label>Sender Contact</label>
-            <input name="sender_contact">
-          </div>
-          <div>
-            <label>Recipient Contact</label>
-            <input name="recipient_contact">
-          </div>
-          <div>
-            <label>Origin</label>
-            <input name="origin" required>
-          </div>
-          <div>
-            <label>Destination</label>
-            <input name="destination" required>
-          </div>
-          <div>
-            <label>Estimated Delivery</label>
-            <input type="datetime-local" name="eta">
-          </div>
-        </div>
-        <button class="orange" type="submit">Create Shipment</button>
-        <p id="createMessage" class="message"></p>
-      </form>
-    </div>
-
-    <div class="section">
-      <h2>Shipment Management</h2>
-      <button onclick="loadShipments()">Refresh Shipments</button>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Tracking Code</th>
-              <th>Recipient</th>
-              <th>Destination</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="shipmentRows">
-            <tr><td colspan="4">Sign in to load shipments.</td></tr>
-          </tbody>
-        </table>
+          <button class="button button-dark button-full" id="loginButton" type="submit">Sign in to operations <span class="button-icon" aria-hidden="true">↗</span></button>
+          <div class="login-error" id="loginMessage" aria-live="polite"></div>
+        </form>
+        <div class="login-security"><span>●</span> Protected access for authorized Global Logistics administrators.</div>
       </div>
     </div>
+  </section>
 
-    <div class="section">
-      <h2>Update Shipment Status</h2>
-      <form id="statusForm">
-        <label>Tracking Code</label>
-        <input name="tracking_code" required>
-        <label>New Status</label>
-        <select name="status" required>
-          <option value="created">Created</option>
-          <option value="picked_up">Picked Up</option>
-          <option value="in_transit">In Transit</option>
-          <option value="out_for_delivery">Out for Delivery</option>
-          <option value="delivered">Delivered</option>
-          <option value="exception">Exception</option>
-        </select>
-        <button type="submit">Update Status</button>
-        <p id="statusMessage" class="message"></p>
-      </form>
+  <div class="app-shell hidden" id="appShell">
+    <div class="mobile-scrim" id="mobileScrim"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Operations navigation">
+      <a class="brand" href="index.html" aria-label="Global Logistics homepage">
+        <span class="brand-mark" aria-hidden="true"><span>GL</span></span>
+        <span class="brand-copy">GLOBAL LOGISTICS<small>OPERATIONS CONTROL</small></span>
+      </a>
+      <div class="sidebar-label">Workspace</div>
+      <nav class="side-nav">
+        <a class="side-link active" href="#overview"><span class="side-icon" aria-hidden="true">◫</span> Operations overview</a>
+        <a class="side-link" href="#shipments"><span class="side-icon" aria-hidden="true">▤</span> Shipments</a>
+        <button class="side-link" id="newShipmentNav" type="button"><span class="side-icon" aria-hidden="true">＋</span> Create shipment</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="service-card"><span class="service-indicator"></span><span class="service-copy">Operations online<small>Connected to live tracking</small></span></div>
+      <div class="sidebar-footer"><a href="index.html">← Public website</a><button class="logout-link" id="sidebarLogout" type="button">Sign out</button></div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-button" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <div class="breadcrumb">Global Logistics <span class="topbar-divider"></span> <strong>Operations</strong></div>
+        </div>
+        <div class="topbar-right">
+          <div class="user-chip"><span class="avatar" id="userAvatar">GL</span><span class="user-label"><span id="userEmail">Authorized operator</span><small>Super administrator</small></span></div>
+          <button class="button button-quiet" id="topLogout" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <main class="main-content" id="overview">
+        <div class="welcome-row">
+          <div class="welcome-copy">
+            <div class="eyebrow">GLOBAL LOGISTICS · CONTROL CENTER</div>
+            <h1>Good to have you back.</h1>
+            <p>See what’s moving, what’s next, and where every shipment stands.</p>
+          </div>
+          <div class="welcome-actions">
+            <span class="sync-label"><span class="sync-dot"></span><span id="lastUpdated">Live operations</span></span>
+            <button class="button button-outline" id="refreshButton" type="button"><span class="button-icon" aria-hidden="true">↻</span> Refresh</button>
+            <button class="button button-dark" id="newShipmentButton" type="button"><span class="button-icon" aria-hidden="true">＋</span> New shipment</button>
+          </div>
+        </div>
+
+        <section class="stats-grid" aria-label="Shipment overview">
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">Total shipments</span><span class="stat-icon" aria-hidden="true">▤</span></div><strong class="stat-value" id="totalStat">—</strong><div class="stat-foot">Across your active operations</div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">In transit</span><span class="stat-icon" aria-hidden="true">↗</span></div><strong class="stat-value" id="transitStat">—</strong><div class="stat-foot"><strong>On the move</strong> to their destination</div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">Delivered</span><span class="stat-icon" aria-hidden="true">✓</span></div><strong class="stat-value" id="deliveredStat">—</strong><div class="stat-foot">Successfully completed</div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">Needs attention</span><span class="stat-icon" aria-hidden="true">!</span></div><strong class="stat-value" id="exceptionsStat">—</strong><div class="stat-foot">Shipments with an exception</div></article>
+        </section>
+
+        <section class="overview-grid" aria-label="Operational overview">
+          <article class="panel">
+            <div class="panel-heading"><div class="panel-title"><h2>Network overview</h2><p>Your live shipments, from origin to destination</p></div><span class="status-badge in_transit">Live operations</span></div>
+            <div class="route-panel">
+              <div class="route-header"><div class="route-caption"><strong id="routeTitle">Your global logistics network</strong><small id="routeSubtitle">A clear view of movement across every active route</small></div><div class="route-eta"><strong id="routeCount">— shipments</strong><small>in your workspace</small></div></div>
+              <div class="route-track" aria-hidden="true"><span class="route-stop complete"></span><span class="route-stop complete"></span><span class="route-stop current"></span><span class="route-stop"></span><span class="route-stop"></span></div>
+              <div class="route-labels"><span>Pickup</span><span>In transit</span><span>Destination</span></div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div class="panel-title"><h2>Shipment mix</h2><p>Current status breakdown</p></div></div>
+            <div class="status-breakdown">
+              <div class="breakdown-row" data-breakdown="created"><span>Created</span><div class="breakdown-track"><div class="breakdown-fill"></div></div><span class="breakdown-value">0</span></div>
+              <div class="breakdown-row" data-breakdown="in_transit"><span>In transit</span><div class="breakdown-track"><div class="breakdown-fill"></div></div><span class="breakdown-value">0</span></div>
+              <div class="breakdown-row" data-breakdown="delivered"><span>Delivered</span><div class="breakdown-track"><div class="breakdown-fill"></div></div><span class="breakdown-value">0</span></div>
+              <div class="breakdown-row" data-breakdown="exception"><span>Exception</span><div class="breakdown-track"><div class="breakdown-fill"></div></div><span class="breakdown-value">0</span></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel shipment-panel" id="shipments" aria-labelledby="shipmentsHeading">
+          <div class="panel-heading">
+            <div class="panel-title"><h2 id="shipmentsHeading">Shipment management</h2><p>Open any shipment to manage its status and movement updates</p></div>
+            <div class="table-tools">
+              <div class="search-wrap"><span aria-hidden="true">⌕</span><input class="search-input" id="searchInput" type="search" placeholder="Search tracking, recipient, route…" aria-label="Search shipments"></div>
+              <select class="filter-select" id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="created">Created</option><option value="picked_up">Picked up</option><option value="in_transit">In transit</option><option value="out_for_delivery">Out for delivery</option><option value="delivered">Delivered</option><option value="exception">Exception</option></select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tracking number</th><th>Customer</th><th>Route</th><th>Est. delivery</th><th>Status</th><th>Manage</th></tr></thead>
+              <tbody id="shipmentRows"><tr><td class="table-empty" colspan="6">Sign in to load operations.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="panel-heading"><span class="table-count" id="shipmentCount">— shipments</span><span class="table-count">Showing the latest shipments</span></div>
+        </section>
+
+        <footer class="page-footer"><span>Global Logistics · Secure operations management</span><a href="mailto:richardatreat@gmail.com">Need support? Contact operations</a></footer>
+      </main>
     </div>
   </div>
-</div>
 
-<script>
-const API = "https://globallogistics-2.onrender.com";
-let token = sessionStorage.getItem("gl_admin_token");
+  <dialog id="createDialog" aria-labelledby="createTitle">
+    <form class="dialog-form" id="shipmentForm">
+      <div class="dialog-header">
+        <div><div class="eyebrow">New booking · Global Logistics</div><h2 id="createTitle">Create a shipment</h2><p>Register the cargo and start its journey from pickup to delivery.</p></div>
+        <button class="dialog-close" type="button" data-close-dialog="createDialog" aria-label="Close">×</button>
+      </div>
+      <div class="dialog-body">
+        <div class="form-divider">Customer &amp; cargo contacts</div>
+        <div class="form-grid">
+          <div class="field"><label for="senderName">Sender name</label><input id="senderName" name="sender_name" autocomplete="organization" required></div>
+          <div class="field"><label for="recipientName">Recipient name</label><input id="recipientName" name="recipient_name" autocomplete="name" required></div>
+          <div class="field"><label for="senderContact">Sender email or phone</label><input id="senderContact" name="sender_contact" autocomplete="email"></div>
+          <div class="field"><label for="recipientContact">Recipient email or phone</label><input id="recipientContact" name="recipient_contact"></div>
+        </div>
+        <div class="form-divider">Route &amp; delivery plan</div>
+        <div class="form-grid">
+          <div class="field"><label for="origin">Pickup origin</label><input id="origin" name="origin" placeholder="City, country" required></div>
+          <div class="field"><label for="destination">Delivery destination</label><input id="destination" name="destination" placeholder="City, country" required></div>
+          <div class="field full"><label for="eta">Estimated delivery</label><input id="eta" type="datetime-local" name="eta"></div>
+        </div>
+        <div class="dialog-actions"><span class="dialog-hint">A tracking number will be generated automatically.</span><button class="button button-dark" id="createButton" type="submit">Create shipment <span class="button-icon" aria-hidden="true">↗</span></button></div>
+      </div>
+    </form>
+  </dialog>
 
-function showDashboard(){
-  document.getElementById("loginPanel").style.display="none";
-  document.getElementById("dashboard").style.display="block";
-  document.getElementById("logoutBtn").style.display="inline-block";
-  loadShipments();
-}
+  <dialog class="manage-dialog" id="manageDialog" aria-labelledby="manageTitle">
+    <div class="dialog-header">
+      <div><div class="eyebrow">Shipment control</div><h2 id="manageTitle">Shipment details</h2><p id="manageSubtitle">Review movement and manage delivery details.</p></div>
+      <button class="dialog-close" type="button" data-close-dialog="manageDialog" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-body" id="manageBody">
+      <div class="table-empty">Loading shipment details…</div>
+    </div>
+  </dialog>
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-function logout(){
-  sessionStorage.removeItem("gl_admin_token");
-  token=null;
-  location.reload();
-}
+  <script>
+    const API = "https://globallogistics-2.onrender.com";
+    const statusLabels = {
+      created: "Created",
+      picked_up: "Picked up",
+      in_transit: "In transit",
+      out_for_delivery: "Out for delivery",
+      delivered: "Delivered",
+      exception: "Exception"
+    };
+    const loginPanel = document.getElementById("loginPanel");
+    const appShell = document.getElementById("appShell");
+    const createDialog = document.getElementById("createDialog");
+    const manageDialog = document.getElementById("manageDialog");
+    const toast = document.getElementById("toast");
+    let token = sessionStorage.getItem("gl_admin_token");
+    let currentEmail = sessionStorage.getItem("gl_admin_email") || "";
+    let shipments = [];
+    let managedShipment = null;
+    let toastTimer;
 
-async function api(path,options={}){
-  const response=await fetch(API+path,{
-    ...options,
-    headers:{
-      "Content-Type":"application/json",
-      "Authorization":"Bearer "+token,
-      ...(options.headers||{})
-    }
-  });
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok) throw new Error(data.detail||"Request failed");
-  return data;
-}
-
-document.getElementById("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const message=document.getElementById("loginMessage");
-  message.textContent="Signing in...";
-  try{
-    const result=await api("/api/auth/login",{
-      method:"POST",
-      body:JSON.stringify({
-        email:document.getElementById("email").value,
-        password:document.getElementById("password").value
-      })
-    });
-    if(result.role!=="superadmin"){
-      throw new Error("Owner access required.");
-    }
-    token=result.access_token;
-    sessionStorage.setItem("gl_admin_token",token);
-    showDashboard();
-  }catch(error){
-    message.textContent=error.message;
-  }
-});
-
-async function loadShipments(){
-  try{
-    const data=await api("/api/admin/shipments");
-    const shipments=Array.isArray(data)?data:(data.items||[]);
-    document.getElementById("total").textContent=shipments.length;
-    document.getElementById("transit").textContent=shipments.filter(s=>s.status==="in_transit").length;
-    document.getElementById("delivered").textContent=shipments.filter(s=>s.status==="delivered").length;
-    document.getElementById("exceptions").textContent=shipments.filter(s=>s.status==="exception").length;
-
-    const rows=document.getElementById("shipmentRows");
-    rows.innerHTML="";
-    if(!shipments.length){
-      rows.innerHTML="<tr><td colspan='4'>No shipments found.</td></tr>";
-      return;
-    }
-    shipments.forEach(s=>{
-      const tr=document.createElement("tr");
-      [s.tracking_code,s.recipient_name,s.destination,s.status].forEach(value=>{
-        const td=document.createElement("td");
-        td.textContent=value||"—";
-        tr.appendChild(td);
+    async function api(path, options = {}) {
+      const response = await fetch(API + path, {
+        ...options,
+        headers: {
+          ...(options.body ? { "Content-Type": "application/json" } : {}),
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          ...(options.headers || {})
+        }
       });
-      rows.appendChild(tr);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const detail = data.detail;
+        throw new Error(Array.isArray(detail) ? detail.map(item => item.msg).join(", ") : (detail || `Request failed (${response.status})`));
+      }
+      return data;
+    }
+
+    function showToast(message, isError = false) {
+      clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.toggle("error", isError);
+      toast.classList.remove("hidden");
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 4600);
+    }
+
+    function signOut() {
+      sessionStorage.removeItem("gl_admin_token");
+      sessionStorage.removeItem("gl_admin_email");
+      token = null;
+      currentEmail = "";
+      location.reload();
+    }
+
+    function showLoginError(message) {
+      loginPanel.classList.remove("hidden");
+      appShell.classList.add("hidden");
+      document.getElementById("loginMessage").textContent = message;
+    }
+
+    function showDashboard() {
+      loginPanel.classList.add("hidden");
+      appShell.classList.remove("hidden");
+      document.getElementById("userEmail").textContent = currentEmail || "Authorized administrator";
+      document.getElementById("userAvatar").textContent = (currentEmail.split("@")[0].slice(0, 2) || "GL").toUpperCase();
+      loadShipments();
+    }
+
+    function formatDate(value) {
+      if (!value) return "Not scheduled";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "Not scheduled";
+      return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }).format(date);
+    }
+
+    function formatDateTime(value) {
+      if (!value) return "Date not recorded";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "Date not recorded";
+      return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }).format(date);
+    }
+
+    function createStatusBadge(status) {
+      const badge = document.createElement("span");
+      badge.className = `status-badge ${status || ""}`;
+      badge.textContent = statusLabels[status] || "Unknown";
+      return badge;
+    }
+
+    function renderShipments() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const status = document.getElementById("statusFilter").value;
+      const visible = shipments.filter(shipment => {
+        const matchesStatus = !status || shipment.status === status;
+        const searchable = [shipment.tracking_code, shipment.sender_name, shipment.recipient_name, shipment.origin, shipment.destination].join(" ").toLowerCase();
+        return matchesStatus && (!query || searchable.includes(query));
+      });
+      const rows = document.getElementById("shipmentRows");
+      rows.replaceChildren();
+
+      if (!visible.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.className = "table-empty";
+        cell.colSpan = 6;
+        cell.textContent = shipments.length ? "No shipments match those filters." : "No shipments yet. Create a shipment to get your operation moving.";
+        row.appendChild(cell);
+        rows.appendChild(row);
+      } else {
+        visible.forEach(shipment => {
+          const row = document.createElement("tr");
+          const code = document.createElement("td");
+          const codeText = document.createElement("span");
+          codeText.className = "shipment-code";
+          codeText.textContent = shipment.tracking_code;
+          const codeSub = document.createElement("span");
+          codeSub.className = "shipment-sub";
+          codeSub.textContent = `Booked ${formatDate(shipment.created_at)}`;
+          code.append(codeText, codeSub);
+
+          const customer = document.createElement("td");
+          customer.textContent = shipment.recipient_name || "—";
+          const customerSub = document.createElement("span");
+          customerSub.className = "shipment-sub";
+          customerSub.textContent = shipment.sender_name ? `From ${shipment.sender_name}` : "Sender not provided";
+          customer.appendChild(customerSub);
+
+          const route = document.createElement("td");
+          route.className = "route-cell";
+          route.append(document.createTextNode(shipment.origin || "—"));
+          const arrow = document.createElement("span");
+          arrow.textContent = "→";
+          route.append(arrow, document.createTextNode(shipment.destination || "—"));
+
+          const eta = document.createElement("td");
+          eta.textContent = formatDate(shipment.eta);
+
+          const statusCell = document.createElement("td");
+          statusCell.appendChild(createStatusBadge(shipment.status));
+
+          const action = document.createElement("td");
+          const manage = document.createElement("button");
+          manage.className = "button button-quiet";
+          manage.type = "button";
+          manage.textContent = "Manage →";
+          manage.addEventListener("click", () => openShipment(shipment.id));
+          action.appendChild(manage);
+          row.append(code, customer, route, eta, statusCell, action);
+          rows.appendChild(row);
+        });
+      }
+      document.getElementById("shipmentCount").textContent = `${visible.length} of ${shipments.length} shipments`;
+    }
+
+    function updateOverview() {
+      const count = shipments.length;
+      const counts = {
+        created: shipments.filter(s => s.status === "created").length,
+        transit: shipments.filter(s => ["picked_up", "in_transit", "out_for_delivery"].includes(s.status)).length,
+        delivered: shipments.filter(s => s.status === "delivered").length,
+        exception: shipments.filter(s => s.status === "exception").length
+      };
+      document.getElementById("totalStat").textContent = count;
+      document.getElementById("transitStat").textContent = counts.transit;
+      document.getElementById("deliveredStat").textContent = counts.delivered;
+      document.getElementById("exceptionsStat").textContent = counts.exception;
+      document.getElementById("routeCount").textContent = `${counts.transit} active`;
+      document.getElementById("routeTitle").textContent = counts.transit ? "Cargo moving through your network" : "Your global logistics network";
+      document.getElementById("routeSubtitle").textContent = counts.transit ? "Active handoffs and deliveries across your routes" : "A clear view of movement across every active route";
+
+      const breakdown = { created: counts.created, in_transit: counts.transit, delivered: counts.delivered, exception: counts.exception };
+      document.querySelectorAll("[data-breakdown]").forEach(row => {
+        const value = breakdown[row.dataset.breakdown] || 0;
+        row.querySelector(".breakdown-value").textContent = value;
+        row.querySelector(".breakdown-fill").style.width = `${count ? Math.max(value ? 5 : 0, value / count * 100) : 0}%`;
+      });
+      document.getElementById("lastUpdated").textContent = `Updated ${new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date())}`;
+    }
+
+    async function loadShipments() {
+      const rows = document.getElementById("shipmentRows");
+      try {
+        rows.replaceChildren();
+        const loading = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.className = "table-empty";
+        cell.colSpan = 6;
+        cell.textContent = "Loading live shipments…";
+        loading.appendChild(cell);
+        rows.appendChild(loading);
+        const data = await api("/api/admin/shipments");
+        shipments = Array.isArray(data) ? data : [];
+        updateOverview();
+        renderShipments();
+      } catch (error) {
+        if (error.message.includes("Invalid or expired credentials") || error.message === "Access denied") {
+          showLoginError("Your administrator session has expired. Please sign in again.");
+          return;
+        }
+        rows.replaceChildren();
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.className = "table-empty";
+        cell.colSpan = 6;
+        cell.textContent = `Could not load shipments: ${error.message}`;
+        row.appendChild(cell);
+        rows.appendChild(row);
+        showToast(`Could not load shipments: ${error.message}`, true);
+      }
+    }
+
+    function addSummaryCell(parent, label, value) {
+      const cell = document.createElement("div");
+      cell.className = "summary-cell";
+      const caption = document.createElement("small");
+      caption.textContent = label;
+      const content = document.createElement("strong");
+      content.textContent = value || "—";
+      cell.append(caption, content);
+      parent.appendChild(cell);
+    }
+
+    function renderTimeline(events) {
+      const timeline = document.createElement("div");
+      timeline.className = "timeline";
+      if (!events || !events.length) {
+        const empty = document.createElement("p");
+        empty.className = "timeline-empty";
+        empty.textContent = "No movement events yet. Add the first checkpoint when the shipment is collected or scanned.";
+        timeline.appendChild(empty);
+        return timeline;
+      }
+      events.forEach(event => {
+        const item = document.createElement("div");
+        item.className = "timeline-item";
+        const title = document.createElement("strong");
+        title.textContent = event.location_label || "Shipment update";
+        const note = document.createElement("p");
+        note.textContent = event.note || "Shipment checkpoint recorded";
+        const time = document.createElement("time");
+        time.textContent = formatDateTime(event.created_at);
+        item.append(title, note, time);
+        timeline.appendChild(item);
+      });
+      return timeline;
+    }
+
+    async function openShipment(id) {
+      manageDialog.showModal();
+      const body = document.getElementById("manageBody");
+      body.replaceChildren();
+      const loading = document.createElement("div");
+      loading.className = "table-empty";
+      loading.textContent = "Loading shipment details…";
+      body.appendChild(loading);
+      try {
+        const data = await api(`/api/admin/shipments/${encodeURIComponent(id)}`);
+        managedShipment = data.shipment;
+        document.getElementById("manageTitle").textContent = managedShipment.tracking_code;
+        document.getElementById("manageSubtitle").textContent = `${managedShipment.origin} → ${managedShipment.destination}`;
+        body.replaceChildren();
+
+        const summary = document.createElement("div");
+        summary.className = "manage-summary";
+        addSummaryCell(summary, "Recipient", managedShipment.recipient_name);
+        addSummaryCell(summary, "Sender", managedShipment.sender_name);
+        addSummaryCell(summary, "Current status", statusLabels[managedShipment.status] || managedShipment.status);
+        addSummaryCell(summary, "Estimated delivery", formatDate(managedShipment.eta));
+        body.appendChild(summary);
+
+        const statusPanel = document.createElement("section");
+        statusPanel.className = "manage-block manage-status";
+        const statusTitle = document.createElement("h3");
+        statusTitle.textContent = "Update shipment status";
+        const statusForm = document.createElement("form");
+        statusForm.id = "statusForm";
+        statusForm.className = "status-form";
+        const statusField = document.createElement("div");
+        statusField.className = "field";
+        const statusLabel = document.createElement("label");
+        statusLabel.htmlFor = "shipmentStatus";
+        statusLabel.textContent = "Current movement stage";
+        const statusSelect = document.createElement("select");
+        statusSelect.id = "shipmentStatus";
+        statusSelect.name = "status";
+        Object.entries(statusLabels).forEach(([value, label]) => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = label;
+          statusSelect.appendChild(option);
+        });
+        statusSelect.value = managedShipment.status;
+        statusField.append(statusLabel, statusSelect);
+        const statusButton = document.createElement("button");
+        statusButton.className = "button button-dark";
+        statusButton.type = "submit";
+        statusButton.textContent = "Update status";
+        statusForm.append(statusField, statusButton);
+        statusPanel.append(statusTitle, statusForm);
+        body.appendChild(statusPanel);
+
+        const columns = document.createElement("div");
+        columns.className = "manage-columns";
+        const movement = document.createElement("section");
+        movement.className = "manage-block";
+        const movementTitle = document.createElement("h3");
+        movementTitle.textContent = "Record a movement update";
+        const scanForm = document.createElement("form");
+        scanForm.id = "scanForm";
+        scanForm.innerHTML = `<div class="field"><label for="scanLocation">Checkpoint / location</label><input id="scanLocation" name="location_label" placeholder="e.g. Los Angeles Distribution Center" required></div><div class="field"><label for="scanNote">Movement notes</label><textarea id="scanNote" name="note" placeholder="Add a handoff, customs, or delivery update"></textarea></div><div class="form-grid"><div class="field"><label for="scanLat">Latitude <span style="font-weight:400;letter-spacing:0;text-transform:none">(optional)</span></label><input id="scanLat" name="lat" type="number" step="any" min="-90" max="90" placeholder="37.7749"></div><div class="field"><label for="scanLng">Longitude <span style="font-weight:400;letter-spacing:0;text-transform:none">(optional)</span></label><input id="scanLng" name="lng" type="number" step="any" min="-180" max="180" placeholder="-122.4194"></div></div><button class="button button-dark manage-submit" type="submit">Add tracking update <span class="button-icon" aria-hidden="true">↗</span></button>`;
+        movement.append(movementTitle, scanForm);
+
+        const history = document.createElement("section");
+        history.className = "manage-block";
+        const historyTitle = document.createElement("h3");
+        historyTitle.textContent = `Movement history · ${(data.events || []).length} checkpoints`;
+        history.append(historyTitle, renderTimeline(data.events));
+        columns.append(movement, history);
+        body.appendChild(columns);
+
+        statusForm.addEventListener("submit", event => submitStatus(event, managedShipment.id));
+        scanForm.addEventListener("submit", event => submitScan(event, managedShipment.id));
+      } catch (error) {
+        body.replaceChildren();
+        const message = document.createElement("p");
+        message.className = "table-empty";
+        message.textContent = `Could not load this shipment: ${error.message}`;
+        body.appendChild(message);
+      }
+    }
+
+    async function submitScan(event, shipmentId) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const values = Object.fromEntries(new FormData(form).entries());
+      const payload = {
+        location_label: values.location_label.trim(),
+        note: values.note.trim() || null,
+        lat: values.lat === "" ? null : Number(values.lat),
+        lng: values.lng === "" ? null : Number(values.lng)
+      };
+      try {
+        await api(`/api/admin/shipments/${encodeURIComponent(shipmentId)}/scan`, { method: "POST", body: JSON.stringify(payload) });
+        showToast("Movement checkpoint added. The tracking timeline is up to date.");
+        await openShipment(shipmentId);
+        await loadShipments();
+      } catch (error) {
+        showToast(`Could not add movement update: ${error.message}`, true);
+      }
+    }
+
+    async function submitStatus(event, shipmentId) {
+      event.preventDefault();
+      const status = new FormData(event.currentTarget).get("status");
+      try {
+        await api(`/api/admin/shipments/${encodeURIComponent(shipmentId)}/status`, {
+          method: "PATCH",
+          body: JSON.stringify({ status })
+        });
+        showToast(`Shipment status updated to ${statusLabels[status]}.`);
+        await loadShipments();
+        await openShipment(shipmentId);
+      } catch (error) {
+        showToast(`Could not update shipment status: ${error.message}`, true);
+      }
+    }
+
+    async function createShipment(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = document.getElementById("createButton");
+      const values = Object.fromEntries(new FormData(form).entries());
+      if (values.eta) values.eta = new Date(values.eta).toISOString();
+      else delete values.eta;
+      button.disabled = true;
+      button.textContent = "Creating shipment…";
+      try {
+        const shipment = await api("/api/admin/shipments", { method: "POST", body: JSON.stringify(values) });
+        createDialog.close();
+        form.reset();
+        await loadShipments();
+        showToast(`Shipment ${shipment.tracking_code} created and added to your operations.`);
+        openShipment(shipment.id);
+      } catch (error) {
+        showToast(`Could not create shipment: ${error.message}`, true);
+      } finally {
+        button.disabled = false;
+        button.innerHTML = 'Create shipment <span class="button-icon" aria-hidden="true">↗</span>';
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = document.getElementById("loginButton");
+      const message = document.getElementById("loginMessage");
+      button.disabled = true;
+      button.textContent = "Securing your session…";
+      message.textContent = "";
+      try {
+        const credentials = {
+          email: document.getElementById("loginEmail").value.trim(),
+          password: document.getElementById("loginPassword").value
+        };
+        const result = await api("/api/auth/login", { method: "POST", body: JSON.stringify(credentials) });
+        if (result.role !== "superadmin") throw new Error("Administrator access is required.");
+        token = result.access_token;
+        currentEmail = result.email || credentials.email;
+        sessionStorage.setItem("gl_admin_token", token);
+        sessionStorage.setItem("gl_admin_email", currentEmail);
+        showDashboard();
+      } catch (error) {
+        message.textContent = error.message || "Unable to sign in. Please check your credentials.";
+      } finally {
+        button.disabled = false;
+        button.innerHTML = 'Sign in to operations <span class="button-icon" aria-hidden="true">↗</span>';
+      }
     });
-  }catch(error){
-    document.getElementById("shipmentRows").innerHTML=
-      "<tr><td colspan='4'>"+escapeHtml(error.message)+"</td></tr>";
-  }
-}
 
-function escapeHtml(value){
-  return String(value).replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
-}
-
-document.getElementById("shipmentForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const message=document.getElementById("createMessage");
-  const values=Object.fromEntries(new FormData(e.target).entries());
-  if(values.eta) values.eta=new Date(values.eta).toISOString();
-  else delete values.eta;
-  try{
-    const result=await api("/api/admin/shipments",{
-      method:"POST",
-      body:JSON.stringify(values)
+    document.getElementById("shipmentForm").addEventListener("submit", createShipment);
+    document.getElementById("searchInput").addEventListener("input", renderShipments);
+    document.getElementById("statusFilter").addEventListener("change", renderShipments);
+    document.getElementById("refreshButton").addEventListener("click", loadShipments);
+    document.getElementById("newShipmentButton").addEventListener("click", () => createDialog.showModal());
+    document.getElementById("newShipmentNav").addEventListener("click", () => {
+      closeMobileMenu();
+      createDialog.showModal();
     });
-    message.textContent="Shipment created. Tracking code: "+result.tracking_code;
-    e.target.reset();
-    loadShipments();
-  }catch(error){
-    message.textContent=error.message;
-  }
-});
-
-document.getElementById("statusForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const values=Object.fromEntries(new FormData(e.target).entries());
-  const message=document.getElementById("statusMessage");
-  try{
-    const shipments=await api("/api/admin/shipments");
-    const list=Array.isArray(shipments)?shipments:(shipments.items||[]);
-    const shipment=list.find(s=>s.tracking_code===values.tracking_code.trim());
-    if(!shipment) throw new Error("Tracking code not found.");
-    await api("/api/admin/shipments/"+shipment.id+"/status",{
-      method:"PATCH",
-      body:JSON.stringify({status:values.status})
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      const isOpen = appShell.classList.toggle("nav-open");
+      document.getElementById("menuToggle").setAttribute("aria-expanded", String(isOpen));
     });
-    message.textContent="Shipment status updated.";
-    loadShipments();
-  }catch(error){
-    message.textContent=error.message;
-  }
-});
+    document.getElementById("mobileScrim").addEventListener("click", closeMobileMenu);
+    document.querySelectorAll("[data-close-dialog]").forEach(button => button.addEventListener("click", () => {
+      document.getElementById(button.dataset.closeDialog).close();
+    }));
+    document.getElementById("topLogout").addEventListener("click", signOut);
+    document.getElementById("sidebarLogout").addEventListener("click", signOut);
+    document.querySelectorAll(".side-link[href^='#']").forEach(link => link.addEventListener("click", () => {
+      document.querySelectorAll(".side-link").forEach(item => item.classList.remove("active"));
+      link.classList.add("active");
+      closeMobileMenu();
+    }));
+    document.querySelectorAll("dialog").forEach(dialog => dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    }));
 
-if(token) showDashboard();
-</script>
+    function closeMobileMenu() {
+      appShell.classList.remove("nav-open");
+      document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+    }
+
+    if (token) showDashboard();
+  </script>
 </body>
 </html>
