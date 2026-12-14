@@ -101,6 +101,9 @@
     .tracking-result:empty { display: none; }
     .tracking-result .shipment-status { display: inline-block; margin: 6px 0; padding: 3px 8px; color: var(--ink); background: var(--gold-light); font-size: 10px; font-weight: 700; text-transform: uppercase; }
     .tracking-result ul { margin: 8px 0 0; padding-left: 18px; color: #b9c3cb; }
+    .tracking-types { display: flex; flex-wrap: wrap; gap: 7px 13px; margin-top: 14px; }
+    .tracking-types a { color: #c4cbd0; font-size: 9px; text-decoration: underline; text-decoration-color: rgba(215,180,106,.55); text-underline-offset: 3px; }
+    .tracking-types a:hover { color: var(--gold-light); }
 
     .services-section { background: var(--paper); }
     .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
@@ -277,8 +280,8 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero-inner">
         <div class="eyebrow">GLOBAL LOGISTICS. EXCEPTIONAL PRECISION.</div>
-        <h1 id="hero-title">Your Cargo.<br><em>Our Commitment.</em></h1>
-        <p class="hero-copy">Reliable logistics solutions connecting businesses to destinations worldwide. From international freight and secure transportation to real-time shipment visibility, we manage every movement with precision, care, and professionalism.</p>
+        <h1 id="hero-title">Moving Your Business<br><em>Forward, Worldwide.</em></h1>
+        <p class="hero-copy">End-to-end logistics solutions with intelligent shipment visibility, dependable transportation, and professional coordination across air, ocean, and ground networks.</p>
         <div class="hero-actions">
           <a class="button button-gold" href="#tracking">Track Shipment <span class="button-arrow" aria-hidden="true">↗</span></a>
           <a class="button button-light" href="#quote">Request a Quote <span class="button-arrow" aria-hidden="true">↗</span></a>
@@ -289,10 +292,10 @@
 
     <div class="trust-row" aria-label="Our logistics capabilities">
       <div class="container trust-inner">
-        <div class="trust-item"><span aria-hidden="true">✳</span> Worldwide network</div>
-        <div class="trust-item"><span aria-hidden="true">⌁</span> End-to-end visibility</div>
-        <div class="trust-item"><span aria-hidden="true">◈</span> Trusted coordination</div>
-        <div class="trust-item"><span aria-hidden="true">↗</span> On-time delivery</div>
+        <div class="trust-item"><span aria-hidden="true">✳</span> Global coverage · Air · Ocean · Ground</div>
+        <div class="trust-item"><span aria-hidden="true">⌁</span> Complete visibility · Status &amp; documents</div>
+        <div class="trust-item"><span aria-hidden="true">◈</span> Secure operations · Protected access</div>
+        <div class="trust-item"><span aria-hidden="true">↗</span> Professional support · Dedicated assistance</div>
       </div>
     </div>
 
@@ -301,16 +304,23 @@
         <div class="tracking-copy">
           <div class="eyebrow">Shipment visibility</div>
           <h2 id="tracking-title">Your shipment, in clear view.</h2>
-          <p>Get the latest status and scan history for your cargo. Enter the tracking number provided by your logistics team.</p>
+          <p>Enter a shipment identifier to open its command center with timestamped status, verified movement history, transportation details, and delivery estimates.</p>
         </div>
         <div class="tracking-panel">
           <form id="trackingForm">
-            <label for="trackingNumber">Track a shipment</label>
+            <label for="trackingNumber">Track your shipment</label>
             <div class="tracking-form">
-              <input id="trackingNumber" name="trackingNumber" type="text" placeholder="Enter your tracking number" autocomplete="off" required>
+              <input id="trackingNumber" name="trackingNumber" type="text" placeholder="Tracking number or shipment reference" autocomplete="off" required>
               <button class="button button-gold" type="submit">Track Shipment <span class="button-arrow" aria-hidden="true">↗</span></button>
             </div>
           </form>
+          <div class="tracking-types" aria-label="Other tracking options">
+            <a href="tracking.html?type=tracking_number">Track by Tracking Number</a>
+            <a href="tracking.html?type=reference">Track by Shipment Reference</a>
+            <a href="tracking.html?type=container">Track by Container Number</a>
+            <a href="tracking.html?type=air_waybill">Track by Air Waybill</a>
+            <a href="tracking.html?type=bill_of_lading">Track by Bill of Lading</a>
+          </div>
           <div class="tracking-result" id="trackingResult" aria-live="polite" role="status"></div>
         </div>
       </div>
@@ -403,7 +413,6 @@
   </footer>
 
   <script>
-    const API_BASE = "https://globallogistics-2.onrender.com";
     const menuToggle = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav");
 
@@ -423,38 +432,11 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    document.getElementById("trackingForm").addEventListener("submit", async event => {
+    document.getElementById("trackingForm").addEventListener("submit", event => {
       event.preventDefault();
       const code = document.getElementById("trackingNumber").value.trim();
-      const result = document.getElementById("trackingResult");
-      result.textContent = "Looking up your shipment…";
-
-      try {
-        const response = await fetch(`${API_BASE}/api/track/${encodeURIComponent(code)}`);
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.detail || "We couldn’t find that tracking number.");
-
-        const shipment = data.shipment;
-        result.replaceChildren();
-        const summary = document.createElement("div");
-        summary.textContent = `${shipment.tracking_code} · ${shipment.origin} to ${shipment.destination}`;
-        const status = document.createElement("span");
-        status.className = "shipment-status";
-        status.textContent = String(shipment.status).replaceAll("_", " ");
-        result.append(summary, document.createElement("br"), status);
-
-        if (Array.isArray(data.events) && data.events.length) {
-          const history = document.createElement("ul");
-          data.events.forEach(item => {
-            const row = document.createElement("li");
-            row.textContent = `${item.location_label}${item.note ? ` — ${item.note}` : ""}`;
-            history.appendChild(row);
-          });
-          result.appendChild(history);
-        }
-      } catch (error) {
-        result.textContent = error.message || "Shipment information is temporarily unavailable. Please try again.";
-      }
+      if (!code) return;
+      window.location.href = `tracking.html?code=${encodeURIComponent(code)}&type=tracking_number`;
     });
 
     document.getElementById("quoteForm").addEventListener("submit", event => {
