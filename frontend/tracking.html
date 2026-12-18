@@ -59,10 +59,7 @@ button,input{font-family:inherit}
 
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
 <div style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">TRANSPORTATION MODE</div>
-<template data-sc="for" list="{{modes}}" as="m" hint-placeholder-count="3">
-<button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height:44px;padding:0 28px;font-size:14px;font-weight:600;letter-spacing:0.08em;color:{{m.fg}};background:{{m.bg}};border:1px solid {{m.bd}};border-radius:10px;cursor:pointer">{{m.label}}</button>
-</template>
-<button onClick="{{toggleHold}}" style="height:44px;padding:0 22px;font-size:13px;font-weight:600;letter-spacing:0.06em;color:#fca5a5;background:transparent;border:1px solid #b45353;border-radius:10px;cursor:pointer">{{holdLabel}}</button>
+<div style="height:44px;padding:0 28px;display:flex;align-items:center;font-size:14px;font-weight:600;letter-spacing:0.08em;color:#0a1426;background:#c9a45c;border:1px solid #c9a45c;border-radius:10px">{{selectedMode}}</div>
 </div>
 
 <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
@@ -89,7 +86,7 @@ button,input{font-family:inherit}
 </g>
 </svg>
 <div style="display:flex;flex-wrap:wrap;gap:20px;padding:14px 20px;border-top:1px solid #1e2d4d;font-size:13px;color:#cbd5e1">
-<span>● Origin</span><span>◆ Current position (demo, last verified). On hold: marker stops and turns grey</span><span>○ Destination</span><span>{{m.routeNote}}</span>
+<span>● Origin</span><span>◆ Current position (demo, last verified)</span><span>○ Destination</span><span>{{m.routeNote}}</span>
 </div>
 </div>
 
@@ -201,7 +198,7 @@ button,input{font-family:inherit}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { hold: [false, false, false], sel: 0, q: '', method: 0, docNote: '', ch: [true, false, true], al: [true, true, false, true, true, true, true, true, true, true], notFound: false, searched: false };
+    this.state = { sel: 0, q: '', method: 0, docNote: '', ch: [true, false, true], al: [true, true, false, true, true, true, true, true, true, true], notFound: false, searched: false };
   }
   pt(poly, t) {
     const n = poly.length - 1;
@@ -229,9 +226,7 @@ class Component extends DCLogic {
         rows: [['Carrier','Continental Freight'],['Vehicle','Truck 214, trailer T-88'],['Origin facility','LA Distribution Hub'],['Current location','Near Dallas, TX'],['Destination facility','Chicago Cross-Dock'],['Estimated delivery','17 Dec 2026'],['Driver and vehicle status','On route, within hours of service']], dest: 'Chicago Cross-Dock' }
     ];
     const s = ships[st.sel];
-    const held = st.hold[st.sel];
-    const status = held ? 'ON HOLD' : s.status;
-    const modeNames = ['AIR', 'OCEAN', 'GROUND'];
+    const status = s.status;
     const pick = (i) => () => this.setState({ sel: i, q: ships[i].code, notFound: false });
     const point = (t) => s.bez ? (() => { const p0 = [815, 170], c = [650, 330], p1 = [485, 100]; const u = 1 - t; return [u*u*p0[0] + 2*u*t*c[0] + t*t*p1[0], u*u*p0[1] + 2*u*t*c[1] + t*t*p1[1]]; })() : this.pt(s.route.length > 3 || !s.bez ? s.route : s.route, t);
     const cp = point(s.pct);
@@ -262,7 +257,7 @@ class Component extends DCLogic {
         name: n, date: fmt(day) + ' 2026', time: times[i], loc: locs[i], info: infos[i],
         dot: past ? '#0a1426' : cur ? '#c9a45c' : '#ffffff', ring: past ? '#0a1426' : cur ? '#8a6d2c' : '#94a3b8',
         line: past ? '#0a1426' : '#cbd5e1', color: i > 6 ? '#64748b' : '#0b1220',
-        tag: past ? 'VERIFIED (DEMO)' : cur ? (held ? 'ON HOLD' : 'LAST VERIFIED (DEMO)') : i === 7 ? 'ESTIMATED' : 'SCHEDULED',
+        tag: past ? 'VERIFIED (DEMO)' : cur ? 'LAST VERIFIED (DEMO)' : i === 7 ? 'ESTIMATED' : 'SCHEDULED',
         tagFg: past ? '#166534' : cur ? '#92400e' : '#475569', tagBg: past ? '#dcfce7' : cur ? '#fef3c7' : '#e2e8f0'
       };
     });
@@ -294,14 +289,13 @@ class Component extends DCLogic {
       notFound: st.notFound,
       methods: methodNames.map((n, i) => ({ label: n, on: i === st.method, fg: i === st.method ? '#0a1426' : '#e2e8f0', bg: i === st.method ? '#e2e8f0' : 'transparent', bd: i === st.method ? '#e2e8f0' : '#475569', pick: () => this.setState({ method: i }) })),
       samples: ships.map((x, i) => ({ code: x.code, pick: pick(i) })),
-      modes: modeNames.map((n, i) => ({ label: n, on: ships[i].mode === s.mode, fg: ships[i].mode === s.mode ? '#0a1426' : '#e2e8f0', bg: ships[i].mode === s.mode ? '#c9a45c' : 'transparent', bd: ships[i].mode === s.mode ? '#c9a45c' : '#475569', pick: pick(i) })),
-      holdLabel: held ? 'RESUME SHIPMENT' : 'PUT ON HOLD (DEMO)', toggleHold: () => this.setState({ hold: st.hold.map((v, j) => j === st.sel ? !v : v) }),
+      selectedMode: s.mode,
       s: { status: status, code: s.code, cur: s.cur, eta: s.eta, updated: '14 Dec 14:20 UTC', window: s.window, destName: s.dest, changed: s.changed, prevEta: s.prevEta, reason: s.reason },
-      m: { full: s.full, done, dash: s.mode === 'AIR' ? '2 10' : s.mode === 'OCEAN' ? '10 8' : '0', ox: s.ox, oy: s.oy, dx: s.dx, dy: s.dy, olx: s.olx, oly: s.oly, dlx: s.dlx, dly: s.dly, oname: s.oname, dname: s.dname, mx: cp[0].toFixed(1), my: cp[1].toFixed(1), glyph: glyphs[s.mode], ring: held ? 0 : 0.8, col: held ? '#94a3b8' : '#c9a45c', holdLabel: held ? 'ON HOLD' : '', routeNote: notes[s.mode], title: s.mode + ' FREIGHT' },
+      m: { full: s.full, done, dash: s.mode === 'AIR' ? '2 10' : s.mode === 'OCEAN' ? '10 8' : '0', ox: s.ox, oy: s.oy, dx: s.dx, dy: s.dy, olx: s.olx, oly: s.oly, dlx: s.dlx, dly: s.dly, oname: s.oname, dname: s.dname, mx: cp[0].toFixed(1), my: cp[1].toFixed(1), glyph: glyphs[s.mode], ring: 0.8, col: '#c9a45c', holdLabel: '', routeNote: notes[s.mode], title: s.mode + ' FREIGHT' },
       movement: [
         { k: 'Transportation', v: s.mode + ' FREIGHT' }, { k: 'Current location', v: s.cur + ' (demo)' }, { k: 'Destination', v: s.dest },
         { k: 'Distance remaining', v: remain.toLocaleString('en-US') + ' km (est.)' }, { k: 'Estimated arrival', v: s.eta + ' (est.)' },
-        { k: 'Last verified update', v: '14 Dec 2026, 14:20 UTC' }, { k: 'Movement status', v: held ? 'ON HOLD (movement stopped)' : s.status }
+        { k: 'Last verified update', v: '14 Dec 2026, 14:20 UTC' }, { k: 'Movement status', v: s.status }
       ],
       modeRows: s.rows.map((r) => ({ k: r[0], v: r[1] })),
       details: [
