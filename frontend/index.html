@@ -1,451 +1,160 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101d2b">
-  <meta name="description" content="Global Logistics. Exceptional Precision. Reliable international freight, secure transportation, and shipment visibility from pickup to delivery.">
-  <title>Global Logistics | Your Cargo. Our Commitment.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #13202c;
-      --ink-soft: #1c2d3b;
-      --paper: #f5f4ef;
-      --white: #fff;
-      --gold: #d7b46a;
-      --gold-light: #ead7a8;
-      --muted: #6a737b;
-      --line: #e4e2dc;
-      --serif: Georgia, 'Times New Roman', serif;
-      --sans: 'DM Sans', sans-serif;
-      --display: 'Manrope', sans-serif;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrimeWay Global Express Home</title>
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    .container { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
-    .topline { height: 34px; background: #0c1722; color: #c5cbd0; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
-    .topline .container { height: 100%; display: flex; justify-content: space-between; align-items: center; }
-    .topline strong { color: var(--gold-light); font-weight: 600; }
-    .site-header { position: sticky; inset-block-start: 0; z-index: 20; background: rgba(19,32,44,.97); color: var(--white); border-bottom: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(14px); }
-    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 34px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
-    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; color: var(--gold); border: 1px solid rgba(215,180,106,.62); font-family: var(--display); font-size: 14px; font-weight: 800; letter-spacing: -.08em; transform: rotate(45deg); }
-    .brand-mark span { transform: rotate(-45deg); }
-    .brand-copy { display: grid; line-height: 1.15; }
-    .brand-copy strong { font-family: var(--display); font-size: 12px; letter-spacing: .15em; }
-    .brand-copy small { margin-top: 5px; color: #aab4bd; font-size: 8px; letter-spacing: .2em; }
-    .main-nav { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 35px); }
-    .main-nav a { color: #d3d8dc; font-size: 11px; font-weight: 600; transition: color .2s ease; }
-    .main-nav a:hover, .main-nav a:focus-visible { color: var(--gold-light); }
-    .main-nav .nav-cta { padding: 11px 15px; color: var(--ink); background: var(--gold); }
-    .menu-toggle { display: none; border: 1px solid rgba(255,255,255,.25); background: transparent; color: var(--white); padding: 9px 11px; cursor: pointer; }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#0b1220;background:#ffffff}
+a{color:#cbd5e1;text-decoration:none}a:hover{color:#ffffff}
+button,input{font-family:inherit}
+</style>
 
-    .hero { position: relative; min-height: min(750px, calc(100svh - 116px)); display: flex; align-items: center; overflow: hidden; color: var(--white); background: #1b2b38; }
-    .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,21,31,.91) 0%, rgba(10,21,31,.73) 43%, rgba(10,21,31,.17) 100%), linear-gradient(0deg, rgba(10,21,31,.38), transparent 38%), url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2200&q=88') center 53% / cover no-repeat; transform: scale(1.015); }
-    .hero::after { content: ''; position: absolute; inset: 24px; border: 1px solid rgba(255,255,255,.14); pointer-events: none; }
-    .hero-inner { position: relative; z-index: 1; padding-block: 105px 118px; }
-    .eyebrow { display: flex; align-items: center; gap: 12px; color: #b9934f; font-size: 10px; font-weight: 700; letter-spacing: .2em; line-height: 1.4; text-transform: uppercase; }
-    .eyebrow::before { content: ''; width: 29px; height: 1px; background: currentColor; }
-    .hero .eyebrow { color: var(--gold-light); }
-    .hero h1 { max-width: 770px; margin: 25px 0 23px; font-family: var(--serif); font-size: clamp(52px, 7.3vw, 96px); font-weight: 400; letter-spacing: -.055em; line-height: 1.03; }
-    .hero h1 em { color: var(--gold-light); font-weight: 400; }
-    .hero-copy { max-width: 570px; margin: 0; color: #d3d9de; font-size: clamp(14px, 1.4vw, 17px); line-height: 1.85; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 35px; }
-    .button { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 21px; border: 1px solid transparent; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; cursor: pointer; }
-    .button:hover { transform: translateY(-2px); }
-    .button-gold { background: var(--gold); color: var(--ink); }
-    .button-gold:hover { background: #e7c77f; }
-    .button-light { border-color: rgba(255,255,255,.5); color: var(--white); background: rgba(255,255,255,.03); }
-    .button-light:hover { border-color: var(--white); background: rgba(255,255,255,.12); }
-    .button-dark { color: var(--white); background: var(--ink); }
-    .button-dark:hover { background: #253747; }
-    .button-arrow { font-size: 15px; line-height: 1; }
-    .hero-note { position: absolute; right: 7%; bottom: 60px; z-index: 2; display: flex; align-items: center; gap: 11px; color: #e0e3e5; font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
-    .hero-note::before { content: ''; width: 36px; height: 1px; background: var(--gold); }
-
-    .trust-row { background: var(--gold); color: var(--ink); }
-    .trust-inner { min-height: 82px; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; }
-    .trust-item { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 35px; padding-inline: 16px; border-right: 1px solid rgba(19,32,44,.2); font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-    .trust-item:first-child { border-left: 1px solid rgba(19,32,44,.2); }
-    .trust-item span { font-size: 17px; font-weight: 400; }
-    section { scroll-margin-top: 82px; }
-    .section-pad { padding-block: 112px; }
-    .section-heading { max-width: 650px; margin-bottom: 49px; }
-    .section-heading.center { margin-inline: auto; text-align: center; }
-    .section-heading.center .eyebrow { justify-content: center; }
-    .section-heading h2, .portal-copy h2, .ops-copy h2, .reach-copy h2 { margin: 15px 0 16px; font-family: var(--serif); font-size: clamp(37px, 4.5vw, 57px); font-weight: 400; letter-spacing: -.04em; line-height: 1.12; }
-    .section-heading p, .portal-copy p, .ops-copy p, .reach-copy p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
-
-    .tracking-section { padding-block: 91px; color: var(--white); background: var(--ink); }
-    .tracking-layout { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 70px; }
-    .tracking-copy .eyebrow { color: var(--gold-light); }
-    .tracking-copy h2 { max-width: 490px; margin: 15px 0 14px; font-family: var(--serif); font-size: clamp(38px, 4.2vw, 54px); font-weight: 400; letter-spacing: -.04em; line-height: 1.13; }
-    .tracking-copy p { max-width: 460px; margin: 0; color: #bac3ca; font-size: 13px; }
-    .tracking-panel { padding: 30px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
-    .tracking-panel label { display: block; margin-bottom: 10px; color: #d5dbe0; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-    .tracking-form { display: flex; gap: 9px; }
-    .tracking-form input { width: 100%; min-width: 0; min-height: 50px; padding: 0 15px; border: 1px solid rgba(255,255,255,.22); border-radius: 0; outline: 0; color: var(--white); background: rgba(0,0,0,.12); font-size: 13px; }
-    .tracking-form input::placeholder { color: #929da6; }
-    .tracking-form input:focus { border-color: var(--gold); }
-    .tracking-form button { flex-shrink: 0; }
-    .tracking-result { min-height: 21px; margin-top: 17px; color: #d8dfe4; font-size: 12px; }
-    .tracking-result:empty { display: none; }
-    .tracking-result .shipment-status { display: inline-block; margin: 6px 0; padding: 3px 8px; color: var(--ink); background: var(--gold-light); font-size: 10px; font-weight: 700; text-transform: uppercase; }
-    .tracking-result ul { margin: 8px 0 0; padding-left: 18px; color: #b9c3cb; }
-    .tracking-types { display: flex; flex-wrap: wrap; gap: 7px 13px; margin-top: 14px; }
-    .tracking-types a { color: #c4cbd0; font-size: 9px; text-decoration: underline; text-decoration-color: rgba(215,180,106,.55); text-underline-offset: 3px; }
-    .tracking-types a:hover { color: var(--gold-light); }
-
-    .services-section { background: var(--paper); }
-    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-    .service-card { min-height: 190px; padding: 24px 23px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s ease, box-shadow .2s ease; }
-    .service-card:hover { position: relative; z-index: 1; background: var(--white); box-shadow: 0 10px 28px rgba(19,32,44,.07); }
-    .service-number { display: flex; justify-content: space-between; align-items: center; color: #a2a19a; font-size: 9px; letter-spacing: .14em; }
-    .service-number span:last-child { color: #a8843e; font-size: 17px; }
-    .service-card h3 { margin: 31px 0 0; font-family: var(--display); font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
-
-    .feature-section { color: var(--white); background: var(--ink-soft); }
-    .feature-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 500px; }
-    .feature-visual { position: relative; min-height: 440px; overflow: hidden; background: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85') center / cover no-repeat; }
-    .feature-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,21,31,.5), transparent 62%); }
-    .visual-caption { position: absolute; z-index: 1; bottom: 26px; left: 28px; display: flex; gap: 10px; align-items: center; color: var(--white); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
-    .visual-caption::before { content: ''; width: 23px; height: 1px; background: var(--gold); }
-    .portal-copy { align-self: center; padding: 70px clamp(36px, 7vw, 94px); }
-    .portal-copy .eyebrow, .ops-copy .eyebrow { color: var(--gold-light); }
-    .portal-copy h2, .ops-copy h2 { color: var(--white); }
-    .portal-copy p, .ops-copy p { color: #c2cbd1; }
-    .portal-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin: 28px 0 31px; color: #e4e8ea; font-size: 11px; }
-    .portal-list span { display: flex; align-items: center; gap: 9px; }
-    .portal-list span::before { content: '✓'; color: var(--gold-light); }
-
-    .ops-section { background: #eae8e1; }
-    .ops-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 75px; }
-    .ops-copy { padding-block: 20px; }
-    .ops-copy .eyebrow { color: #99763a; }
-    .ops-copy h2 { color: var(--ink); }
-    .ops-copy p { max-width: 540px; color: var(--muted); }
-    .ops-copy .button { margin-top: 27px; }
-    .ops-visual { position: relative; min-height: 385px; background: url('https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&w=1400&q=85') center / cover no-repeat; }
-    .ops-visual::after { content: ''; position: absolute; inset: 16px; border: 1px solid rgba(255,255,255,.65); }
-
-    .reach-section { color: var(--white); background: #0c1722; }
-    .reach-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 80px; }
-    .reach-copy .eyebrow { color: var(--gold-light); }
-    .reach-copy h2 { max-width: 420px; }
-    .reach-copy p { color: #b4bec6; }
-    .route-visual { position: relative; min-height: 260px; overflow: hidden; border: 1px solid rgba(255,255,255,.13); background: radial-gradient(ellipse at 53% 54%, rgba(215,180,106,.08), transparent 58%), repeating-linear-gradient(0deg, transparent, transparent 47px, rgba(255,255,255,.035) 48px), repeating-linear-gradient(90deg, transparent, transparent 47px, rgba(255,255,255,.035) 48px); }
-    .route-line { position: absolute; left: 15%; right: 15%; top: 52%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), transparent); transform: rotate(-11deg); }
-    .route-line::before { content: ''; position: absolute; inset: -4px 0; border-top: 1px dashed rgba(215,180,106,.65); transform: translateY(-7px); }
-    .route-point { position: absolute; top: 50%; width: 9px; height: 9px; border: 2px solid var(--gold-light); border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 6px rgba(215,180,106,.1); transform: translateY(-50%); }
-    .route-point.origin { left: 19%; }
-    .route-point.transit { left: 56%; top: 43%; }
-    .route-point.destination { right: 19%; top: 34%; }
-    .route-label { position: absolute; color: #bfc8ce; font-size: 8px; letter-spacing: .16em; text-transform: uppercase; }
-    .route-label.origin { left: 15%; bottom: 26%; }
-    .route-label.destination { right: 12%; top: 17%; }
-    .route-kicker { position: absolute; right: 20px; bottom: 16px; color: #89949d; font-size: 8px; letter-spacing: .15em; text-transform: uppercase; }
-
-    .quote-section { background: var(--paper); }
-    .quote-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 75px; align-items: start; }
-    .quote-intro h2 { margin: 15px 0; font-family: var(--serif); font-size: clamp(37px, 4.5vw, 55px); font-weight: 400; letter-spacing: -.04em; line-height: 1.13; }
-    .quote-intro p { margin: 0; color: var(--muted); font-size: 13px; }
-    .quote-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 30px; border: 1px solid var(--line); background: var(--white); }
-    .quote-form label { display: grid; gap: 7px; color: var(--ink); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    .quote-form input { min-width: 0; height: 46px; padding: 0 12px; border: 1px solid #dcdedc; border-radius: 0; outline: 0; color: var(--ink); background: #fff; font-size: 12px; text-transform: none; letter-spacing: normal; }
-    .quote-form input:focus { border-color: #a8843e; }
-    .quote-form textarea { min-height: 100px; padding: 12px; border: 1px solid #dcdedc; border-radius: 0; outline: 0; color: var(--ink); background: #fff; font: 12px var(--sans); resize: vertical; text-transform: none; letter-spacing: normal; }
-    .quote-form textarea:focus { border-color: #a8843e; }
-    .quote-form .full { grid-column: 1 / -1; }
-    .quote-form .button { justify-self: start; }
-    .quote-hint { align-self: center; color: var(--muted); font-size: 10px; }
-    .quote-hint a { color: #8d6a2f; text-decoration: underline; text-underline-offset: 2px; }
-    footer { padding-block: 35px; color: #b6c0c7; background: #08111a; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
-    .footer-brand { color: var(--white); font-family: var(--display); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
-    .footer-note { margin: 5px 0 0; color: #84919b; font-size: 9px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
-    .footer-links a { font-size: 10px; transition: color .2s ease; }
-    .footer-links a:hover { color: var(--gold-light); }
-    .copyright { color: #77838d; font-size: 9px; }
-    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-
-    @media (max-width: 950px) {
-      .container { width: min(100% - 48px, 760px); }
-      .main-nav { gap: 16px; }
-      .main-nav a { font-size: 10px; }
-      .main-nav .nav-cta { padding: 10px 12px; }
-      .tracking-layout, .reach-layout { gap: 42px; }
-      .portal-copy { padding: 54px 38px; }
-      .ops-grid, .quote-layout { gap: 42px; }
-    }
-    @media (max-width: 720px) {
-      html { scroll-padding-top: 70px; }
-      .container { width: calc(100% - 40px); }
-      .topline { height: 30px; font-size: 8px; }
-      .topline .container { justify-content: center; }
-      .topline span:last-child { display: none; }
-      .header-inner { min-height: 70px; flex-wrap: wrap; gap: 0; }
-      .brand-mark { width: 31px; height: 31px; }
-      .brand-copy strong { font-size: 11px; }
-      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
-      .main-nav { display: none; order: 2; width: 100%; padding: 8px 0 18px; align-items: stretch; flex-direction: column; gap: 0; }
-      .main-nav.open { display: flex; }
-      .main-nav a { padding: 12px 0; font-size: 11px; border-top: 1px solid rgba(255,255,255,.1); }
-      .main-nav .nav-cta { margin-top: 9px; padding: 12px; text-align: center; border: 0; }
-      .hero { min-height: 620px; min-height: min(720px, calc(100svh - 100px)); }
-      .hero::before { background-position: 57% center; background-image: linear-gradient(90deg, rgba(10,21,31,.9), rgba(10,21,31,.56)), linear-gradient(0deg, rgba(10,21,31,.35), transparent 50%), url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1200&q=85'); }
-      .hero::after { inset: 12px; }
-      .hero-inner { padding-block: 82px 100px; }
-      .hero h1 { max-width: 560px; margin-top: 20px; font-size: clamp(52px, 12vw, 72px); }
-      .hero-copy { max-width: 475px; font-size: 14px; }
-      .hero-note { right: 27px; bottom: 33px; font-size: 8px; }
-      .trust-inner { grid-template-columns: 1fr 1fr; padding-block: 10px; }
-      .trust-item { min-height: 45px; justify-content: flex-start; padding-inline: 12px; font-size: 8px; }
-      .trust-item:first-child { border-left: 0; }
-      .trust-item:nth-child(odd) { border-left: 1px solid rgba(19,32,44,.2); }
-      .trust-item:nth-child(2) { border-right: 0; }
-      .trust-item:nth-child(3), .trust-item:nth-child(4) { border-top: 1px solid rgba(19,32,44,.2); }
-      .section-pad { padding-block: 78px; }
-      .section-heading { margin-bottom: 34px; }
-      .section-heading h2, .portal-copy h2, .ops-copy h2, .reach-copy h2 { font-size: clamp(36px, 10vw, 48px); }
-      .tracking-section { padding-block: 72px; }
-      .tracking-layout { grid-template-columns: 1fr; gap: 30px; }
-      .tracking-copy h2 { font-size: 43px; }
-      .tracking-panel { padding: 21px; }
-      .tracking-form { flex-direction: column; }
-      .tracking-form button { width: 100%; }
-      .services-grid { grid-template-columns: 1fr 1fr; }
-      .service-card { min-height: 150px; padding: 18px 15px; }
-      .service-card h3 { margin-top: 24px; font-size: 12px; }
-      .feature-grid, .ops-grid, .reach-layout, .quote-layout { grid-template-columns: 1fr; gap: 0; }
-      .feature-visual { min-height: 300px; }
-      .portal-copy { padding: 55px 25px 60px; }
-      .portal-list { gap: 12px; font-size: 10px; }
-      .ops-grid { gap: 33px; }
-      .ops-visual { min-height: 290px; order: -1; }
-      .reach-layout { gap: 32px; }
-      .route-visual { min-height: 220px; }
-      .quote-layout { gap: 30px; }
-      .quote-form { padding: 21px; gap: 13px; }
-      .footer-inner { align-items: flex-start; flex-direction: column; gap: 22px; }
-      .footer-links { gap: 16px; }
-    }
-    @media (max-width: 390px) {
-      .hero-actions { align-items: stretch; flex-direction: column; }
-      .hero-actions .button { width: 100%; }
-      .services-grid { grid-template-columns: 1fr; }
-      .service-card { min-height: 125px; }
-      .portal-list { grid-template-columns: 1fr; }
-      .quote-form { grid-template-columns: 1fr; }
-      .quote-form .full { grid-column: auto; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-  </style>
 </head>
 <body>
-  <div class="topline">
-    <div class="container">
-      <span><strong>GLOBAL LOGISTICS. EXCEPTIONAL PRECISION.</strong></span>
-      <span>Worldwide shipping solutions · Since day one</span>
-    </div>
-  </div>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="Global Logistics home">
-        <span class="brand-mark" aria-hidden="true"><span>GL</span></span>
-        <span class="brand-copy"><strong>GLOBAL LOGISTICS</strong><small>WORLDWIDE SHIPPING SOLUTIONS</small></span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><span aria-hidden="true">☰</span> Menu</button>
-      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a href="#services">Services</a>
-        <a href="#tracking">Track Shipment</a>
-        <a href="#client-portal">Client Portal</a>
-        <a href="admin.html">Admin Sign In</a>
-        <a class="nav-cta" href="#quote">Request a Quote <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="container hero-inner">
-        <div class="eyebrow">GLOBAL LOGISTICS. EXCEPTIONAL PRECISION.</div>
-        <h1 id="hero-title">Moving Your Business<br><em>Forward, Worldwide.</em></h1>
-        <p class="hero-copy">End-to-end logistics solutions with intelligent shipment visibility, dependable transportation, and professional coordination across air, ocean, and ground networks.</p>
-        <div class="hero-actions">
-          <a class="button button-gold" href="#tracking">Track Shipment <span class="button-arrow" aria-hidden="true">↗</span></a>
-          <a class="button button-light" href="#quote">Request a Quote <span class="button-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="hero-note">Moving with purpose, everywhere</div>
-    </section>
+<div id="app"></div>
+<template id="tpl">
 
-    <div class="trust-row" aria-label="Our logistics capabilities">
-      <div class="container trust-inner">
-        <div class="trust-item"><span aria-hidden="true">✳</span> Global coverage · Air · Ocean · Ground</div>
-        <div class="trust-item"><span aria-hidden="true">⌁</span> Complete visibility · Status &amp; documents</div>
-        <div class="trust-item"><span aria-hidden="true">◈</span> Secure operations · Protected access</div>
-        <div class="trust-item"><span aria-hidden="true">↗</span> Professional support · Dedicated assistance</div>
-      </div>
-    </div>
+<div style="background:#ffffff;width:100%">
 
-    <section class="tracking-section" id="tracking" aria-labelledby="tracking-title">
-      <div class="container tracking-layout">
-        <div class="tracking-copy">
-          <div class="eyebrow">Shipment visibility</div>
-          <h2 id="tracking-title">Your shipment, in clear view.</h2>
-          <p>Enter a shipment identifier to open its command center with timestamped status, verified movement history, transportation details, and delivery estimates.</p>
-        </div>
-        <div class="tracking-panel">
-          <form id="trackingForm">
-            <label for="trackingNumber">Track your shipment</label>
-            <div class="tracking-form">
-              <input id="trackingNumber" name="trackingNumber" type="text" placeholder="Tracking number or shipment reference" autocomplete="off" required>
-              <button class="button button-gold" type="submit">Track Shipment <span class="button-arrow" aria-hidden="true">↗</span></button>
-            </div>
-          </form>
-          <div class="tracking-types" aria-label="Other tracking options">
-            <a href="tracking.html?type=tracking_number">Track by Tracking Number</a>
-            <a href="tracking.html?type=reference">Track by Shipment Reference</a>
-            <a href="tracking.html?type=container">Track by Container Number</a>
-            <a href="tracking.html?type=air_waybill">Track by Air Waybill</a>
-            <a href="tracking.html?type=bill_of_lading">Track by Bill of Lading</a>
-          </div>
-          <div class="tracking-result" id="trackingResult" aria-live="polite" role="status"></div>
-        </div>
-      </div>
-    </section>
+<div style="width:100%;position:relative;overflow:hidden;background:linear-gradient(160deg,#0b1220 0%,#12244a 100%)">
+<img src="assets/port-night.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,38,0.88) 0%,rgba(10,20,38,0.5) 45%,rgba(10,20,38,0.05) 100%)"></div>
+<div style="position:relative;max-width:1200px;margin:0 auto;padding:24px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;box-sizing:border-box">
+<div style="font-weight:600;font-size:22px;letter-spacing:0.02em;color:#ffffff;font-family:'Fraunces',Georgia,serif">PrimeWay Global Express</div>
+<nav style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px;font-weight:500;align-items:center">
+<a href="#services">Services</a><a href="#contact">Contact</a><a href="tracking.html">Track</a><a href="portal.html">Client portal</a>
+</nav>
+</div>
+<div style="position:relative;max-width:1200px;margin:0 auto;padding:56px 32px 220px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:28px">
+<div style="font-size:13px;font-weight:600;color:#c9a45c;letter-spacing:0.14em;text-transform:uppercase">PrimeWay Global Express. Exceptional precision.</div>
+<h1 style="margin:0;font-size:60px;line-height:1.05;letter-spacing:-0.02em;font-weight:500;color:#ffffff;font-family:'Fraunces',Georgia,serif">Moving Your Business Forward, Worldwide.</h1>
+<p style="margin:0;font-size:19px;line-height:1.6;color:#cbd5e1;max-width:540px">End-to-end logistics solutions with intelligent shipment visibility, dependable transportation, and professional coordination across air, ocean, and ground networks.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="tracking.html" style="display:inline-block;padding:15px 30px;font-size:16px;font-weight:600;color:#0b1220;background:#c9a45c;border-radius:8px">TRACK SHIPMENT</a>
+<a href="#contact" style="display:inline-block;padding:15px 30px;font-size:16px;font-weight:600;color:#ffffff;border:1px solid #64748b;border-radius:8px">REQUEST A QUOTE</a>
+</div>
+</div>
+</div>
+</div>
 
-    <section class="services-section section-pad" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section-heading center">
-          <div class="eyebrow">OUR SERVICES</div>
-          <h2 id="services-title">Every move, expertly managed.</h2>
-          <p>Flexible transport and logistics services, thoughtfully coordinated around your cargo and your commitments.</p>
-        </div>
-        <div class="services-grid">
-          <article class="service-card"><div class="service-number"><span>01 / FREIGHT</span><span aria-hidden="true">↗</span></div><h3>International Freight</h3></article>
-          <article class="service-card"><div class="service-number"><span>02 / TRANSPORT</span><span aria-hidden="true">↗</span></div><h3>Air &amp; Ocean Transportation</h3></article>
-          <article class="service-card"><div class="service-number"><span>03 / DELIVERY</span><span aria-hidden="true">↗</span></div><h3>Ground Logistics</h3></article>
-          <article class="service-card"><div class="service-number"><span>04 / STORAGE</span><span aria-hidden="true">↗</span></div><h3>Warehousing &amp; Distribution</h3></article>
-          <article class="service-card"><div class="service-number"><span>05 / COMPLIANCE</span><span aria-hidden="true">↗</span></div><h3>Customs Coordination</h3></article>
-          <article class="service-card"><div class="service-number"><span>06 / VISIBILITY</span><span aria-hidden="true">↗</span></div><h3>Shipment Tracking</h3></article>
-          <article class="service-card"><div class="service-number"><span>07 / SPECIALTY</span><span aria-hidden="true">↗</span></div><h3>Specialized Cargo</h3></article>
-          <article class="service-card"><div class="service-number"><span>08 / FINAL MILE</span><span aria-hidden="true">↗</span></div><h3>Door-to-Door Delivery</h3></article>
-        </div>
-      </div>
-    </section>
+<div style="width:100%;height:320px;position:relative;overflow:hidden">
+<img src="assets/air-cargo.jpg" alt="Air cargo aircraft at a logistics facility" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,38,0.78) 0%,rgba(10,20,38,0.25) 70%,rgba(10,20,38,0.08) 100%)"></div>
+<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;max-width:1200px;padding:32px;box-sizing:border-box">
+<div style="max-width:560px;font-size:13px;font-weight:600;color:#c9a45c;letter-spacing:0.14em;text-transform:uppercase">Global freight solutions</div>
+<h2 style="margin:12px 0 0;font-size:40px;line-height:1.1;color:#ffffff;font-family:'Fraunces',Georgia,serif;font-weight:500">Air, ocean and ground logistics worldwide.</h2>
+</div>
+</div>
 
-    <section class="feature-section" id="client-portal" aria-labelledby="portal-title">
-      <div class="feature-grid">
-        <div class="feature-visual" role="img" aria-label="Logistics team coordinating freight in a modern warehouse"><div class="visual-caption">Connected, at every step</div></div>
-        <div class="portal-copy">
-          <div class="eyebrow">CLIENT LOGISTICS PORTAL</div>
-          <h2 id="portal-title">Complete Visibility From Pickup to Delivery</h2>
-          <p>Monitor active shipments, review documentation, receive status updates, manage delivery details, and communicate with your logistics team through one secure platform.</p>
-          <div class="portal-list" aria-label="Client portal features"><span>Shipment updates</span><span>Key documentation</span><span>Delivery details</span><span>Team communication</span></div>
-          <a class="button button-gold" href="mailto:richardatreat@gmail.com?subject=Client%20Portal%20Access">Access Client Portal <span class="button-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
+<div style="max-width:1200px;margin:0 auto;padding:96px 32px 0;box-sizing:border-box;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:680px">
+<div style="font-size:13px;font-weight:600;color:#8a6d2c;letter-spacing:0.14em;text-transform:uppercase">Built for global commerce</div>
+<p style="margin:0;font-size:20px;line-height:1.6;color:#334155">From a single shipment to complex international supply chains, our platform provides the visibility and operational tools needed to manage logistics with confidence.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<div style="flex:1 1 240px;border-top:2px solid #0b1220;padding-top:16px"><div style="font-size:13px;font-weight:700;letter-spacing:0.1em">GLOBAL COVERAGE</div><div style="font-size:15px;color:#475569;margin-top:6px">Air, ocean, ground</div></div>
+<div style="flex:1 1 240px;border-top:2px solid #0b1220;padding-top:16px"><div style="font-size:13px;font-weight:700;letter-spacing:0.1em">SECURE OPERATIONS</div><div style="font-size:15px;color:#475569;margin-top:6px">Protected client access</div></div>
+<div style="flex:1 1 240px;border-top:2px solid #0b1220;padding-top:16px"><div style="font-size:13px;font-weight:700;letter-spacing:0.1em">COMPLETE VISIBILITY</div><div style="font-size:15px;color:#475569;margin-top:6px">Shipment status and documentation</div></div>
+<div style="flex:1 1 240px;border-top:2px solid #0b1220;padding-top:16px"><div style="font-size:13px;font-weight:700;letter-spacing:0.1em">ESTABLISHED 2008</div><div style="font-size:15px;color:#475569;margin-top:6px">Years of international freight experience</div></div>
+<div style="flex:1 1 240px;border-top:2px solid #0b1220;padding-top:16px"><div style="font-size:13px;font-weight:700;letter-spacing:0.1em">PROFESSIONAL SUPPORT</div><div style="font-size:15px;color:#475569;margin-top:6px">Dedicated logistics assistance</div></div>
+</div>
+</div>
 
-    <section class="ops-section section-pad" id="operations" aria-labelledby="ops-title">
-      <div class="container ops-grid">
-        <div class="ops-copy">
-          <div class="eyebrow">OPERATIONS MANAGEMENT</div>
-          <h2 id="ops-title">One Platform. Complete Operational Control.</h2>
-          <p>Authorized personnel can securely manage shipments, customers, routes, documentation, delivery schedules, billing, and operational activity through a centralized logistics management system.</p>
-          <a class="button button-dark" href="admin.html">Admin Sign In <span class="button-arrow" aria-hidden="true">↗</span></a>
-        </div>
-        <div class="ops-visual" role="img" aria-label="Freight containers ready for coordinated global shipping"></div>
-      </div>
-    </section>
+<div id="services" style="max-width:1200px;margin:0 auto;padding:96px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:48px">
+<h2 style="margin:0;font-size:44px;letter-spacing:-0.02em;font-weight:500;font-family:'Fraunces',Georgia,serif">Services</h2>
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<template data-sc="for" list="{{services}}" as="v" hint-placeholder-count="6">
+<div style="flex:1 1 300px;min-width:0;border-top:2px solid #0b1220;padding-top:20px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:13px;font-weight:600;color:#8a6d2c;letter-spacing:0.1em">{{v.n}}</div>
+<div style="font-size:21px;font-weight:600">{{v.title}}</div>
+<div style="font-size:16px;line-height:1.6;color:#475569">{{v.text}}</div>
+</div>
+</template>
+</div>
+</div>
 
-    <section class="reach-section section-pad" id="global-reach" aria-labelledby="reach-title">
-      <div class="container reach-layout">
-        <div class="reach-copy">
-          <div class="eyebrow">GLOBAL REACH. SEAMLESS EXECUTION.</div>
-          <h2 id="reach-title">Every stage, connected.</h2>
-          <p>From origin to destination, we coordinate every stage of the logistics process with a commitment to reliability, transparency, and exceptional service.</p>
-        </div>
-        <div class="route-visual" role="img" aria-label="Illustration of a connected shipment route from origin through transit to destination">
-          <div class="route-line"></div><span class="route-point origin"></span><span class="route-point transit"></span><span class="route-point destination"></span>
-          <span class="route-label origin">Origin</span><span class="route-label destination">Destination</span><span class="route-kicker">A connected global network</span>
-        </div>
-      </div>
-    </section>
+<div id="contact" style="width:100%;position:relative;overflow:hidden;background:#12244a">
+<img src="assets/truck.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block">
+<div style="position:absolute;inset:0;background:rgba(10,20,38,0.8)"></div>
+<div style="position:relative;max-width:1200px;margin:0 auto;padding:80px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:center">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:40px;letter-spacing:-0.02em;font-weight:500;color:#ffffff;font-family:'Fraunces',Georgia,serif">Request a quote</h2>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#cbd5e1">Tell us what you are shipping and where it needs to go. We reply with options and pricing.</p>
+</div>
+<div style="flex:0 1 360px;display:flex;flex-direction:column;gap:8px;color:#ffffff;font-size:16px">
+<div>richardatreat@gmail.com</div><div>Global service</div>
+</div>
+</div>
+</div>
+<div style="width:100%;background:#0b1220">
+<div style="max-width:1200px;margin:0 auto;padding:24px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:#94a3b8">
+<div>Serving global commerce since 2008</div><div>© 2008 to 2026 PrimeWay Global Express. All rights reserved</div>
+</div>
+</div>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script>
 
-    <section class="quote-section section-pad" id="quote" aria-labelledby="quote-title">
-      <div class="container quote-layout">
-        <div class="quote-intro">
-          <div class="eyebrow">Start a conversation</div>
-          <h2 id="quote-title">Let’s move your business forward.</h2>
-          <p>Tell us a little about your shipment and we’ll help you plan the next move.</p>
-        </div>
-        <form class="quote-form" id="quoteForm">
-          <label>Your name<input name="name" autocomplete="name" placeholder="Full name" required></label>
-          <label>Work email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
-          <label class="full">Origin<input name="origin" placeholder="City, country" required></label>
-          <label class="full">Destination<input name="destination" placeholder="City, country" required></label>
-          <label class="full">Shipment details<textarea name="message" placeholder="Tell us about your cargo, timing, or service needs" required></textarea></label>
-          <button class="button button-dark" type="submit">Request a Quote <span class="button-arrow" aria-hidden="true">↗</span></button>
-          <span class="quote-hint">Opens a draft to <a href="mailto:richardatreat@gmail.com">richardatreat@gmail.com</a>; review and send it.</span>
-        </form>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div class="container footer-inner">
-      <div><div class="footer-brand">GLOBAL LOGISTICS</div><p class="footer-note">Your Cargo. Our Commitment.</p></div>
-      <div class="footer-links"><a href="#services">Our Services</a><a href="#tracking">Track Shipment</a><a href="#client-portal">Client Portal</a><a href="admin.html">Admin Sign In</a><a href="mailto:richardatreat@gmail.com">Contact</a></div>
-      <div class="copyright">© <span id="year"></span> Global Logistics</div>
-    </div>
-  </footer>
-
-  <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const mainNav = document.getElementById("mainNav");
-
-    menuToggle.addEventListener("click", () => {
-      const isOpen = mainNav.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-      menuToggle.querySelector("span").textContent = isOpen ? "×" : "☰";
-    });
-
-    mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      mainNav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation");
-      menuToggle.querySelector("span").textContent = "☰";
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 0, prog: [62, 41, 15], hold: [false, false, false] }; }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      const st = this.state;
+      this.setState({ prog: st.prog.map((p, i) => st.hold[i] ? p : Math.min(99, p + 0.4)) });
+    }, 2000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  quad(p0, c, p1, t) { const u = 1 - t; return [u * u * p0[0] + 2 * u * t * c[0] + t * t * p1[0], u * u * p0[1] + 2 * u * t * c[1] + t * t * p1[1]]; }
+  poly(pts, t) {
+    const lens = [], n = pts.length - 1; let tot = 0;
+    for (let i = 0; i < n; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); lens.push(l); tot += l; }
+    let d = t * tot;
+    for (let i = 0; i < n; i++) { if (d <= lens[i] || i === n - 1) { const f = Math.min(1, d / lens[i]); return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; } d -= lens[i]; }
+    return pts[n];
+  }
+  renderVals() {
+    const st = this.state;
+    const base = [
+      { code: 'GL-1001', mode: 'Air freight', route: 'Shanghai to Rotterdam', cargo: 'Electronics, 12 pallets', glyph: '✈' },
+      { code: 'GL-1002', mode: 'Ocean freight', route: 'Rotterdam to New York', cargo: 'Retail goods, 3 containers', glyph: '🛳' },
+      { code: 'GL-1003', mode: 'Road freight', route: 'Los Angeles to Chicago', cargo: 'Machine tools, 1 crate', glyph: '🚛' }
+    ];
+    const pos = [
+      this.quad([815, 170], [650, 330], [485, 100], st.prog[0] / 100),
+      this.quad([485, 100], [380, 20], [255, 140], st.prog[1] / 100),
+      this.poly([[135, 170], [190, 176], [225, 140]], st.prog[2] / 100)
+    ];
+    const ships = base.map((b, i) => ({
+      ...b, pct: Math.round(st.prog[i]),
+      state: st.hold[i] ? 'ON HOLD' : 'In motion', stColor: st.hold[i] ? '#fca5a5' : '#c9a45c',
+      border: i === st.sel ? '#c9a45c' : '#1e2d4d', bg: i === st.sel ? '#16264a' : '#0f1a30',
+      pick: () => this.setState({ sel: i })
     }));
+    const rt = (i) => ({ stroke: i === st.sel ? '#c9a45c' : '#4a5d86', width: i === st.sel ? 3 : 1.5, op: i === st.sel ? 1 : 0.7 });
+    const mk = (i) => ({ x: pos[i][0].toFixed(1), y: pos[i][1].toFixed(1), glyph: base[i].glyph, col: st.hold[i] ? '#94a3b8' : '#c9a45c', ring: st.hold[i] ? 0 : 0.8, hold: st.hold[i] ? 'ON HOLD' : '' });
+    return {
+      ships, r0: rt(0), r1: rt(1), r2: rt(2), m0: mk(0), m1: mk(1), m2: mk(2),
+      holdLabel: st.hold[st.sel] ? 'RESUME ' + base[st.sel].code : 'PUT ' + base[st.sel].code + ' ON HOLD (DEMO)',
+      toggleHold: () => this.setState({ hold: st.hold.map((v, j) => j === st.sel ? !v : v) }),
+      services: [
+        { n: '01', title: 'Air freight', text: 'Fast, scheduled capacity for urgent and high-value cargo.' },
+        { n: '02', title: 'Ocean freight', text: 'Full and partial container loads on major trade lanes.' },
+        { n: '03', title: 'Road and rail', text: 'Reliable overland transport across regions and borders.' },
+        { n: '04', title: 'Warehousing', text: 'Storage, picking, packing and inventory handled for you.' },
+        { n: '05', title: 'Customs brokerage', text: 'Paperwork and clearance managed so cargo keeps moving.' },
+        { n: '06', title: 'Last-mile delivery', text: 'Final delivery to your customers, with proof of delivery.' }
+      ]
+    };
+  }
+}
 
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    document.getElementById("trackingForm").addEventListener("submit", event => {
-      event.preventDefault();
-      const code = document.getElementById("trackingNumber").value.trim();
-      if (!code) return;
-      window.location.href = `tracking.html?code=${encodeURIComponent(code)}&type=tracking_number`;
-    });
-
-    document.getElementById("quoteForm").addEventListener("submit", event => {
-      event.preventDefault();
-      const fields = Object.fromEntries(new FormData(event.currentTarget).entries());
-      const subject = encodeURIComponent(`Quote request: ${fields.origin} to ${fields.destination}`);
-      const body = encodeURIComponent(`Name: ${fields.name}\nEmail: ${fields.email}\nOrigin: ${fields.origin}\nDestination: ${fields.destination}\n\nShipment details:\n${fields.message}`);
-      window.location.href = `mailto:richardatreat@gmail.com?subject=${subject}&body=${body}`;
-    });
-  </script>
+DCMount(Component, 'tpl', 'app');
+</script>
 </body>
 </html>

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrimeWay Global Express Operations Console</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#0b1220;background:#0a1426}
+a{color:#cbd5e1;text-decoration:none}a:hover{color:#ffffff}
+button,input,select,textarea{font-family:inherit}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;color:#0b1220}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="width:100%;background:linear-gradient(180deg,#0a1426 0%,#0f1f3d 100%);min-height:2200px">
+<div style="max-width:1280px;margin:0 auto;padding:24px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;box-sizing:border-box">
+<a href="index.html" style="font-weight:600;font-size:22px;letter-spacing:0.02em;color:#ffffff;font-family:'Fraunces',Georgia,serif">PrimeWay Global Express <span style="font-size:14px;color:#c9a45c;font-family:'Inter',sans-serif">Operations</span></a>
+<nav style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px;font-weight:500;align-items:center">
+<a href="index.html">Website</a><a href="tracking.html">Track</a><a href="portal.html">Client portal</a>
+<template data-sc="if" value="{{loggedIn}}" hint-placeholder-val="{{ true }}"><button onClick="{{logout}}" style="height:38px;padding:0 16px;font-size:14px;font-weight:600;color:#fff;background:transparent;border:1px solid #64748b;border-radius:8px;cursor:pointer">Sign out</button></template>
+</nav>
+</div>
+<template data-sc="if" value="{{showLogin}}" hint-placeholder-val="{{ false }}">
+<div style="max-width:420px;margin:56px auto 160px;padding:0 32px;box-sizing:border-box">
+<div style="background:#fff;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:18px">
+<h1 style="margin:0;font-size:28px;letter-spacing:-0.02em;font-weight:600;font-family:'Fraunces',Georgia,serif">Administrator sign in</h1>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="ae" style="font-size:14px;font-weight:600">Email</label><input id="ae" type="text" placeholder="Email" value="{{lEmail}}" onInput="{{onLEmail}}" style="height:48px;box-sizing:border-box;padding:0 16px;font-size:16px;border:1px solid #94a3b8;border-radius:8px;background:#fff"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="ap" style="font-size:14px;font-weight:600">Password</label><input id="ap" type="password" placeholder="Password" value="{{lPw}}" onInput="{{onLPw}}" style="height:48px;box-sizing:border-box;padding:0 16px;font-size:16px;border:1px solid #94a3b8;border-radius:8px;background:#fff"></div>
+<button onClick="{{login}}" style="height:48px;font-size:15px;font-weight:600;letter-spacing:0.04em;color:#0a1426;background:#c9a45c;border:0;border-radius:8px;cursor:pointer">SIGN IN</button>
+<div style="font-size:14px;color:#b91c1c">{{lErr}}</div>
+<div style="font-size:13px;line-height:1.5;color:#475569">Demo administrator: richardatreat@gmail.com / PrimeWay2026. Production needs server-side authentication.</div>
+</div>
+</div>
+</template>
+
+<template data-sc="if" value="{{loggedIn}}" hint-placeholder-val="{{ true }}">
+<div style="max-width: 1280px; margin: 0 auto; padding: 8px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<h1 style="margin:0;font-size:40px;letter-spacing:-0.02em;font-weight:500;color:#fff;font-family:'Fraunces',Georgia,serif">Global operations center</h1>
+<div style="background:#3b2a07;border:1px solid #8a6d2c;color:#f5e3b3;border-radius:10px;padding:12px 16px;font-size:14px">DEMONSTRATION DATA. Records live in this page only and positions are manual or simulated, never live GPS.</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<template data-sc="for" list="{{metrics}}" as="k" hint-placeholder-count="7">
+<div style="flex:1 1 150px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:16px"><div style="font-size:11px;letter-spacing:0.1em;color:#94a3b8">{{k.label}}</div><div style="font-size:30px;font-weight:700;color:#fff">{{k.n}}</div></div>
+</template>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<span style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">FILTERS</span>
+<template data-sc="for" list="{{modeFilters}}" as="f" hint-placeholder-count="4">
+<button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="height:38px;padding:0 18px;font-size:13px;font-weight:600;color:{{f.fg}};background:{{f.bg}};border:1px solid {{f.bd}};border-radius:19px;cursor:pointer">{{f.label}}</button>
+</template>
+<select aria-label="Status filter" value="{{fStatus}}" onChange="{{onFStatus}}" style="height:38px;padding:0 12px;font-size:13px;border-radius:8px;border:1px solid #475569;background:#fff;color:#0b1220">
+<option value="All">All statuses</option><option value="At origin">At origin</option><option value="In transit">In transit</option><option value="Customs">Customs</option><option value="At destination">At destination</option><option value="Out for delivery">Out for delivery</option><option value="On hold">On hold</option><option value="Delivered">Delivered</option>
+</select>
+<input type="text" aria-label="Customer or carrier filter" placeholder="Customer or carrier" value="{{fText}}" onInput="{{onFText}}" style="height:38px;box-sizing:border-box;padding:0 12px;font-size:13px;border-radius:8px;border:1px solid #475569;background:#fff;color:#0b1220">
+</div>
+
+<div style="background:#0f1a30;border:1px solid #1e2d4d;border-radius:16px;overflow:hidden">
+<svg viewBox="0 0 1000 500" style="width:100%;height:auto;display:block" role="img" aria-label="World map of active shipments">
+<path d="M90 70 L200 55 L290 80 L310 130 L270 190 L235 215 L215 250 L170 215 L130 170 L100 120 Z" fill="#1c2b4a"></path>
+<path d="M330 35 L400 35 L390 85 L350 90 Z" fill="#1c2b4a"></path>
+<path d="M235 260 L300 270 L330 320 L300 400 L265 450 L245 380 L225 310 Z" fill="#1c2b4a"></path>
+<path d="M455 80 L520 70 L560 85 L545 130 L500 150 L460 130 Z" fill="#1c2b4a"></path>
+<path d="M470 160 L550 160 L590 220 L570 320 L530 370 L500 330 L480 250 Z" fill="#1c2b4a"></path>
+<path d="M560 65 L700 50 L850 70 L880 140 L830 200 L770 250 L720 220 L660 190 L600 160 L565 120 Z" fill="#1c2b4a"></path>
+<path d="M790 320 L880 320 L890 380 L830 395 L790 360 Z" fill="#1c2b4a"></path>
+<template data-sc="for" list="{{dots}}" as="d" hint-placeholder-count="4">
+<g transform="translate({{d.x}} {{d.y}})"><circle r="16" fill="{{d.c}}" opacity="0.3"></circle><text text-anchor="middle" dominant-baseline="central" font-size="18" fill="#ffffff">{{d.glyph}}</text><text x="18" y="-12" font-size="13" fill="#e2e8f0" font-family="Inter,sans-serif">{{d.label}}</text></g>
+</template>
+</svg>
+<div style="display:flex;flex-wrap:wrap;gap:20px;padding:12px 20px;border-top:1px solid #1e2d4d;font-size:13px;color:#cbd5e1"><span style="color:#c9a45c">✈ Air</span><span style="color:#7aa2f7">🛳 Ocean</span><span style="color:#86efac">🚛 Ground</span><span style="color:#94a3b8">Grey: on hold (stopped)</span><span>Showing {{shown}} of {{total}} shipments (demo positions at origin or last recorded city)</span></div>
+</div>
+
+<div style="overflow-x:auto">
+<table class="t" style="min-width:860px">
+<thead><tr>
+<th scope="col" style="width:15%;text-align:left;padding:12px 14px;font-size:12px;color:#475569;border-bottom:1px solid #e5e7eb">Tracking number</th>
+<th scope="col" style="width:17%;text-align:left;padding:12px 14px;font-size:12px;color:#475569;border-bottom:1px solid #e5e7eb">Customer</th>
+<th scope="col" style="width:20%;text-align:left;padding:12px 14px;font-size:12px;color:#475569;border-bottom:1px solid #e5e7eb">Route</th>
+<th scope="col" style="width:10%;text-align:left;padding:12px 14px;font-size:12px;color:#475569;border-bottom:1px solid #e5e7eb">Mode</th>
+<th scope="col" style="width:16%;text-align:left;padding:12px 14px;font-size:12px;color:#475569;border-bottom:1px solid #e5e7eb">Carrier</th>
+<th scope="col" style="width:14%;text-align:left;padding:12px 14px;font-size:12px;color:#475569;border-bottom:1px solid #e5e7eb">Status</th>
+<th scope="col" style="width:8%;text-align:right;padding:12px 14px;font-size:12px;color:#475569;border-bottom:1px solid #e5e7eb">Update</th>
+</tr></thead>
+<tbody>
+<template data-sc="for" list="{{rows}}" as="x" hint-placeholder-count="4">
+<tr>
+<th scope="row" style="text-align:left;padding:12px 14px;font-weight:600;border-bottom:1px solid #e5e7eb">{{x.code}}</th>
+<td style="padding:12px 14px;border-bottom:1px solid #e5e7eb">{{x.customer}}</td>
+<td style="padding:12px 14px;border-bottom:1px solid #e5e7eb">{{x.route}}</td>
+<td style="padding:12px 14px;border-bottom:1px solid #e5e7eb">{{x.mode}}</td>
+<td style="padding:12px 14px;border-bottom:1px solid #e5e7eb">{{x.carrier}}</td>
+<td style="padding:12px 14px;border-bottom:1px solid #e5e7eb">{{x.status}}</td>
+<td style="padding:12px 14px;border-bottom:1px solid #e5e7eb;text-align:right"><button onClick="{{x.choose}}" style="height:32px;padding:0 12px;font-size:12px;font-weight:600;color:#0b1220;background:#fff;border:1px solid #94a3b8;border-radius:8px;cursor:pointer">Select</button></td>
+</tr>
+</template>
+</tbody>
+</table>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:1 1 480px;min-width:0;background:#fff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:12px;letter-spacing:0.12em;color:#8a6d2c;font-weight:600">CREATE SHIPMENT</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<input type="text" aria-label="Customer" placeholder="Customer" value="{{nCustomer}}" onInput="{{onNCustomer}}" style="flex:1 1 200px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<input type="text" aria-label="Sender" placeholder="Sender" value="{{nSender}}" onInput="{{onNSender}}" style="flex:1 1 200px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<input type="text" aria-label="Recipient" placeholder="Recipient" value="{{nRecipient}}" onInput="{{onNRecipient}}" style="flex:1 1 200px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<input type="text" aria-label="Carrier" placeholder="Carrier" value="{{nCarrier}}" onInput="{{onNCarrier}}" style="flex:1 1 200px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<select aria-label="Origin" value="{{nOrigin}}" onChange="{{onNOrigin}}" style="flex:1 1 200px;min-width:0;height:42px;padding:0 10px;font-size:14px;border:1px solid #94a3b8;border-radius:8px;background:#fff"><option value="Shanghai">Origin: Shanghai</option><option value="Rotterdam">Origin: Rotterdam</option><option value="Hamburg">Origin: Hamburg</option><option value="New York">Origin: New York</option><option value="Los Angeles">Origin: Los Angeles</option><option value="Tijuana">Origin: Tijuana</option></select>
+<select aria-label="Destination" value="{{nDest}}" onChange="{{onNDest}}" style="flex:1 1 200px;min-width:0;height:42px;padding:0 10px;font-size:14px;border:1px solid #94a3b8;border-radius:8px;background:#fff"><option value="Shanghai">Destination: Shanghai</option><option value="Rotterdam">Destination: Rotterdam</option><option value="Hamburg">Destination: Hamburg</option><option value="New York">Destination: New York</option><option value="Los Angeles">Destination: Los Angeles</option><option value="Tijuana">Destination: Tijuana</option></select>
+<select aria-label="Transport mode" value="{{nMode}}" onChange="{{onNMode}}" style="flex:1 1 200px;min-width:0;height:42px;padding:0 10px;font-size:14px;border:1px solid #94a3b8;border-radius:8px;background:#fff"><option value="Air">Mode: Air</option><option value="Ocean">Mode: Ocean</option><option value="Ground">Mode: Ground</option></select>
+<input type="text" aria-label="Service level" placeholder="Service level" style="flex:1 1 200px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<input type="text" aria-label="Package count" placeholder="Package count" style="flex:1 1 140px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<input type="text" aria-label="Weight" placeholder="Weight" style="flex:1 1 140px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<input type="text" aria-label="Dimensions" placeholder="Dimensions" style="flex:1 1 140px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<input type="text" aria-label="Estimated delivery" placeholder="Estimated delivery" style="flex:1 1 140px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+</div>
+<template data-sc="if" value="{{isAir}}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-wrap:wrap;gap:12px"><input type="text" aria-label="Flight number" placeholder="Flight number" style="flex:1 1 150px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px"><input type="text" aria-label="Departure airport" placeholder="Departure airport" style="flex:1 1 150px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px"><input type="text" aria-label="Arrival airport" placeholder="Arrival airport" style="flex:1 1 150px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px"></div></template>
+<template data-sc="if" value="{{isOcean}}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:12px"><input type="text" aria-label="Vessel name" placeholder="Vessel name" style="flex:1 1 150px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px"><input type="text" aria-label="Voyage number" placeholder="Voyage number" style="flex:1 1 150px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px"><input type="text" aria-label="Container number" placeholder="Container number" style="flex:1 1 150px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px"><input type="text" aria-label="Departure port" placeholder="Departure port" style="flex:1 1 150px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px"><input type="text" aria-label="Destination port" placeholder="Destination port" style="flex:1 1 150px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px"></div></template>
+<template data-sc="if" value="{{isGround}}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:12px"><input type="text" aria-label="Vehicle" placeholder="Vehicle" style="flex:1 1 150px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px"><input type="text" aria-label="Pickup facility" placeholder="Pickup facility" style="flex:1 1 150px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px"><input type="text" aria-label="Delivery facility" placeholder="Delivery facility" style="flex:1 1 150px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px"></div></template>
+<textarea aria-label="Special instructions" placeholder="Special instructions" style="min-height:70px;box-sizing:border-box;padding:10px 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px;resize:vertical"></textarea>
+<button onClick="{{create}}" style="align-self:flex-start;height:44px;padding:0 26px;font-size:14px;font-weight:600;letter-spacing:0.05em;color:#fff;background:#0a1426;border:0;border-radius:8px;cursor:pointer">CREATE SHIPMENT</button>
+<div style="font-size:13px;color:#b91c1c">{{createMsg}}</div>
+</div>
+
+<div style="flex:1 1 380px;min-width:0;background:#fff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:12px;letter-spacing:0.12em;color:#8a6d2c;font-weight:600">CREATE CLIENT LOGIN</div>
+<input type="text" aria-label="Client company" placeholder="Company name" value="{{cCompany}}" onInput="{{onCCompany}}" style="height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<input type="email" aria-label="Client email" placeholder="Client email" value="{{cEmail}}" onInput="{{onCEmail}}" style="height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<input type="password" aria-label="Client password" placeholder="Temporary password" value="{{cPassword}}" onInput="{{onCPassword}}" style="height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<button onClick="{{createClient}}" style="align-self:flex-start;height:44px;padding:0 26px;font-size:14px;font-weight:600;letter-spacing:0.05em;color:#0a1426;background:#c9a45c;border:0;border-radius:8px;cursor:pointer">CREATE CLIENT LOGIN</button>
+<div style="font-size:13px;color:#166534">{{cMsg}}</div>
+<div style="font-size:12px;letter-spacing:0.1em;color:#8a6d2c;font-weight:600;margin-top:8px">CLIENT ACCOUNTS</div>
+<template data-sc="for" list="{{clientAccounts}}" as="a" hint-placeholder-count="2">
+<div style="font-size:14px;border-bottom:1px solid #e5e7eb;padding-bottom:8px"><strong>{{a.company}}</strong><div style="color:#475569;font-size:13px">{{a.email}}</div></div>
+</template>
+<div style="font-size:12px;color:#64748b">Accounts are demo accounts stored in this browser. They are not production authentication.</div>
+</div>
+
+<div style="flex:1 1 380px;min-width:0;background:#fff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:12px;letter-spacing:0.12em;color:#8a6d2c;font-weight:600">UPDATE SHIPMENT LOCATION</div>
+<div style="font-size:15px">Selected: <strong>{{selCode}}</strong></div>
+<input type="text" aria-label="Location" placeholder="Location" value="{{uLoc}}" onInput="{{onULoc}}" style="height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<input type="text" aria-label="Date" placeholder="Date (DD MMM YYYY)" value="{{uDate}}" onInput="{{onUDate}}" style="flex:1 1 150px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<input type="text" aria-label="Time" placeholder="Time (HH:MM UTC)" value="{{uTime}}" onInput="{{onUTime}}" style="flex:1 1 150px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+</div>
+<select aria-label="Status" value="{{uStatus}}" onChange="{{onUStatus}}" style="height:42px;padding:0 10px;font-size:14px;border:1px solid #94a3b8;border-radius:8px;background:#fff"><option value="At origin">Status: At origin</option><option value="In transit">Status: In transit</option><option value="Customs">Status: Customs</option><option value="At destination">Status: At destination</option><option value="Out for delivery">Status: Out for delivery</option><option value="On hold">Status: On hold</option><option value="Delivered">Status: Delivered</option></select>
+<input type="text" aria-label="Notes" placeholder="Notes" value="{{uNotes}}" onInput="{{onUNotes}}" style="height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<label for="sup" style="font-size:13px;color:#475569">Supporting documentation</label>
+<input id="sup" type="file" style="font-size:13px">
+<button onClick="{{record}}" style="align-self:flex-start;height:44px;padding:0 26px;font-size:14px;font-weight:600;letter-spacing:0.05em;color:#0a1426;background:#c9a45c;border:0;border-radius:8px;cursor:pointer">RECORD VERIFIED EVENT</button>
+<div style="font-size:13px;color:#475569">{{recordMsg}}</div>
+<div style="font-size:12px;letter-spacing:0.1em;color:#8a6d2c;font-weight:600;margin-top:8px">TIMELINE FOR SELECTED</div>
+<template data-sc="for" list="{{timeline}}" as="e" hint-placeholder-count="3">
+<div style="font-size:14px;border-bottom:1px solid #e5e7eb;padding-bottom:8px"><strong>{{e.status}}</strong>, {{e.loc}}<div style="color:#475569;font-size:13px">{{e.when}}. {{e.notes}}</div></div>
+</template>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-size:12px;letter-spacing:0.12em;color:#c9a45c;font-weight:600">AUDIT HISTORY</div>
+<div style="overflow-x:auto">
+<table class="t" style="min-width:760px">
+<thead><tr>
+<th scope="col" style="width:16%;text-align:left;padding:12px 14px;font-size:12px;color:#475569;border-bottom:1px solid #e5e7eb">Shipment</th>
+<th scope="col" style="width:18%;text-align:left;padding:12px 14px;font-size:12px;color:#475569;border-bottom:1px solid #e5e7eb">Updated by</th>
+<th scope="col" style="width:14%;text-align:left;padding:12px 14px;font-size:12px;color:#475569;border-bottom:1px solid #e5e7eb">Date</th>
+<th scope="col" style="width:12%;text-align:left;padding:12px 14px;font-size:12px;color:#475569;border-bottom:1px solid #e5e7eb">Time</th>
+<th scope="col" style="width:20%;text-align:left;padding:12px 14px;font-size:12px;color:#475569;border-bottom:1px solid #e5e7eb">Previous status</th>
+<th scope="col" style="width:20%;text-align:left;padding:12px 14px;font-size:12px;color:#475569;border-bottom:1px solid #e5e7eb">New status</th>
+</tr></thead>
+<tbody>
+<template data-sc="for" list="{{audit}}" as="a" hint-placeholder-count="2">
+<tr>
+<th scope="row" style="text-align:left;padding:12px 14px;font-weight:600;border-bottom:1px solid #e5e7eb">{{a.code}}</th>
+<td style="padding:12px 14px;border-bottom:1px solid #e5e7eb">{{a.by}}</td>
+<td style="padding:12px 14px;border-bottom:1px solid #e5e7eb">{{a.date}}</td>
+<td style="padding:12px 14px;border-bottom:1px solid #e5e7eb">{{a.time}}</td>
+<td style="padding:12px 14px;border-bottom:1px solid #e5e7eb">{{a.prev}}</td>
+<td style="padding:12px 14px;border-bottom:1px solid #e5e7eb">{{a.next}}</td>
+</tr>
+</template>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+</template>
+
+</div>
+</template>
+<script src="runtime.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let clientAccounts = [];
+    try { clientAccounts = JSON.parse(localStorage.getItem('primeway_client_accounts') || '[]'); } catch (err) {}
+    this.state = {
+      lEmail: '', lPw: '', lErr: '', loggedIn: false, fMode: 'All', fStatus: 'All', fText: '', sel: 'GLX-48210731',
+      nCustomer: '', nSender: '', nRecipient: '', nCarrier: '', nOrigin: 'Shanghai', nDest: 'Rotterdam', nMode: 'Air', createMsg: '', nextNo: 1,
+      cCompany: '', cEmail: '', cPassword: '', cMsg: '', clientAccounts,
+      uLoc: '', uDate: '', uTime: '', uStatus: 'In transit', uNotes: '', recordMsg: '',
+      list: [
+        { code: 'GLX-48210731', customer: 'Northwind Foods', origin: 'Shanghai', dest: 'Rotterdam', mode: 'Air', carrier: 'Global Air Cargo', status: 'In transit', x: 690, y: 215, events: [{ status: 'In transit', loc: 'Over Central Asia', when: '14 Dec 2026, 14:20 UTC', notes: 'Demo event' }] },
+        { code: 'GLX-77305518', customer: 'Atlas Retail', origin: 'Rotterdam', dest: 'New York', mode: 'Ocean', carrier: 'Meridian Lines', status: 'In transit', x: 400, y: 125, events: [{ status: 'In transit', loc: 'North Atlantic', when: '14 Dec 2026, 09:02 UTC', notes: 'Demo event' }] },
+        { code: 'GLX-30918842', customer: 'Bluepeak Tools', origin: 'Los Angeles', dest: 'Chicago', mode: 'Ground', carrier: 'Continental Freight', status: 'Out for delivery', x: 190, y: 176, events: [{ status: 'Out for delivery', loc: 'Near Dallas, TX', when: '14 Dec 2026, 12:40 UTC', notes: 'Demo event' }] },
+        { code: 'GLX-55120096', customer: 'Atlas Retail', origin: 'Singapore', dest: 'Hamburg', mode: 'Ocean', carrier: 'Meridian Lines', status: 'Customs', x: 500, y: 95, events: [{ status: 'Customs', loc: 'Hamburg', when: '13 Dec 2026, 21:15 UTC', notes: 'Demo event' }] }
+      ],
+      audit: [{ code: 'GLX-55120096', by: 'ops.user (demo)', date: '13 Dec 2026', time: '21:15 UTC', prev: 'In transit', next: 'Customs' }]
+    };
+  }
+  renderVals() {
+    const st = this.state;
+    const cities = { 'Shanghai': [815, 170], 'Rotterdam': [485, 100], 'Hamburg': [500, 95], 'New York': [255, 140], 'Los Angeles': [135, 170], 'Tijuana': [140, 178] };
+    const statuses = ['At origin', 'In transit', 'Customs', 'At destination', 'Out for delivery', 'Delivered'];
+    const ft = st.fText.trim().toLowerCase();
+    const shown = st.list.filter((x) =>
+      (st.fMode === 'All' || x.mode === st.fMode) && (st.fStatus === 'All' || x.status === st.fStatus) &&
+      (!ft || x.customer.toLowerCase().includes(ft) || x.carrier.toLowerCase().includes(ft)));
+    const col = { Air: '#c9a45c', Ocean: '#7aa2f7', Ground: '#86efac' };
+    const glyph = { Air: '✈', Ocean: '🛳', Ground: '🚛' };
+    const setS = (k) => (e) => this.setState({ [k]: e.target.value });
+    const sel = st.list.find((x) => x.code === st.sel) || st.list[0];
+    const now = new Date();
+    return {
+      loggedIn: st.loggedIn, showLogin: !st.loggedIn,
+      lEmail: st.lEmail, onLEmail: setS('lEmail'), lPw: st.lPw, onLPw: setS('lPw'), lErr: st.lErr,
+      login: async () => {
+        try {
+          const ok = st.lEmail.trim().toLowerCase() === 'richardatreat@gmail.com';
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(st.lPw));
+          const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+          if (ok && hex === 'c5aec814e9e389a39842760659bf6f655db7b9148e4557a58b500f88894e66dd') this.setState({ loggedIn: true, lPw: '', lErr: '' });
+          else this.setState({ lErr: 'Incorrect email or password.' });
+        } catch (err) { this.setState({ lErr: 'Sign in is unavailable in this view.' }); }
+      },
+      logout: () => this.setState({ loggedIn: false }),
+      metrics: [['ACTIVE SHIPMENTS', st.list.filter((x) => x.status !== 'Delivered').length], ['IN TRANSIT', 'In transit'], ['AT ORIGIN', 'At origin'], ['AT DESTINATION', 'At destination'], ['CUSTOMS', 'Customs'], ['OUT FOR DELIVERY', 'Out for delivery'], ['ON HOLD', 'On hold'], ['DELIVERED', 'Delivered']]
+        .map((m) => ({ label: m[0], n: typeof m[1] === 'number' ? m[1] : st.list.filter((x) => x.status === m[1]).length })),
+      modeFilters: ['All', 'Air', 'Ocean', 'Ground'].map((n) => ({ label: n === 'All' ? 'All modes' : n, on: st.fMode === n, fg: st.fMode === n ? '#0a1426' : '#e2e8f0', bg: st.fMode === n ? '#c9a45c' : 'transparent', bd: st.fMode === n ? '#c9a45c' : '#475569', pick: () => this.setState({ fMode: n }) })),
+      fStatus: st.fStatus, onFStatus: setS('fStatus'), fText: st.fText, onFText: setS('fText'),
+      dots: shown.map((x) => ({ x: x.x, y: x.y, c: x.status === 'On hold' ? '#94a3b8' : col[x.mode], glyph: glyph[x.mode], label: x.status === 'On hold' ? x.code + ' (ON HOLD)' : x.code })),
+      shown: shown.length, total: st.list.length,
+      rows: shown.map((x) => ({ code: x.code, customer: x.customer, route: x.origin + ' to ' + x.dest, mode: x.mode, carrier: x.carrier, status: x.status, choose: () => this.setState({ sel: x.code, recordMsg: '' }) })),
+      nCustomer: st.nCustomer, onNCustomer: setS('nCustomer'), nSender: st.nSender, onNSender: setS('nSender'), nRecipient: st.nRecipient, onNRecipient: setS('nRecipient'), nCarrier: st.nCarrier, onNCarrier: setS('nCarrier'),
+      nOrigin: st.nOrigin, onNOrigin: setS('nOrigin'), nDest: st.nDest, onNDest: setS('nDest'), nMode: st.nMode, onNMode: setS('nMode'),
+      isAir: st.nMode === 'Air', isOcean: st.nMode === 'Ocean', isGround: st.nMode === 'Ground',
+      cCompany: st.cCompany, onCCompany: setS('cCompany'), cEmail: st.cEmail, onCEmail: setS('cEmail'),
+      cPassword: st.cPassword, onCPassword: setS('cPassword'), cMsg: st.cMsg, clientAccounts: st.clientAccounts,
+      createClient: async () => {
+        const company = st.cCompany.trim();
+        const email = st.cEmail.trim().toLowerCase();
+        if (!company || !email || st.cPassword.length < 6) {
+          this.setState({ cMsg: 'Company, email and a password of at least 6 characters are required.' });
+          return;
+        }
+        if (st.clientAccounts.some((a) => a.email === email)) {
+          this.setState({ cMsg: 'A client account already exists for this email.' });
+          return;
+        }
+        try {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(st.cPassword));
+          const passwordHash = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+          const accounts = [...st.clientAccounts, { company, email, passwordHash }];
+          localStorage.setItem('primeway_client_accounts', JSON.stringify(accounts));
+          this.setState({ clientAccounts: accounts, cCompany: '', cEmail: '', cPassword: '', cMsg: 'Client login created for ' + email + '.' });
+        } catch (err) { this.setState({ cMsg: 'Could not create the client login in this browser.' }); }
+      },
+      createMsg: st.createMsg,
+      create: () => {
+        if (!st.nCustomer.trim() || !st.nCarrier.trim()) { this.setState({ createMsg: 'Customer and carrier are required.' }); return; }
+        if (st.nOrigin === st.nDest) { this.setState({ createMsg: 'Origin and destination must differ.' }); return; }
+        const c = cities[st.nOrigin];
+        const code = 'GLX-9000' + String(st.nextNo).padStart(4, '0');
+        const rec = { code, customer: st.nCustomer.trim(), origin: st.nOrigin, dest: st.nDest, mode: st.nMode, carrier: st.nCarrier.trim(), status: 'At origin', x: c[0], y: c[1], events: [{ status: 'At origin', loc: st.nOrigin, when: 'Created in this demo', notes: 'Shipment created' }] };
+        this.setState({ list: [...st.list, rec], nextNo: st.nextNo + 1, nCustomer: '', nSender: '', nRecipient: '', nCarrier: '', createMsg: 'Created ' + code + ' (demo, not saved).', sel: code });
+      },
+      selCode: sel.code,
+      uLoc: st.uLoc, onULoc: setS('uLoc'), uDate: st.uDate, onUDate: setS('uDate'), uTime: st.uTime, onUTime: setS('uTime'), uStatus: st.uStatus, onUStatus: setS('uStatus'), uNotes: st.uNotes, onUNotes: setS('uNotes'),
+      recordMsg: st.recordMsg,
+      record: () => {
+        if (!st.uLoc.trim() || !st.uDate.trim() || !st.uTime.trim()) { this.setState({ recordMsg: 'Location, date and time are required.' }); return; }
+        const ev = { status: st.uStatus, loc: st.uLoc.trim(), when: st.uDate.trim() + ', ' + st.uTime.trim(), notes: st.uNotes.trim() || 'No notes' };
+        const au = { code: sel.code, by: 'admin (demo)', date: st.uDate.trim(), time: st.uTime.trim(), prev: sel.status, next: st.uStatus };
+        this.setState({
+          list: st.list.map((x) => x.code === sel.code ? { ...x, status: st.uStatus, events: [ev, ...x.events] } : x),
+          audit: [au, ...st.audit], uLoc: '', uNotes: '', recordMsg: 'Event recorded and added to the timeline.'
+        });
+      },
+      timeline: sel.events,
+      audit: st.audit
+    };
+  }
+}
+
+DCMount(Component, 'tpl', 'app');
+</script>
+</body>
+</html>

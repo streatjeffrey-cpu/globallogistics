@@ -1,939 +1,302 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0e1b28">
-  <meta name="description" content="Track a Global Logistics shipment with clear, timestamped status and verified movement updates.">
-  <title>Shipment Tracking | Global Logistics</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <style>
-    :root {
-      color-scheme: light;
-      --navy: #101d2b;
-      --navy-2: #172a3a;
-      --ink: #1b2a36;
-      --muted: #74808a;
-      --gold: #c9a65f;
-      --paper: #f3f5f6;
-      --line: #e4e9ec;
-      --white: #fff;
-      --green: #2b896e;
-      --shadow: 0 18px 48px rgba(16, 29, 43, .08);
-      font-family: "DM Sans", sans-serif;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.55; -webkit-font-smoothing: antialiased; }
-    button, input { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    a { color: inherit; text-decoration: none; }
-    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #d5b66e; outline-offset: 3px; }
-    .container { width: min(1320px, calc(100% - 56px)); margin-inline: auto; }
-    .topbar { color: #e6eaed; background: #0a141f; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
-    .topbar-inner { min-height: 36px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .topbar span:last-child { color: #c7d0d5; }
-    .site-header { position: sticky; top: 0; z-index: 20; color: var(--white); background: rgba(16,29,43,.96); border-bottom: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(16px); }
-    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; color: var(--gold); border: 1px solid rgba(201,166,95,.7); font: 800 13px Manrope, sans-serif; transform: rotate(45deg); }
-    .brand-mark span { transform: rotate(-45deg); }
-    .brand-name { display: block; font: 800 12px Manrope, sans-serif; letter-spacing: .16em; }
-    .brand-tag { display: block; margin-top: 3px; color: #9daab3; font-size: 8px; letter-spacing: .18em; }
-    .header-links { display: flex; align-items: center; gap: 24px; color: #d3dade; font-size: 11px; font-weight: 600; }
-    .header-links a:hover { color: #ead7a8; }
-    .header-links .portal-link { padding: 11px 15px; color: var(--navy); background: var(--gold); }
-    .lookup-hero { position: relative; overflow: hidden; color: var(--white); background: radial-gradient(ellipse at 82% 18%, rgba(86,125,151,.23), transparent 38%), linear-gradient(117deg, #102031, #193246 62%, #20394c); }
-    .lookup-hero::after { position: absolute; inset: 0; content: ""; pointer-events: none; opacity: .14; background: repeating-linear-gradient(130deg, transparent 0 65px, rgba(255,255,255,.1) 66px, transparent 67px 135px); }
-    .lookup-layout { position: relative; z-index: 1; display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: 72px; padding-block: 66px 72px; }
-    .eyebrow { color: #e1c98e; font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
-    .lookup-copy h1 { margin: 15px 0 17px; font: 400 clamp(42px, 5vw, 66px)/1.07 Georgia, serif; letter-spacing: -.045em; }
-    .lookup-copy h1 em { color: #e4ce9a; font-weight: 400; }
-    .lookup-copy p { max-width: 470px; margin: 0; color: #c2cbd1; font-size: 13px; line-height: 1.85; }
-    .lookup-card { padding: 27px; color: var(--ink); background: var(--white); box-shadow: 0 24px 70px rgba(4,12,19,.22); }
-    .lookup-card-label { display: block; margin-bottom: 9px; font-size: 10px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
-    .lookup-line { display: flex; gap: 9px; }
-    .lookup-line input { min-width: 0; min-height: 53px; flex: 1; padding: 0 15px; color: var(--ink); background: #fbfcfc; border: 1px solid #dce3e6; border-radius: 0; font-size: 13px; }
-    .primary-button { min-height: 53px; padding: 0 20px; color: var(--white); background: var(--navy); border: 1px solid var(--navy); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background .2s ease, transform .2s ease; }
-    .primary-button:hover { background: #263d50; transform: translateY(-1px); }
-    .identifier-title { margin: 19px 0 9px; color: #78838b; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-    .identifier-options { display: flex; flex-wrap: wrap; gap: 7px; }
-    .identifier-option { position: relative; display: inline-flex; cursor: pointer; }
-    .identifier-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-    .identifier-option span { padding: 7px 10px; color: #55616a; background: #f5f7f8; border: 1px solid #e6eaec; font-size: 9px; font-weight: 600; transition: .18s ease; }
-    .identifier-option input:checked + span { color: #725d31; background: #f8f2e3; border-color: #ddca9e; }
-    .lookup-message { min-height: 20px; margin-top: 13px; color: #a34539; font-size: 11px; }
-    .lookup-message:empty { display: none; }
-    .lookup-help { margin-top: 10px; color: #849098; font-size: 9px; }
-    .lookup-help strong { color: #65717a; }
-    main { padding-bottom: 70px; }
-    .dashboard { display: none; }
-    .dashboard.visible { display: block; }
-    .status-strip { margin-top: 26px; display: grid; grid-template-columns: 1.1fr 1fr 1.4fr 1fr 1fr; overflow: hidden; background: var(--white); border: 1px solid var(--line); box-shadow: 0 8px 26px rgba(16,29,43,.04); }
-    .status-cell { min-width: 0; padding: 18px 20px; border-right: 1px solid var(--line); }
-    .status-cell:last-child { border-right: 0; }
-    .status-label { display: block; margin-bottom: 6px; color: #839099; font-size: 8px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-    .status-value { display: block; overflow: hidden; color: var(--ink); font: 700 12px Manrope, sans-serif; text-overflow: ellipsis; white-space: nowrap; }
-    .status-value.large { font-size: 15px; text-transform: uppercase; }
-    .status-pill { display: inline-flex; align-items: center; gap: 7px; color: #1c6e58; }
-    .status-pill.hold { color: #8a7040; }
-    .status-pill.hold::before { background: #c49c50; }
-    .status-pill::before { width: 7px; height: 7px; content: ""; border-radius: 50%; background: #46a587; }
-    .data-banner { margin-top: 14px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #596973; background: #e8eef1; border: 1px solid #dbe3e7; font-size: 10px; }
-    .data-banner strong { color: #314858; letter-spacing: .08em; }
-    .data-banner .data-key { display: flex; flex-wrap: wrap; gap: 15px; }
-    .data-banner .data-key span { display: inline-flex; align-items: center; gap: 5px; }
-    .data-dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: #b28942; }
-    .data-dot.live { background: #33a782; }
-    .data-dot.estimated { background: #4a87be; }
-    .data-dot.scheduled { background: #8d78ba; }
-    .dashboard-grid { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .75fr); gap: 18px; align-items: stretch; }
-    .card { min-width: 0; background: var(--white); border: 1px solid var(--line); box-shadow: 0 8px 26px rgba(16,29,43,.035); }
-    .card-head { min-height: 69px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); }
-    .card-title { margin: 0; color: var(--ink); font: 700 14px Manrope, sans-serif; }
-    .card-kicker { margin: 3px 0 0; color: #8a969d; font-size: 9px; }
-    .card-content { padding: 19px 20px; }
-    .map-card { display: flex; flex-direction: column; }
-    .map-wrap { position: relative; min-height: 420px; flex: 1; background: #e5ebee; }
-    #shipmentMap { width: 100%; height: 100%; min-height: 420px; z-index: 1; background: #e5ebee; }
-    .map-note { position: absolute; z-index: 500; right: 12px; bottom: 12px; max-width: 275px; padding: 8px 10px; color: #43535d; background: rgba(255,255,255,.94); border: 1px solid rgba(16,29,43,.1); box-shadow: 0 5px 16px rgba(16,29,43,.1); font-size: 9px; line-height: 1.5; }
-    .map-legend { position: absolute; z-index: 500; top: 12px; left: 12px; padding: 9px 11px; display: grid; gap: 6px; color: #42515b; background: rgba(255,255,255,.94); border: 1px solid rgba(16,29,43,.1); font-size: 9px; }
-    .map-legend span { display: flex; align-items: center; gap: 7px; }
-    .legend-mark { width: 8px; height: 8px; display: inline-block; border-radius: 50%; background: #2b896e; }
-    .legend-mark.current { width: 10px; height: 10px; background: #c49c50; border: 2px solid #fff; box-shadow: 0 0 0 1px #b58b3f; }
-    .legend-mark.destination { background: #354c5b; }
-    .leaflet-popup-content-wrapper { border-radius: 2px; }
-    .leaflet-container { font-family: "DM Sans", sans-serif; }
-    .movement-card { display: flex; flex-direction: column; }
-    .movement-primary { padding: 22px 20px; color: var(--white); background: linear-gradient(130deg, #14283a, #223c50); }
-    .movement-primary .label { color: #b7c5ce; font-size: 8px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-    .movement-primary .place { margin: 7px 0 3px; font: 600 21px/1.2 Manrope, sans-serif; }
-    .movement-primary .sub { color: #b6c4cc; font-size: 10px; }
-    .movement-route { margin-top: 18px; display: grid; grid-template-columns: 1fr 22px 1fr; align-items: center; gap: 6px; color: #eef2f4; font-size: 10px; }
-    .movement-route span:nth-child(2) { color: var(--gold); text-align: center; }
-    .movement-route strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .movement-route small { display: block; margin-top: 3px; color: #aebcc4; font-size: 8px; text-transform: uppercase; letter-spacing: .08em; }
-    .movement-facts { padding: 7px 20px 14px; }
-    .fact-row { padding: 12px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid #edf0f1; }
-    .fact-row:last-child { border-bottom: 0; }
-    .fact-row span { color: #7d8990; font-size: 9px; }
-    .fact-row strong { max-width: 62%; color: #35454f; font-size: 10px; font-weight: 700; text-align: right; }
-    .mini-status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; color: #74602f; background: #f7f1e4; font-size: 8px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
-    .section-grid { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 18px; }
-    .mode-tabs { display: flex; gap: 5px; }
-    .mode-tab { padding: 7px 10px; color: #7a858d; background: #f6f8f9; border: 1px solid #e8ecee; font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .mode-tab.active { color: #735d30; background: #f8f2e4; border-color: #e2d0a6; }
-    .mode-tab.unavailable { color: #a4adb3; }
-    .mode-icon { margin-right: 4px; font-size: 11px; }
-    .transport-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-    .transport-fact { min-height: 70px; padding: 12px; background: #f7f9fa; border: 1px solid #edf0f1; }
-    .transport-fact small { display: block; margin-bottom: 6px; color: #859199; font-size: 8px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
-    .transport-fact strong { display: block; overflow-wrap: anywhere; color: #354650; font-size: 10px; font-weight: 700; }
-    .timeline { padding: 20px; }
-    .timeline-list { position: relative; margin: 0; padding: 0; list-style: none; }
-    .timeline-list::before { position: absolute; top: 5px; bottom: 12px; left: 8px; width: 1px; content: ""; background: #dce3e6; }
-    .timeline-item { position: relative; padding: 0 0 22px 29px; }
-    .timeline-item:last-child { padding-bottom: 0; }
-    .timeline-dot { position: absolute; top: 3px; left: 3px; width: 11px; height: 11px; border: 2px solid #fff; border-radius: 50%; background: #ba9652; box-shadow: 0 0 0 1px #ba9652; }
-    .timeline-item .event-heading { display: flex; justify-content: space-between; gap: 14px; }
-    .timeline-item h3 { margin: 0; color: #2a3a45; font-size: 11px; font-weight: 700; }
-    .timeline-item time { flex: 0 0 auto; color: #7b888f; font-size: 9px; }
-    .timeline-item p { margin: 5px 0 0; color: #65737b; font-size: 10px; }
-    .event-meta { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: #829098; font-size: 8px; }
-    .empty-note { padding: 18px; color: #73818a; background: #f7f9fa; border: 1px dashed #dce3e6; font-size: 10px; line-height: 1.7; }
-    .details-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-    .detail { min-height: 67px; padding: 12px 15px; border-right: 1px solid #edf0f1; border-bottom: 1px solid #edf0f1; }
-    .detail:nth-child(3n) { border-right: 0; }
-    .detail small { display: block; margin-bottom: 5px; color: #859199; font-size: 8px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
-    .detail strong { display: block; overflow-wrap: anywhere; color: #354650; font-size: 10px; font-weight: 700; }
-    .bottom-grid { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .document-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .document-item { padding: 10px; display: flex; align-items: center; gap: 9px; color: #77848c; background: #f8f9fa; border: 1px solid #edf0f1; font-size: 9px; }
-    .document-icon { width: 26px; height: 28px; display: grid; place-items: center; color: #a17d3d; background: #f4eedf; font-size: 12px; }
-    .document-item strong { display: block; color: #52616a; font-size: 9px; }
-    .document-item small { color: #9aa4aa; font-size: 8px; }
-    .alerts-list { display: grid; gap: 11px; }
-    .alert-row { display: flex; gap: 9px; align-items: flex-start; color: #5d6b73; font-size: 10px; }
-    .alert-check { flex: 0 0 auto; width: 16px; height: 16px; display: grid; place-items: center; color: #2d7b65; background: #e8f4ef; font-size: 9px; }
-    .alert-foot { margin: 14px 0 0; padding-top: 12px; color: #8a969d; border-top: 1px solid #edf0f1; font-size: 9px; line-height: 1.6; }
-    .client-cta { margin-top: 18px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; color: #dfe6ea; background: #172a3a; }
-    .client-cta strong { display: block; color: #fff; font: 700 12px Manrope, sans-serif; }
-    .client-cta span { display: block; margin-top: 3px; color: #b5c1c8; font-size: 9px; }
-    .client-cta a { flex: 0 0 auto; padding: 9px 12px; color: var(--navy); background: var(--gold); font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .global-foot { padding: 26px 0 36px; color: #96a2aa; font-size: 9px; }
-    .global-foot-inner { display: flex; justify-content: space-between; gap: 18px; border-top: 1px solid #dfe5e8; padding-top: 17px; }
-    .global-foot a { text-decoration: underline; text-underline-offset: 2px; }
-    [hidden] { display: none !important; }
-    @media (max-width: 1000px) {
-      .lookup-layout { grid-template-columns: 1fr 1.1fr; gap: 35px; }
-      .status-strip { grid-template-columns: repeat(3, 1fr); }
-      .status-cell:nth-child(3) { border-right: 0; }
-      .status-cell:nth-child(n+4) { border-top: 1px solid var(--line); }
-      .dashboard-grid, .section-grid { grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); }
-    }
-    @media (max-width: 760px) {
-      .container { width: calc(100% - 32px); }
-      .header-inner { min-height: 68px; }
-      .header-links { gap: 12px; font-size: 9px; }
-      .header-links a:first-child { display: none; }
-      .header-links .portal-link { padding: 9px 10px; }
-      .lookup-layout { grid-template-columns: 1fr; gap: 27px; padding-block: 42px; }
-      .lookup-copy h1 { max-width: 550px; font-size: 48px; }
-      .lookup-card { padding: 21px; }
-      .dashboard-grid, .section-grid, .bottom-grid { grid-template-columns: 1fr; }
-      .status-strip { grid-template-columns: repeat(2, 1fr); }
-      .status-cell:nth-child(2n) { border-right: 0; }
-      .status-cell:nth-child(3) { border-right: 1px solid var(--line); }
-      .status-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
-      .status-cell:nth-child(5) { grid-column: 1 / -1; border-right: 0; }
-      .map-wrap, #shipmentMap { min-height: 330px; }
-      .data-banner { align-items: flex-start; flex-direction: column; }
-      .global-foot-inner { flex-direction: column; }
-    }
-    @media (max-width: 480px) {
-      .topbar-inner { justify-content: center; min-height: 30px; font-size: 8px; }
-      .topbar span:last-child { display: none; }
-      .brand-name { font-size: 10px; }
-      .brand-tag { font-size: 7px; }
-      .header-links { gap: 9px; font-size: 8px; }
-      .header-links .portal-link { padding: 8px; }
-      .lookup-copy h1 { font-size: 42px; }
-      .lookup-copy p { font-size: 12px; }
-      .lookup-line { flex-direction: column; }
-      .lookup-line input, .primary-button { width: 100%; }
-      .identifier-options { display: grid; grid-template-columns: 1fr 1fr; }
-      .identifier-option span { width: 100%; text-align: center; }
-      .status-cell { padding: 13px 12px; }
-      .status-value { font-size: 10px; }
-      .status-value.large { font-size: 12px; }
-      .card-head { padding: 14px; align-items: flex-start; flex-direction: column; }
-      .card-content, .timeline { padding: 14px; }
-      .transport-grid { grid-template-columns: repeat(2, 1fr); }
-      .details-grid { grid-template-columns: repeat(2, 1fr); }
-      .detail:nth-child(3n) { border-right: 1px solid #edf0f1; }
-      .detail:nth-child(2n) { border-right: 0; }
-      .document-list { grid-template-columns: 1fr; }
-      .timeline-item .event-heading { flex-direction: column; gap: 3px; }
-      .client-cta { align-items: flex-start; flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipment tracking command center</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#0b1220;background:#0a1426}
+a{color:#cbd5e1;text-decoration:none}a:hover{color:#ffffff}
+button,input{font-family:inherit}
+</style>
+
 </head>
 <body>
-  <div class="topbar"><div class="container topbar-inner"><span>Global Logistics · Exceptional Precision</span><span>Secure shipment visibility</span></div></div>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Global Logistics home">
-        <span class="brand-mark" aria-hidden="true"><span>GL</span></span>
-        <span><span class="brand-name">GLOBAL LOGISTICS</span><span class="brand-tag">WORLDWIDE SHIPPING SOLUTIONS</span></span>
-      </a>
-      <nav class="header-links" aria-label="Main navigation">
-        <a href="index.html#services">Our services</a>
-        <a href="index.html#quote">Request a quote</a>
-        <a class="portal-link" href="mailto:richardatreat@gmail.com?subject=Client%20Portal%20Access">Client access ↗</a>
-      </nav>
-    </div>
-  </header>
+<div id="app"></div>
+<template id="tpl">
 
-  <section class="lookup-hero" aria-labelledby="lookup-title">
-    <div class="container lookup-layout">
-      <div class="lookup-copy">
-        <div class="eyebrow">PREMIUM GLOBAL SHIPMENT TRACKING</div>
-        <h1 id="lookup-title">Shipment tracking,<br><em>with precision.</em></h1>
-        <p>Access the latest recorded information for international freight, air cargo, ocean shipments, and ground transportation. Each update is clearly identified by its source and verification status.</p>
-      </div>
-      <div class="lookup-card">
-        <form id="lookupForm">
-          <label class="lookup-card-label" for="trackingCode">Track your shipment</label>
-          <div class="lookup-line">
-            <input id="trackingCode" name="trackingCode" autocomplete="off" placeholder="Enter your tracking number" required>
-            <button class="primary-button" id="trackButton" type="submit">Track shipment <span aria-hidden="true">↗</span></button>
-          </div>
-          <fieldset style="border:0;padding:0;margin:0">
-            <legend class="identifier-title">Track by identifier</legend>
-            <div class="identifier-options">
-              <label class="identifier-option"><input type="radio" name="identifierType" value="tracking_number" checked><span>Tracking number</span></label>
-              <label class="identifier-option"><input type="radio" name="identifierType" value="reference"><span>Shipment reference</span></label>
-              <label class="identifier-option"><input type="radio" name="identifierType" value="container"><span>Container number</span></label>
-              <label class="identifier-option"><input type="radio" name="identifierType" value="air_waybill"><span>Air waybill</span></label>
-              <label class="identifier-option"><input type="radio" name="identifierType" value="bill_of_lading"><span>Bill of lading</span></label>
-            </div>
-          </fieldset>
-          <div class="lookup-message" id="lookupMessage" role="alert" aria-live="polite"></div>
-        </form>
-        <div class="lookup-help"><strong>Need help?</strong> Contact <a href="mailto:richardatreat@gmail.com">Global Logistics support</a>.</div>
-      </div>
-    </div>
-  </section>
+<div style="width:100%;background:linear-gradient(180deg,#0a1426 0%,#0f1f3d 100%);min-height:1800px">
 
-  <main>
-    <div class="container dashboard" id="dashboard" aria-live="polite">
-      <section class="status-strip" aria-label="Shipment status summary">
-        <div class="status-cell"><span class="status-label">Shipment status</span><strong class="status-value large status-pill" id="summaryStatus">—</strong></div>
-        <div class="status-cell"><span class="status-label">Tracking number</span><strong class="status-value" id="summaryCode">—</strong></div>
-        <div class="status-cell"><span class="status-label">Current location</span><strong class="status-value" id="summaryLocation">—</strong></div>
-        <div class="status-cell"><span class="status-label">Estimated delivery · UTC</span><strong class="status-value" id="summaryEta">—</strong></div>
-        <div class="status-cell"><span class="status-label">Last recorded · UTC</span><strong class="status-value" id="summaryUpdated">—</strong></div>
-      </section>
+<div style="max-width:1280px;margin:0 auto;padding:24px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;box-sizing:border-box">
+<a href="index.html" style="font-weight:600;font-size:22px;letter-spacing:0.02em;color:#ffffff;font-family:'Fraunces',Georgia,serif">PrimeWay Global Express</a>
+<nav style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px;font-weight:500;align-items:center">
+<a href="index.html">Home</a><a href="tracking.html" style="color:#c9a45c">Track</a><a href="portal.html">Client portal</a><a href="operations-console.html" style="color:#0a1426;background:#c9a45c;padding:9px 18px;border-radius:8px;font-weight:600">Operations</a>
+</nav>
+</div>
 
-      <div class="data-banner">
-        <span><strong id="dataHeadline">LIVE DATA SOURCE NOT CONNECTED</strong> <span id="dataExplanation">Tracking displays shipment records and operator-verified updates only.</span></span>
-        <span class="data-key" aria-label="Data status legend">
-          <span><i class="data-dot live"></i>Live feed</span>
-          <span><i class="data-dot"></i>Last verified</span>
-          <span><i class="data-dot estimated"></i>Estimated</span>
-          <span><i class="data-dot scheduled"></i>Scheduled</span>
-        </span>
-      </div>
+<div style="max-width:1280px;margin:0 auto;padding:16px 32px 96px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
 
-      <section class="dashboard-grid" aria-label="Live shipment command center">
-        <article class="card map-card">
-          <div class="card-head">
-            <div><h2 class="card-title">Global movement map</h2><p class="card-kicker" id="mapCaption">Shipment coordinates appear only when recorded in the shipment data.</p></div>
-            <span class="mini-status" id="mapStatus">Awaiting position</span>
-          </div>
-          <div class="map-wrap">
-            <div id="shipmentMap" aria-label="Interactive map displaying supplied shipment coordinates"></div>
-            <div class="map-legend">
-              <span><i class="legend-mark"></i>Origin</span>
-              <span><i class="legend-mark current"></i>Last verified position</span>
-              <span><i class="legend-mark destination"></i>Destination</span>
-            </div>
-            <div class="map-note">Route lines are indicative endpoint corridors—not live navigation or GPS paths. Live position requires a connected carrier feed.</div>
-          </div>
-        </article>
-        <article class="card movement-card">
-          <div class="card-head"><div><h2 class="card-title">Current movement</h2><p class="card-kicker">Most recent shipment information</p></div><span class="mini-status" id="movementMode">MODE —</span></div>
-          <div class="movement-primary">
-            <div class="label" id="locationLabel">Last verified location</div>
-            <div class="place" id="movementLocation">Awaiting first update</div>
-            <div class="sub" id="movementDataStatus">No movement position has been recorded.</div>
-            <div class="movement-route">
-              <div><strong id="movementOrigin">—</strong><small>Origin</small></div>
-              <span aria-hidden="true">→</span>
-              <div style="text-align:right"><strong id="movementDestination">—</strong><small>Destination</small></div>
-            </div>
-          </div>
-          <div class="movement-facts">
-            <div class="fact-row"><span>Distance remaining</span><strong id="distanceRemaining">Not available</strong></div>
-            <div class="fact-row"><span>Estimated arrival</span><strong id="movementEta">Not scheduled</strong></div>
-            <div class="fact-row"><span>Last verified update</span><strong id="movementUpdated">No update recorded</strong></div>
-            <div class="fact-row"><span>Movement status</span><strong id="movementStatus">—</strong></div>
-          </div>
-        </article>
-      </section>
+<div style="display:flex;flex-direction:column;gap:14px;max-width:760px">
+<div style="font-size:13px;font-weight:600;color:#c9a45c;letter-spacing:0.14em;text-transform:uppercase">Track your shipment</div>
+<h1 style="margin:0;font-size:44px;line-height:1.1;letter-spacing:-0.02em;font-weight:500;color:#ffffff;font-family:'Fraunces',Georgia,serif">Enter your tracking number to see the latest verified information.</h1>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<input type="text" aria-label="Tracking number" placeholder="{{placeholder}}" value="{{q}}" onInput="{{onQ}}" style="flex:1 1 280px;min-width:0;height:52px;box-sizing:border-box;padding:0 18px;font-size:16px;border:1px solid #475569;border-radius:10px;background:#ffffff;color:#0b1220">
+<button onClick="{{search}}" style="height:52px;padding:0 30px;font-size:15px;font-weight:600;letter-spacing:0.04em;color:#0a1426;background:#c9a45c;border:0;border-radius:10px;cursor:pointer">TRACK SHIPMENT</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<template data-sc="for" list="{{methods}}" as="m" hint-placeholder-count="5">
+<button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height:36px;padding:0 14px;font-size:13px;font-weight:500;color:{{m.fg}};background:{{m.bg}};border:1px solid {{m.bd}};border-radius:18px;cursor:pointer">{{m.label}}</button>
+</template>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:#94a3b8">
+<span>Demonstration numbers:</span>
+<template data-sc="for" list="{{samples}}" as="s" hint-placeholder-count="3">
+<button onClick="{{s.pick}}" style="height:32px;padding:0 12px;font-size:13px;color:#e2e8f0;background:transparent;border:1px solid #475569;border-radius:16px;cursor:pointer">{{s.code}}</button>
+</template>
+</div>
+<template data-sc="if" value="{{notFound}}" hint-placeholder-val="{{ false }}">
+<div style="font-size:15px;color:#fca5a5">No shipment found for that number.</div>
+</template>
+</div>
 
-      <section class="section-grid">
-        <article class="card">
-          <div class="card-head">
-            <div><h2 class="card-title">Transportation details</h2><p class="card-kicker">Operational data supplied with this shipment</p></div>
-            <div class="mode-tabs" id="modeTabs" aria-label="Shipment transportation mode">
-              <span class="mode-tab" data-mode="air"><span class="mode-icon">✈</span>Air</span>
-              <span class="mode-tab" data-mode="ocean"><span class="mode-icon">🚢</span>Ocean</span>
-              <span class="mode-tab" data-mode="ground"><span class="mode-icon">🚛</span>Ground</span>
-            </div>
-          </div>
-          <div class="card-content"><div class="transport-grid" id="transportFacts"></div></div>
-        </article>
-        <article class="card">
-          <div class="card-head"><div><h2 class="card-title">Delivery estimate</h2><p class="card-kicker">Scheduled estimate · displayed in UTC</p></div><span class="mini-status" id="estimateStatus">ESTIMATED</span></div>
-          <div class="card-content">
-            <div class="fact-row"><span>Expected date / time · UTC</span><strong id="estimateDate">Not scheduled</strong></div>
-            <div class="fact-row"><span>Expected time window</span><strong id="estimateWindow">Not provided</strong></div>
-            <div class="fact-row"><span>Destination</span><strong id="estimateDestination">—</strong></div>
-            <div class="fact-row"><span>Verification</span><strong id="estimateConfidence">No confidence data supplied</strong></div>
-            <div id="estimateChange" class="empty-note" hidden></div>
-          </div>
-        </article>
-      </section>
+<div style="background:#3b2a07;border:1px solid #8a6d2c;color:#f5e3b3;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.5">DEMONSTRATION DATA. Positions, times and documents below are simulated and are not live GPS or verified carrier information.</div>
 
-      <section class="section-grid">
-        <article class="card">
-          <div class="card-head"><div><h2 class="card-title">Shipment journey</h2><p class="card-kicker">Timestamped milestones and recorded movement history</p></div><span class="mini-status" id="journeyCount">0 UPDATES</span></div>
-          <div class="timeline" id="journeyTimeline"></div>
-        </article>
-        <article class="card">
-          <div class="card-head"><div><h2 class="card-title">Shipment information</h2><p class="card-kicker">Booking and cargo details</p></div></div>
-          <div class="details-grid" id="shipmentDetails"></div>
-        </article>
-      </section>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:1 1 200px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:16px"><div style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">SHIPMENT STATUS</div><div style="font-size:20px;font-weight:700;color:#c9a45c;margin-top:6px">{{s.status}}</div></div>
+<div style="flex:1 1 200px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:16px"><div style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">TRACKING NUMBER</div><div style="font-size:20px;font-weight:700;color:#fff;margin-top:6px">{{s.code}}</div></div>
+<div style="flex:1 1 200px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:16px"><div style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">CURRENT LOCATION</div><div style="font-size:18px;font-weight:600;color:#fff;margin-top:6px">{{s.cur}}</div><div style="font-size:12px;color:#fcd34d;margin-top:4px">DEMO, LAST VERIFIED</div></div>
+<div style="flex:1 1 200px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:16px"><div style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">ESTIMATED DELIVERY</div><div style="font-size:20px;font-weight:700;color:#fff;margin-top:6px">{{s.eta}}</div><div style="font-size:12px;color:#fcd34d;margin-top:4px">ESTIMATED</div></div>
+<div style="flex:1 1 200px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:16px"><div style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">LAST UPDATED</div><div style="font-size:20px;font-weight:700;color:#fff;margin-top:6px">{{s.updated}}</div></div>
+</div>
 
-      <section class="bottom-grid">
-        <article class="card">
-          <div class="card-head"><div><h2 class="card-title">Shipment documents</h2><p class="card-kicker">Secure documents shared by your logistics team</p></div><span class="mini-status">CLIENT ACCESS</span></div>
-          <div class="card-content">
-            <div class="document-list" id="documentList"></div>
-            <p class="alert-foot">No documents are attached to this public tracking record. Request secure document access from your logistics contact.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-head"><div><h2 class="card-title">Shipment alerts</h2><p class="card-kicker">Notification capability depends on account and provider configuration</p></div></div>
-          <div class="card-content">
-            <div class="alerts-list">
-              <div class="alert-row"><span class="alert-check">✓</span><span>Shipment status and movement updates</span></div>
-              <div class="alert-row"><span class="alert-check">✓</span><span>Pickup, transit, and delivery milestones</span></div>
-              <div class="alert-row"><span class="alert-check">✓</span><span>Delivery estimate changes when recorded by operations</span></div>
-            </div>
-            <p class="alert-foot">Email notifications are sent when configured by operations. SMS and in-portal notification subscriptions are not connected yet.</p>
-          </div>
-        </article>
-      </section>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<div style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">TRANSPORTATION MODE</div>
+<template data-sc="for" list="{{modes}}" as="m" hint-placeholder-count="3">
+<button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height:44px;padding:0 28px;font-size:14px;font-weight:600;letter-spacing:0.08em;color:{{m.fg}};background:{{m.bg}};border:1px solid {{m.bd}};border-radius:10px;cursor:pointer">{{m.label}}</button>
+</template>
+<button onClick="{{toggleHold}}" style="height:44px;padding:0 22px;font-size:13px;font-weight:600;letter-spacing:0.06em;color:#fca5a5;background:transparent;border:1px solid #b45353;border-radius:10px;cursor:pointer">{{holdLabel}}</button>
+</div>
 
-      <aside class="client-cta">
-        <div><strong>Need a more complete client workspace?</strong><span>Request secure access for documents, invoices, and multi-shipment visibility.</span></div>
-        <a href="mailto:richardatreat@gmail.com?subject=Client%20Portal%20Access">Request client access ↗</a>
-      </aside>
-    </div>
-  </main>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:2 1 600px;min-width:0;background:#0f1a30;border:1px solid #1e2d4d;border-radius:16px;overflow:hidden">
+<svg viewBox="0 0 1000 500" style="width:100%;height:auto;display:block" role="img" aria-label="Map showing origin, current position and destination of the shipment">
+<path d="M90 70 L200 55 L290 80 L310 130 L270 190 L235 215 L215 250 L170 215 L130 170 L100 120 Z" fill="#1c2b4a"/>
+<path d="M330 35 L400 35 L390 85 L350 90 Z" fill="#1c2b4a"/>
+<path d="M235 260 L300 270 L330 320 L300 400 L265 450 L245 380 L225 310 Z" fill="#1c2b4a"/>
+<path d="M455 80 L520 70 L560 85 L545 130 L500 150 L460 130 Z" fill="#1c2b4a"/>
+<path d="M470 160 L550 160 L590 220 L570 320 L530 370 L500 330 L480 250 Z" fill="#1c2b4a"/>
+<path d="M560 65 L700 50 L850 70 L880 140 L830 200 L770 250 L720 220 L660 190 L600 160 L565 120 Z" fill="#1c2b4a"/>
+<path d="M790 320 L880 320 L890 380 L830 395 L790 360 Z" fill="#1c2b4a"/>
+<path d="{{m.full}}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="{{m.dash}}" stroke-linecap="round"/>
+<path d="{{m.done}}" fill="none" stroke="#c9a45c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="{{m.ox}}" cy="{{m.oy}}" r="7" fill="#e2e8f0"/>
+<circle cx="{{m.dx}}" cy="{{m.dy}}" r="8" fill="#0f1a30" stroke="#e2e8f0" stroke-width="3"/>
+<text x="{{m.olx}}" y="{{m.oly}}" font-size="15" fill="#e2e8f0" font-family="Inter,sans-serif">{{m.oname}}</text>
+<text x="{{m.dlx}}" y="{{m.dly}}" font-size="15" fill="#e2e8f0" font-family="Inter,sans-serif">{{m.dname}}</text>
+<g transform="translate({{m.mx}} {{m.my}})">
+<circle r="18" fill="none" stroke="#c9a45c" stroke-width="2" opacity="{{m.ring}}"><animate attributeName="r" values="16;28;16" dur="2.6s" repeatCount="indefinite"/></circle>
+<rect x="-19" y="-19" width="38" height="38" rx="7" transform="rotate(45)" fill="{{m.col}}"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="22" fill="#0a1426">{{m.glyph}}</text>
+<text y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#fca5a5" font-family="Inter,sans-serif">{{m.holdLabel}}</text>
+</g>
+</svg>
+<div style="display:flex;flex-wrap:wrap;gap:20px;padding:14px 20px;border-top:1px solid #1e2d4d;font-size:13px;color:#cbd5e1">
+<span>● Origin</span><span>◆ Current position (demo, last verified). On hold: marker stops and turns grey</span><span>○ Destination</span><span>{{m.routeNote}}</span>
+</div>
+</div>
 
-  <footer class="global-foot">
-    <div class="container global-foot-inner">
-      <span>GLOBAL LOGISTICS · Your Cargo. Our Commitment.</span>
-      <span>Questions? <a href="mailto:richardatreat@gmail.com">Contact logistics support</a></span>
-      <a href="index.html">Return to home</a>
-    </div>
-  </footer>
+<div style="flex:1 1 320px;min-width:0;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:12px;letter-spacing:0.12em;color:#c9a45c;font-weight:600">CURRENT MOVEMENT</div>
+<template data-sc="for" list="{{movement}}" as="r" hint-placeholder-count="6">
+<div style="display:flex;justify-content:space-between;gap:16px;font-size:14px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px"><span style="color:#94a3b8">{{r.k}}</span><span style="color:#fff;font-weight:600;text-align:right">{{r.v}}</span></div>
+</template>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+<span style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;color:#fcd34d;border:1px solid #8a6d2c">DEMO DATA</span>
+<span style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;color:#cbd5e1;border:1px solid #475569">LAST VERIFIED</span>
+<span style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;color:#cbd5e1;border:1px solid #475569">ESTIMATED</span>
+</div>
+</div>
+</div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script>
-    const API_BASE = "https://globallogistics-2.onrender.com";
-    const form = document.getElementById("lookupForm");
-    const codeInput = document.getElementById("trackingCode");
-    const lookupMessage = document.getElementById("lookupMessage");
-    const dashboard = document.getElementById("dashboard");
-    const statusLabels = {
-      created: "Created",
-      picked_up: "Picked up",
-      in_transit: "In transit",
-      hold: "Hold",
-      out_for_delivery: "Out for delivery",
-      delivered: "Delivered",
-      exception: "Exception"
-    };
-    const modeLabels = { air: "Air freight", ocean: "Ocean freight", ground: "Ground transport", unknown: "Mode not recorded" };
-    const modeIcons = { air: "✈", ocean: "🚢", ground: "🚛" };
-    const documentTypes = [
-      "Commercial invoice",
-      "Packing list",
-      "Shipping documentation",
-      "Customs documentation",
-      "Proof of delivery",
-      "Bill of lading",
-      "Air waybill",
-      "Delivery confirmation"
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:1 1 380px;min-width:0;background:#ffffff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<div style="font-size:12px;letter-spacing:0.12em;color:#8a6d2c;font-weight:600">{{m.title}}</div>
+<template data-sc="for" list="{{modeRows}}" as="r" hint-placeholder-count="8">
+<div style="display:flex;justify-content:space-between;gap:16px;font-size:15px;border-bottom:1px solid #e5e7eb;padding-bottom:10px"><span style="color:#475569">{{r.k}}</span><span style="font-weight:600;text-align:right">{{r.v}}</span></div>
+</template>
+</div>
+
+<div style="flex:1 1 380px;min-width:0;background:#ffffff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<div style="font-size:12px;letter-spacing:0.12em;color:#8a6d2c;font-weight:600">SHIPMENT DETAILS</div>
+<template data-sc="for" list="{{details}}" as="r" hint-placeholder-count="12">
+<div style="display:flex;justify-content:space-between;gap:16px;font-size:15px;border-bottom:1px solid #e5e7eb;padding-bottom:10px"><span style="color:#475569">{{r.k}}</span><span style="font-weight:600;text-align:right">{{r.v}}</span></div>
+</template>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:1 1 460px;min-width:0;background:#ffffff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:6px">
+<div style="font-size:12px;letter-spacing:0.12em;color:#8a6d2c;font-weight:600;margin-bottom:12px">SHIPMENT JOURNEY</div>
+<template data-sc="for" list="{{journey}}" as="e" hint-placeholder-count="11">
+<div style="display:flex;gap:16px;align-items:stretch">
+<div style="display:flex;flex-direction:column;align-items:center;width:22px">
+<div style="width:18px;height:18px;border-radius:9px;box-sizing:border-box;background:{{e.dot}};border:2px solid {{e.ring}};margin-top:3px"></div>
+<div style="width:2px;flex:1;background:{{e.line}};min-height:24px"></div>
+</div>
+<div style="padding-bottom:18px;display:flex;flex-direction:column;gap:2px;flex:1;min-width:0">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="font-size:16px;font-weight:600;color:{{e.color}}">{{e.name}}</span><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;color:{{e.tagFg}};background:{{e.tagBg}}">{{e.tag}}</span></div>
+<div style="font-size:14px;color:#475569">{{e.date}} at {{e.time}} UTC, {{e.loc}}</div>
+<div style="font-size:13px;color:#64748b">{{e.info}}</div>
+</div>
+</div>
+</template>
+</div>
+
+<div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="background:#ffffff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:12px;letter-spacing:0.12em;color:#8a6d2c;font-weight:600">ESTIMATED ARRIVAL</div>
+<div style="font-size:36px;font-weight:700;letter-spacing:-0.02em">{{s.eta}}</div>
+<div style="font-size:15px;color:#475569">Window {{s.window}} UTC, {{s.destName}}</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;color:#92400e;background:#fef3c7">ESTIMATED</span><span style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;color:#334155;background:#e2e8f0">{{s.status}}</span></div>
+<template data-sc="if" value="{{s.changed}}" hint-placeholder-val="{{ false }}">
+<div style="border:1px solid #f59e0b;background:#fffbeb;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px;font-size:14px">
+<div style="font-weight:700;color:#92400e">DELIVERY ESTIMATE UPDATED</div>
+<div>Previous estimate: {{s.prevEta}}</div>
+<div>New estimate: {{s.eta}}</div>
+<div>Reason: {{s.reason}}</div>
+</div>
+</template>
+</div>
+
+<div style="background:#ffffff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:12px;letter-spacing:0.12em;color:#8a6d2c;font-weight:600">SHIPMENT DOCUMENTS</div>
+<template data-sc="for" list="{{docs}}" as="d" hint-placeholder-count="6">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #e5e7eb;padding-bottom:10px;font-size:15px">
+<span>{{d.name}}</span>
+<span style="display:flex;gap:8px"><button onClick="{{showDocNote}}" style="height:34px;padding:0 14px;font-size:13px;font-weight:600;color:#0b1220;background:#fff;border:1px solid #94a3b8;border-radius:8px;cursor:pointer">VIEW</button><button onClick="{{showDocNote}}" style="height:34px;padding:0 14px;font-size:13px;font-weight:600;color:#fff;background:#0a1426;border:0;border-radius:8px;cursor:pointer">DOWNLOAD</button></span>
+</div>
+</template>
+<div style="font-size:13px;line-height:1.5;color:#475569">{{docNote}}</div>
+</div>
+</div>
+</div>
+
+<div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:20px">
+<div style="font-size:12px;letter-spacing:0.12em;color:#c9a45c;font-weight:600">SHIPMENT ALERTS</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:#cbd5e1"><span>Channels:</span>
+<template data-sc="for" list="{{channels}}" as="c" hint-placeholder-count="3">
+<button onClick="{{c.toggle}}" aria-pressed="{{c.on}}" style="height:38px;padding:0 16px;font-size:13px;font-weight:600;color:{{c.fg}};background:{{c.bg}};border:1px solid {{c.bd}};border-radius:19px;cursor:pointer">{{c.label}}</button>
+</template>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<template data-sc="for" list="{{alerts}}" as="a" hint-placeholder-count="10">
+<button onClick="{{a.toggle}}" aria-pressed="{{a.on}}" style="height:44px;padding:0 16px;font-size:14px;color:{{a.fg}};background:{{a.bg}};border:1px solid {{a.bd}};border-radius:10px;cursor:pointer;text-align:left">{{a.mark}} {{a.label}}</button>
+</template>
+</div>
+<div style="font-size:13px;color:#94a3b8">Alert preferences are saved in this demo page only. Email and SMS delivery needs a connected notification service.</div>
+</div>
+
+</div>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { hold: [false, false, false], sel: 0, q: 'GLX-48210731', method: 0, docNote: '', ch: [true, false, true], al: [true, true, false, true, true, true, true, true, true, true], notFound: false };
+  }
+  pt(poly, t) {
+    const n = poly.length - 1;
+    const lens = [];
+    let tot = 0;
+    for (let i = 0; i < n; i++) { const l = Math.hypot(poly[i + 1][0] - poly[i][0], poly[i + 1][1] - poly[i][1]); lens.push(l); tot += l; }
+    let d = t * tot;
+    for (let i = 0; i < n; i++) {
+      if (d <= lens[i] || i === n - 1) { const f = Math.min(1, d / lens[i]); return [poly[i][0] + (poly[i + 1][0] - poly[i][0]) * f, poly[i][1] + (poly[i + 1][1] - poly[i][1]) * f]; }
+      d -= lens[i];
+    }
+    return poly[n];
+  }
+  renderVals() {
+    const st = this.state;
+    const ships = [
+      { code: 'GLX-48210731', ref: 'PO-55821', type: 'International air cargo', mode: 'AIR', customer: 'Northwind Foods', oname: 'Shanghai', dname: 'Rotterdam', status: 'IN TRANSIT', cur: 'Over Central Asia', pct: 0.62, km: 9100, eta: '18 Dec 2026', window: '08:00 to 12:00', prevEta: '', reason: '', changed: false, pk: '12 pallets', wt: '2,840 kg', dim: '120 x 100 x 110 cm each', service: 'Express Air', start: 8, end: 18,
+        route: [[815,170],[650,200],[485,100]], full: 'M815 170 Q650 330 485 100', bez: true, ox: 815, oy: 170, dx: 485, dy: 100, olx: 740, oly: 195, dlx: 440, dly: 125,
+        rows: [['Flight number','GL 417'],['Aircraft','Boeing 777F'],['Departure airport','Shanghai Pudong (PVG)'],['Arrival airport','Rotterdam The Hague (RTM)'],['Departure time','08 Dec 2026, 21:40 UTC'],['Estimated arrival','18 Dec 2026'],['Current position','Over Central Asia'],['Flight status','In flight']], dest: 'Rotterdam The Hague airport' },
+      { code: 'GLX-77305518', ref: 'PO-61204', type: 'International ocean cargo', mode: 'OCEAN', customer: 'Atlas Retail', oname: 'Rotterdam', dname: 'New York', status: 'IN TRANSIT', cur: 'North Atlantic', pct: 0.41, km: 5850, eta: '23 Dec 2026', window: '10:00 to 16:00', prevEta: '21 Dec 2026', reason: 'Port congestion at destination terminal (carrier-provided)', changed: true, pk: '3 containers', wt: '41,200 kg', dim: '3 x 40 ft container', service: 'Ocean FCL', start: 6, end: 23,
+        route: [[485,100],[440,118],[380,128],[320,138],[255,140]], full: 'M485 100 L440 118 L380 128 L320 138 L255 140', bez: false, ox: 485, oy: 100, dx: 255, dy: 140, olx: 440, oly: 90, dlx: 262, dly: 162,
+        rows: [['Vessel name','MV Meridian Star'],['Voyage number','VY-0412E'],['Container number','MSKU 123456 7'],['Departure port','Rotterdam (NLRTM)'],['Destination port','New York (USNYC)'],['Current vessel position','North Atlantic'],['Estimated port arrival','23 Dec 2026'],['Voyage status','Underway']], dest: 'Port of New York' },
+      { code: 'GLX-30918842', ref: 'PO-70033', type: 'Domestic ground freight', mode: 'GROUND', customer: 'Bluepeak Tools', oname: 'Los Angeles', dname: 'Chicago', status: 'IN TRANSIT', cur: 'Near Dallas, TX', pct: 0.5, km: 3250, eta: '17 Dec 2026', window: '09:00 to 13:00', prevEta: '', reason: '', changed: false, pk: '1 crate', wt: '960 kg', dim: '140 x 110 x 90 cm', service: 'Standard Ground', start: 10, end: 17,
+        route: [[135,170],[190,176],[225,140]], full: 'M135 170 L190 176 L225 140', bez: false, ox: 135, oy: 170, dx: 225, dy: 140, olx: 90, oly: 195, dlx: 232, dly: 135,
+        rows: [['Carrier','Continental Freight'],['Vehicle','Truck 214, trailer T-88'],['Origin facility','LA Distribution Hub'],['Current location','Near Dallas, TX'],['Destination facility','Chicago Cross-Dock'],['Estimated delivery','17 Dec 2026'],['Driver and vehicle status','On route, within hours of service']], dest: 'Chicago Cross-Dock' }
     ];
-    let map;
-    let mapLayers;
-
-    function safeText(value, fallback = "Not provided") {
-      return value === null || value === undefined || String(value).trim() === "" ? fallback : String(value);
-    }
-
-    function formatDate(value, options = {}) {
-      if (!value) return "Not scheduled";
-      const date = new Date(value);
-      if (Number.isNaN(date.getTime())) return "Not scheduled";
-      return new Intl.DateTimeFormat(undefined, { day: "2-digit", month: "short", year: "numeric", ...options }).format(date);
-    }
-
-    function formatUtc(value) {
-      if (!value) return "Not recorded";
-      const date = new Date(value);
-      if (Number.isNaN(date.getTime())) return "Not recorded";
-      return new Intl.DateTimeFormat(undefined, {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        hourCycle: "h23",
-        timeZone: "UTC",
-        timeZoneName: "short"
-      }).format(date);
-    }
-
-    function formatEta(value) {
-      return value ? formatUtc(value) : "Not scheduled";
-    }
-
-    function displayStatus(status) {
-      return statusLabels[status] || safeText(status, "Status unavailable");
-    }
-
-    function movementDataLabel(update) {
-      if (!update) return "No movement data";
-      if (update.data_status === "live" && update.source !== "operator") return "LIVE DATA";
-      if (update.data_status === "estimated" || update.data_status === "scheduled") {
-        return String(update.data_status).toUpperCase();
-      }
-      return "LAST VERIFIED";
-    }
-
-    function identifierType() {
-      return form.querySelector('input[name="identifierType"]:checked').value;
-    }
-
-    function normalizedUpdates(data) {
-      if (Array.isArray(data.updates) && data.updates.length) {
-        return data.updates.map(item => ({
-          location_label: item.location_label,
-          lat: item.lat,
-          lng: item.lng,
-          status: item.status,
-          previous_status: item.previous_status,
-          new_status: item.new_status,
-          previous_eta: item.previous_eta,
-          new_eta: item.new_eta,
-          estimate_reason: item.estimate_reason,
-          transport_mode: item.transport_mode,
-          data_status: item.data_status || "last_verified",
-          source: item.source || "operator",
-          note: item.note,
-          event_at: item.event_at || item.recorded_at,
-          recorded_at: item.recorded_at
-        })).sort((a, b) => new Date(b.event_at) - new Date(a.event_at));
-      }
-      return (data.events || []).map(item => ({
-        location_label: item.location_label,
-        lat: item.lat,
-        lng: item.lng,
-        status: null,
-        previous_status: null,
-        new_status: null,
-        transport_mode: null,
-        data_status: "last_verified",
-        source: "operator",
-        note: item.note,
-        event_at: item.created_at,
-        recorded_at: item.created_at
-      })).sort((a, b) => new Date(b.event_at) - new Date(a.event_at));
-    }
-
-    function coordinates(lat, lng) {
-      const latitude = Number(lat);
-      const longitude = Number(lng);
-      if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) return null;
-      if (lat === null || lat === undefined || lng === null || lng === undefined || lat === "" || lng === "") return null;
-      return [latitude, longitude];
-    }
-
-    function mapPopup(title, lines) {
-      const wrapper = document.createElement("div");
-      const heading = document.createElement("strong");
-      heading.textContent = title;
-      wrapper.appendChild(heading);
-      lines.forEach(line => {
-        const detail = document.createElement("div");
-        detail.textContent = line;
-        wrapper.appendChild(detail);
-      });
-      return wrapper;
-    }
-
-    function greatCirclePoints(start, end) {
-      const radians = value => value * Math.PI / 180;
-      const degrees = value => value * 180 / Math.PI;
-      const [lat1, lon1] = start.map(radians);
-      const [lat2, lon2] = end.map(radians);
-      const delta = 2 * Math.asin(Math.sqrt(Math.sin((lat2 - lat1) / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin((lon2 - lon1) / 2) ** 2));
-      if (!Number.isFinite(delta) || delta === 0) return [start, end];
-      const points = [];
-      for (let step = 0; step <= 36; step += 1) {
-        const fraction = step / 36;
-        const first = Math.sin((1 - fraction) * delta) / Math.sin(delta);
-        const second = Math.sin(fraction * delta) / Math.sin(delta);
-        const x = first * Math.cos(lat1) * Math.cos(lon1) + second * Math.cos(lat2) * Math.cos(lon2);
-        const y = first * Math.cos(lat1) * Math.sin(lon1) + second * Math.cos(lat2) * Math.sin(lon2);
-        const z = first * Math.sin(lat1) + second * Math.sin(lat2);
-        points.push([degrees(Math.atan2(z, Math.sqrt(x * x + y * y))), degrees(Math.atan2(y, x))]);
-      }
-      return points;
-    }
-
-    function initializeMap(profile, updates, mode) {
-      const mapStatus = document.getElementById("mapStatus");
-      const caption = document.getElementById("mapCaption");
-      if (!window.L) {
-        mapStatus.textContent = "Map unavailable";
-        caption.textContent = "Map tiles could not be loaded. Shipment details remain available below.";
-        return;
-      }
-      if (!map) {
-        map = L.map("shipmentMap", { scrollWheelZoom: false, zoomControl: true }).setView([24, 5], 2);
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          maxZoom: 18,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }).addTo(map);
-        mapLayers = L.featureGroup().addTo(map);
-      } else {
-        mapLayers.clearLayers();
-      }
-
-      const origin = coordinates(profile && profile.origin_lat, profile && profile.origin_lng);
-      const destination = coordinates(profile && profile.destination_lat, profile && profile.destination_lng);
-      const latestPosition = updates.find(item => coordinates(item.lat, item.lng));
-      const current = latestPosition ? coordinates(latestPosition.lat, latestPosition.lng) : null;
-      const locations = [];
-
-      if (origin) {
-        L.circleMarker(origin, { radius: 7, color: "#fff", weight: 2, fillColor: "#2b896e", fillOpacity: 1 })
-          .bindPopup(mapPopup("Origin", [safeText(document.getElementById("movementOrigin").textContent)]))
-          .addTo(mapLayers);
-        locations.push(origin);
-      }
-      if (destination) {
-        L.circleMarker(destination, { radius: 7, color: "#fff", weight: 2, fillColor: "#354c5b", fillOpacity: 1 })
-          .bindPopup(mapPopup("Destination", [safeText(document.getElementById("movementDestination").textContent)]))
-          .addTo(mapLayers);
-        locations.push(destination);
-      }
-      if (current) {
-        const lastUpdate = updates.find(item => coordinates(item.lat, item.lng));
-        const isConnectedLive = movementDataLabel(lastUpdate) === "LIVE DATA";
-        const currentLabel = `${movementDataLabel(lastUpdate)} position`;
-        L.circleMarker(current, { radius: 9, color: "#fff", weight: 3, fillColor: isConnectedLive ? "#2b896e" : "#c49c50", fillOpacity: 1 })
-          .bindPopup(mapPopup(currentLabel, [safeText(lastUpdate.location_label), formatUtc(lastUpdate.event_at)]))
-          .addTo(mapLayers);
-        locations.push(current);
-      }
-      if (origin && destination) {
-        const route = mode === "air" ? greatCirclePoints(origin, destination) : [origin, destination];
-        const options = mode === "air"
-          ? { color: "#c49c50", weight: 3, opacity: .9 }
-          : { color: "#718490", weight: 3, opacity: .8, dashArray: mode === "ocean" ? "7 7" : "2 6" };
-        L.polyline(route, options).addTo(mapLayers);
-      }
-      if (locations.length > 1) map.fitBounds(L.latLngBounds(locations).pad(.24), { maxZoom: 6 });
-      else if (locations.length === 1) map.setView(locations[0], 5);
-      else map.setView([24, 5], 2);
-
-      mapStatus.textContent = current ? movementDataLabel(latestPosition) : "No coordinates";
-      caption.textContent = origin && destination
-        ? `${modeLabels[mode] || "Shipment"} · Indicative endpoint corridor; no carrier route feed is connected.`
-        : "No route coordinates supplied. No location has been inferred or simulated.";
-      window.setTimeout(() => map.invalidateSize(), 50);
-    }
-
-    function setText(id, value) {
-      document.getElementById(id).textContent = value;
-    }
-
-    function renderTransport(profile) {
-      const mode = profile && profile.transport_mode || "unknown";
-      document.querySelectorAll(".mode-tab").forEach(tab => {
-        const active = tab.dataset.mode === mode;
-        tab.classList.toggle("active", active);
-        tab.classList.toggle("unavailable", !active);
-        tab.setAttribute("aria-current", active ? "true" : "false");
-      });
-      const common = {
-        carrier: profile && profile.carrier,
-        service_level: profile && profile.service_level
+    const s = ships[st.sel];
+    const held = st.hold[st.sel];
+    const status = held ? 'ON HOLD' : s.status;
+    const modeNames = ['AIR', 'OCEAN', 'GROUND'];
+    const pick = (i) => () => this.setState({ sel: i, q: ships[i].code, notFound: false });
+    const point = (t) => s.bez ? (() => { const p0 = [815, 170], c = [650, 330], p1 = [485, 100]; const u = 1 - t; return [u*u*p0[0] + 2*u*t*c[0] + t*t*p1[0], u*u*p0[1] + 2*u*t*c[1] + t*t*p1[1]]; })() : this.pt(s.route.length > 3 || !s.bez ? s.route : s.route, t);
+    const cp = point(s.pct);
+    let done = '';
+    for (let i = 0; i <= 24; i++) { const p = point(s.pct * i / 24); done += (i ? ' L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+    const glyphs = { AIR: '✈', OCEAN: '🛳', GROUND: '🚛' };
+    const notes = { AIR: 'Curved flight path (scheduled route)', OCEAN: 'Maritime route between ports (scheduled route)', GROUND: 'Road route between logistics facilities' };
+    const methodNames = ['Tracking Number', 'Shipment Reference', 'Container Number', 'Air Waybill', 'Bill of Lading'];
+    const phs = ['GLX-00000000', 'Shipment reference', 'Container number', 'Air Waybill number', 'Bill of Lading number'];
+    const find = (v) => {
+      const k = v.trim().toUpperCase();
+      return ships.findIndex((x) => x.code === k || x.ref === k || (x.rows[2] && x.rows[2][1].toUpperCase() === k));
+    };
+    // journey
+    const names = ['Shipment Created', 'Pickup Confirmed', 'Origin Facility', 'Export Processing', 'Departed Origin', 'In Transit', 'Current Location', 'Customs Clearance', 'Destination Facility', 'Out for Delivery', 'Delivered'];
+    const times = ['09:15', '11:40', '16:05', '08:30', '21:10', '03:25', '14:20', '10:00', '13:45', '09:30', '15:10'];
+    const infos = ['Booking confirmed', 'Driver assigned and cargo collected', 'Cargo received at facility', 'Export documents filed', 'Departed on scheduled carrier', 'Cargo moving to destination', 'Last position received (demo)', 'Awaiting customs entry', 'Planned arrival at facility', 'Delivery window to be confirmed', 'Signature required on delivery'];
+    const span = s.end - s.start;
+    const cf = (14 - s.start) / span;
+    const w = [0, 0.05, 0.15, 0.3, 0.5, 0.75, 1];
+    const fmt = (d) => { const dt = new Date(Date.UTC(2026, 11, d)); return dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' }); };
+    const locs = [s.oname, s.oname, s.oname + ' facility', s.oname, s.oname, 'En route', s.cur, s.dname + ' customs', s.dname + ' facility', s.dname, s.dname];
+    const journey = names.map((n, i) => {
+      const fr = i <= 6 ? cf * w[i] : cf + (1 - cf) * [0.35, 0.6, 0.85, 1][i - 7];
+      const day = s.start + Math.round(fr * span);
+      const past = i < 6, cur = i === 6;
+      return {
+        name: n, date: fmt(day) + ' 2026', time: times[i], loc: locs[i], info: infos[i],
+        dot: past ? '#0a1426' : cur ? '#c9a45c' : '#ffffff', ring: past ? '#0a1426' : cur ? '#8a6d2c' : '#94a3b8',
+        line: past ? '#0a1426' : '#cbd5e1', color: i > 6 ? '#64748b' : '#0b1220',
+        tag: past ? 'VERIFIED (DEMO)' : cur ? (held ? 'ON HOLD' : 'LAST VERIFIED (DEMO)') : i === 7 ? 'ESTIMATED' : 'SCHEDULED',
+        tagFg: past ? '#166534' : cur ? '#92400e' : '#475569', tagBg: past ? '#dcfce7' : cur ? '#fef3c7' : '#e2e8f0'
       };
-      const modeFields = {
-        air: [
-          ["Flight number", "flight_number"],
-          ["Aircraft", "aircraft"],
-          ["Departure airport", "departure_airport"],
-          ["Arrival airport", "arrival_airport"],
-          ["Departure time", "departure_time"],
-          ["Flight status", "flight_status"],
-          ["Current position", "current_position"]
-        ],
-        ocean: [
-          ["Vessel name", "vessel_name"],
-          ["Voyage number", "voyage_number"],
-          ["Container number", "container_number"],
-          ["Departure port", "departure_port"],
-          ["Destination port", "destination_port"],
-          ["Estimated port arrival", "estimated_port_arrival"],
-          ["Voyage status", "voyage_status"]
-        ],
-        ground: [
-          ["Carrier", "carrier"],
-          ["Vehicle", "vehicle"],
-          ["Origin facility", "origin_facility"],
-          ["Current facility", "current_position"],
-          ["Destination facility", "destination_facility"],
-          ["Driver / vehicle status", "driver_status"]
-        ]
-      };
-      const values = { ...common, ...((profile && profile.transport_data) || {}) };
-      const fields = modeFields[mode] || [];
-      const grid = document.getElementById("transportFacts");
-      grid.replaceChildren();
-      if (!fields.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-note";
-        empty.textContent = "The transport mode and provider details have not been recorded.";
-        grid.appendChild(empty);
-        return mode;
-      }
-      fields.forEach(([label, key]) => {
-        const cell = document.createElement("div");
-        cell.className = "transport-fact";
-        const caption = document.createElement("small");
-        caption.textContent = label;
-        const value = document.createElement("strong");
-        value.textContent = safeText(values[key], "Not supplied");
-        cell.append(caption, value);
-        grid.appendChild(cell);
-      });
-      return mode;
-    }
-
-    function renderTimeline(updates, shipment) {
-      const timeline = document.getElementById("journeyTimeline");
-      const items = [...updates];
-      if (shipment.created_at) {
-        items.push({
-          location_label: "Shipment created",
-          note: "Booking record created.",
-          status: "created",
-          data_status: "scheduled",
-          source: "booking",
-          event_at: shipment.created_at
-        });
-      }
-      items.sort((a, b) => new Date(b.event_at) - new Date(a.event_at));
-      setText("journeyCount", `${updates.length} UPDATE${updates.length === 1 ? "" : "S"}`);
-      timeline.replaceChildren();
-      if (!items.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-note";
-        empty.textContent = "No movement milestones have been recorded for this shipment yet.";
-        timeline.appendChild(empty);
-        return;
-      }
-      const list = document.createElement("ol");
-      list.className = "timeline-list";
-      items.forEach(item => {
-        const row = document.createElement("li");
-        row.className = "timeline-item";
-        const dot = document.createElement("span");
-        dot.className = "timeline-dot";
-        const heading = document.createElement("div");
-        heading.className = "event-heading";
-        const title = document.createElement("h3");
-        title.textContent = safeText(item.location_label, "Shipment update");
-        const time = document.createElement("time");
-        time.dateTime = item.event_at || "";
-        time.textContent = formatUtc(item.event_at);
-        heading.append(title, time);
-        row.append(dot, heading);
-        if (item.note) {
-          const note = document.createElement("p");
-          note.textContent = item.note;
-          row.appendChild(note);
-        }
-        const meta = document.createElement("div");
-        meta.className = "event-meta";
-        if (item.previous_status || item.new_status) {
-          const state = document.createElement("span");
-          state.textContent = `Status · ${item.previous_status ? displayStatus(item.previous_status) + " → " : ""}${displayStatus(item.new_status || item.status)}`;
-          meta.appendChild(state);
-        } else if (item.status) {
-          const state = document.createElement("span");
-          state.textContent = `Status · ${displayStatus(item.status)}`;
-          meta.appendChild(state);
-        }
-        if (item.new_eta) {
-          const estimate = document.createElement("span");
-          estimate.textContent = `Delivery estimate updated · ${formatDate(item.previous_eta)} → ${formatDate(item.new_eta)}`;
-          meta.appendChild(estimate);
-          if (item.estimate_reason) {
-            const reason = document.createElement("span");
-            reason.textContent = `Estimate reason · ${item.estimate_reason}`;
-            meta.appendChild(reason);
-          }
-        }
-        const dataState = document.createElement("span");
-        dataState.textContent = `Data · ${String(item.data_status || "last_verified").replaceAll("_", " ")}`;
-        meta.appendChild(dataState);
-        const source = document.createElement("span");
-        source.textContent = `Source · ${item.source === "operator" ? "Operations team" : item.source === "booking" ? "Booking record" : safeText(item.source)}`;
-        meta.appendChild(source);
-        row.appendChild(meta);
-        list.appendChild(row);
-      });
-      timeline.appendChild(list);
-    }
-
-    function renderDetails(shipment, profile, mode) {
-      const details = [
-        ["Tracking number", shipment.tracking_code],
-        ["Shipment reference", profile && profile.shipment_reference],
-        ["Shipment type", profile && profile.shipment_type],
-        ["Transport mode", modeLabels[mode] || mode],
-        ["Origin", shipment.origin],
-        ["Destination", shipment.destination],
-        ["Package count", profile && profile.package_count],
-        ["Total weight", profile && profile.total_weight_kg !== null && profile.total_weight_kg !== undefined ? `${profile.total_weight_kg} kg` : null],
-        ["Dimensions", profile && profile.dimensions],
-        ["Service level", profile && profile.service_level],
-        ["Estimated delivery · UTC", formatEta(shipment.eta)],
-        ["Current status", displayStatus(shipment.status)]
-      ];
-      const grid = document.getElementById("shipmentDetails");
-      grid.replaceChildren();
-      details.forEach(([label, value]) => {
-        const cell = document.createElement("div");
-        cell.className = "detail";
-        const caption = document.createElement("small");
-        caption.textContent = label;
-        const content = document.createElement("strong");
-        content.textContent = safeText(value);
-        cell.append(caption, content);
-        grid.appendChild(cell);
-      });
-    }
-
-    function renderDocuments() {
-      const list = document.getElementById("documentList");
-      list.replaceChildren();
-      documentTypes.forEach(type => {
-        const item = document.createElement("div");
-        item.className = "document-item";
-        const icon = document.createElement("span");
-        icon.className = "document-icon";
-        icon.textContent = "▤";
-        const copy = document.createElement("span");
-        const title = document.createElement("strong");
-        title.textContent = type;
-        const status = document.createElement("small");
-        status.textContent = "Not shared";
-        copy.append(title, status);
-        item.append(icon, copy);
-        list.appendChild(item);
-      });
-    }
-
-    function distanceKm(start, end) {
-      const radians = value => value * Math.PI / 180;
-      const [lat1, lon1] = start.map(radians);
-      const [lat2, lon2] = end.map(radians);
-      const dLat = lat2 - lat1;
-      const dLon = lon2 - lon1;
-      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
-      return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-
-    function renderShipment(data) {
-      const shipment = data.shipment;
-      const profile = shipment.profile || null;
-      const updates = normalizedUpdates(data);
-      const latest = updates[0] || null;
-      const latestLocation = latest && latest.location_label;
-      const mode = renderTransport(profile);
-      const eta = shipment.eta;
-      const latestStatus = movementDataLabel(latest);
-
-      setText("summaryStatus", displayStatus(shipment.status));
-      document.getElementById("summaryStatus").classList.toggle("hold", shipment.status === "hold");
-      setText("summaryCode", shipment.tracking_code);
-      setText("summaryLocation", safeText(latestLocation, "Awaiting first verified update"));
-      setText("summaryEta", formatEta(eta));
-      setText("summaryUpdated", formatUtc(latest && (latest.recorded_at || latest.event_at) || shipment.updated_at));
-      setText("dataHeadline", latest && latest.data_status === "live" && latest.source !== "operator" ? "CONNECTED LIVE DATA" : "NO LIVE PROVIDER FEED");
-      setText("dataExplanation", latest ? "The latest location and movement are identified by their source below." : "Only booking data is available; no live position or movement scan has been received.");
-      setText("movementMode", `${modeIcons[mode] || ""} ${modeLabels[mode] || "Mode not provided"}`);
-      setText("locationLabel", latest ? latestStatus : "Awaiting verified update");
-      setText("movementLocation", safeText(latestLocation, "Awaiting first update"));
-      setText("movementDataStatus", latest
-        ? `${String(latest.data_status).replaceAll("_", " ")} · ${latest.source === "operator" ? "Recorded by operations" : safeText(latest.source)}`
-        : "No movement position has been recorded.");
-      setText("movementOrigin", shipment.origin);
-      setText("movementDestination", shipment.destination);
-      setText("movementEta", formatEta(eta));
-      setText("movementUpdated", latest ? formatUtc(latest.recorded_at || latest.event_at) : "No update recorded");
-      setText("movementStatus", displayStatus(shipment.status));
-      setText("estimateDate", formatEta(eta));
-      setText("estimateWindow", safeText(profile && profile.delivery_window));
-      setText("estimateDestination", shipment.destination);
-      setText("estimateConfidence", safeText(profile && profile.estimate_confidence, "No confidence data supplied"));
-      setText("estimateStatus", eta ? "ESTIMATED" : "NOT SCHEDULED");
-      const estimateChange = document.getElementById("estimateChange");
-      const latestEstimateChange = updates.find(item => item.new_eta);
-      estimateChange.replaceChildren();
-      if (latestEstimateChange) {
-        estimateChange.hidden = false;
-        const title = document.createElement("strong");
-        title.textContent = "DELIVERY ESTIMATE UPDATED";
-        const previous = document.createElement("div");
-        previous.textContent = `Previous estimate: ${formatEta(latestEstimateChange.previous_eta)}`;
-        const currentEstimate = document.createElement("div");
-        currentEstimate.textContent = `New estimate: ${formatEta(latestEstimateChange.new_eta)}`;
-        const reason = document.createElement("div");
-        reason.textContent = `Reason: ${safeText(latestEstimateChange.estimate_reason)}`;
-        estimateChange.append(title, previous, currentEstimate, reason);
-      } else {
-        estimateChange.hidden = true;
-      }
-      const origin = coordinates(profile && profile.origin_lat, profile && profile.origin_lng);
-      const destination = coordinates(profile && profile.destination_lat, profile && profile.destination_lng);
-      const current = latest && coordinates(latest.lat, latest.lng);
-      if (current && destination) {
-        const distance = Math.round(distanceKm(current, destination)).toLocaleString();
-        setText("distanceRemaining", `~${distance} km`);
-      } else if (origin && destination) {
-        setText("distanceRemaining", `~${Math.round(distanceKm(origin, destination)).toLocaleString()} km from origin`);
-      } else {
-        setText("distanceRemaining", "Not available");
-      }
-      renderTimeline(updates, shipment);
-      renderDetails(shipment, profile, mode);
-      renderDocuments();
-      initializeMap(profile, updates, mode);
-      dashboard.classList.add("visible");
-      window.requestAnimationFrame(() => dashboard.scrollIntoView({ behavior: "smooth", block: "start" }));
-    }
-
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-      const code = codeInput.value.trim();
-      lookupMessage.textContent = "";
-      if (!code) {
-        lookupMessage.textContent = "Enter a shipment identifier to continue.";
-        return;
-      }
-      dashboard.classList.remove("visible");
-      const button = document.getElementById("trackButton");
-      button.disabled = true;
-      button.textContent = "Searching records…";
-      try {
-        const type = identifierType();
-        const response = await fetch(`${API_BASE}/api/track/${encodeURIComponent(code)}?identifier_type=${encodeURIComponent(type)}`);
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.detail || "No matching shipment was found.");
-        renderShipment(data);
-        const url = new URL(window.location.href);
-        url.searchParams.set("code", code);
-        url.searchParams.set("type", type);
-        window.history.replaceState({}, "", url);
-      } catch (error) {
-        lookupMessage.textContent = error.message || "Shipment information is temporarily unavailable. Please try again.";
-        dashboard.classList.remove("visible");
-      } finally {
-        button.disabled = false;
-        button.innerHTML = 'Track shipment <span aria-hidden="true">↗</span>';
-      }
     });
+    const common = ['Commercial Invoice', 'Packing List', 'Shipping Documentation', 'Customs Documentation', 'Proof of Delivery', 'Delivery Confirmation'];
+    const docs = [...(s.mode === 'AIR' ? ['Air Waybill'] : s.mode === 'OCEAN' ? ['Bill of Lading'] : []), ...common].map((n) => ({ name: n }));
+    const chNames = ['Email', 'SMS', 'In-portal'];
+    const alNames = ['Shipment is picked up', 'Shipment departs origin', 'Transport mode changes', 'Reaches a port or airport', 'Shipment enters customs', 'Shipment clears customs', 'Arrives at destination facility', 'Goes out for delivery', 'Shipment is delivered', 'Delivery estimate changes'];
+    const remain = Math.round(s.km * (1 - s.pct));
+    return {
+      q: st.q, onQ: (e) => this.setState({ q: e.target.value }), placeholder: phs[st.method],
+      search: () => { const i = find(st.q); if (i >= 0) this.setState({ sel: i, notFound: false }); else this.setState({ notFound: true }); },
+      notFound: st.notFound,
+      methods: methodNames.map((n, i) => ({ label: n, on: i === st.method, fg: i === st.method ? '#0a1426' : '#e2e8f0', bg: i === st.method ? '#e2e8f0' : 'transparent', bd: i === st.method ? '#e2e8f0' : '#475569', pick: () => this.setState({ method: i }) })),
+      samples: ships.map((x, i) => ({ code: x.code, pick: pick(i) })),
+      modes: modeNames.map((n, i) => ({ label: n, on: ships[i].mode === s.mode, fg: ships[i].mode === s.mode ? '#0a1426' : '#e2e8f0', bg: ships[i].mode === s.mode ? '#c9a45c' : 'transparent', bd: ships[i].mode === s.mode ? '#c9a45c' : '#475569', pick: pick(i) })),
+      holdLabel: held ? 'RESUME SHIPMENT' : 'PUT ON HOLD (DEMO)', toggleHold: () => this.setState({ hold: st.hold.map((v, j) => j === st.sel ? !v : v) }),
+      s: { status: status, code: s.code, cur: s.cur, eta: s.eta, updated: '14 Dec 14:20 UTC', window: s.window, destName: s.dest, changed: s.changed, prevEta: s.prevEta, reason: s.reason },
+      m: { full: s.full, done, dash: s.mode === 'AIR' ? '2 10' : s.mode === 'OCEAN' ? '10 8' : '0', ox: s.ox, oy: s.oy, dx: s.dx, dy: s.dy, olx: s.olx, oly: s.oly, dlx: s.dlx, dly: s.dly, oname: s.oname, dname: s.dname, mx: cp[0].toFixed(1), my: cp[1].toFixed(1), glyph: glyphs[s.mode], ring: held ? 0 : 0.8, col: held ? '#94a3b8' : '#c9a45c', holdLabel: held ? 'ON HOLD' : '', routeNote: notes[s.mode], title: s.mode + ' FREIGHT' },
+      movement: [
+        { k: 'Transportation', v: s.mode + ' FREIGHT' }, { k: 'Current location', v: s.cur + ' (demo)' }, { k: 'Destination', v: s.dest },
+        { k: 'Distance remaining', v: remain.toLocaleString('en-US') + ' km (est.)' }, { k: 'Estimated arrival', v: s.eta + ' (est.)' },
+        { k: 'Last verified update', v: '14 Dec 2026, 14:20 UTC' }, { k: 'Movement status', v: held ? 'ON HOLD (movement stopped)' : s.status }
+      ],
+      modeRows: s.rows.map((r) => ({ k: r[0], v: r[1] })),
+      details: [
+        ['Tracking number', s.code], ['Shipment reference', s.ref], ['Shipment type', s.type], ['Transport mode', s.mode], ['Origin', s.oname], ['Destination', s.dname],
+        ['Package count', s.pk], ['Total weight', s.wt], ['Dimensions', s.dim], ['Service level', s.service], ['Estimated delivery', s.eta], ['Current status', status]
+      ].map((r) => ({ k: r[0], v: r[1] })),
+      journey, docs, docNote: st.docNote,
+      showDocNote: () => this.setState({ docNote: 'Demo only. In production, documents open from secure storage after the customer signs in.' }),
+      channels: chNames.map((n, i) => ({ label: n, on: st.ch[i], fg: st.ch[i] ? '#0a1426' : '#e2e8f0', bg: st.ch[i] ? '#e2e8f0' : 'transparent', bd: st.ch[i] ? '#e2e8f0' : '#475569', toggle: () => this.setState({ ch: st.ch.map((v, j) => j === i ? !v : v) }) })),
+      alerts: alNames.map((n, i) => ({ label: n, mark: st.al[i] ? '✓' : '○', on: st.al[i], fg: st.al[i] ? '#ffffff' : '#cbd5e1', bg: st.al[i] ? '#1e3a6e' : 'transparent', bd: st.al[i] ? '#c9a45c' : '#475569', toggle: () => this.setState({ al: st.al.map((v, j) => j === i ? !v : v) }) }))
+    };
+  }
+}
 
-    const params = new URLSearchParams(window.location.search);
-    const initialType = params.get("type");
-    if (initialType && [...form.querySelectorAll('input[name="identifierType"]')].some(input => input.value === initialType)) {
-      form.querySelector(`input[name="identifierType"][value="${initialType}"]`).checked = true;
-    }
-    if (params.get("code")) {
-      codeInput.value = params.get("code");
-      form.requestSubmit();
-    }
-  </script>
+DCMount(Component, 'tpl', 'app');
+</script>
 </body>
 </html>
