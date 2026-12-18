@@ -186,6 +186,13 @@ button,input{font-family:inherit}
 <button onClick="{{a.toggle}}" aria-pressed="{{a.on}}" style="height:44px;padding:0 16px;font-size:14px;color:{{a.fg}};background:{{a.bg}};border:1px solid {{a.bd}};border-radius:10px;cursor:pointer;text-align:left">{{a.mark}} {{a.label}}</button>
 </template>
 </div>
+<div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,0.12);padding-top:16px">
+<div style="font-size:14px;color:#e2e8f0">Package email: <strong>{{notificationEmail}}</strong></div>
+<template data-sc="for" list="{{notifications}}" as="n" hint-placeholder-count="3">
+<div style="font-size:13px;color:#cbd5e1">{{n.date}} {{n.time}} — {{n.status}} at {{n.location}}</div>
+</template>
+<a href="{{emailDraft}}" style="align-self:flex-start;height:38px;display:inline-flex;align-items:center;padding:0 16px;font-size:13px;font-weight:600;color:#0a1426;background:#c9a45c;border-radius:8px">OPEN EMAIL UPDATE DRAFT</a>
+</div>
 <div style="font-size:13px;color:#94a3b8">Alert preferences are saved in this demo page only. Email and SMS delivery needs a connected notification service.</div>
 </div>
 
@@ -268,6 +275,22 @@ class Component extends DCLogic {
     const chNames = ['Email', 'SMS', 'In-portal'];
     const alNames = ['Shipment is picked up', 'Shipment departs origin', 'Transport mode changes', 'Reaches a port or airport', 'Shipment enters customs', 'Shipment clears customs', 'Arrives at destination facility', 'Goes out for delivery', 'Shipment is delivered', 'Delivery estimate changes'];
     const remain = Math.round(s.km * (1 - s.pct));
+    let notificationEmail = s.code === 'GLX-48210731' ? 'client@northwind.com' : '';
+    let notifications = [];
+    try {
+      const packages = JSON.parse(localStorage.getItem('primeway_packages') || '{}');
+      const history = JSON.parse(localStorage.getItem('primeway_notifications') || '{}');
+      notificationEmail = packages[s.code]?.notificationEmail || notificationEmail;
+      notifications = (history[s.code] || []).slice(-3).reverse();
+    } catch (err) {}
+    const latest = notifications[0];
+    const subject = encodeURIComponent('Shipment update: ' + s.code);
+    const body = encodeURIComponent(
+      'Hello,\n\nYour shipment ' + s.code + ' has been updated.\n\n'
+      + (latest ? 'Status: ' + latest.status + '\nLocation: ' + latest.location + '\nUpdate: ' + latest.date + ' ' + latest.time + '\nNotes: ' + latest.notes : 'Please check the tracking portal for the latest status.')
+      + '\n\nPrimeWay Global Express'
+    );
+    const emailDraft = notificationEmail ? ('mailto:' + notificationEmail + '?subject=' + subject + '&body=' + body) : 'mailto:?subject=' + subject + '&body=' + body;
     return {
       q: st.q, onQ: (e) => this.setState({ q: e.target.value }), placeholder: phs[st.method],
       search: () => { const i = find(st.q); if (i >= 0) this.setState({ sel: i, notFound: false }); else this.setState({ notFound: true }); },
@@ -291,7 +314,10 @@ class Component extends DCLogic {
       journey, docs, docNote: st.docNote,
       showDocNote: () => this.setState({ docNote: 'Demo only. In production, documents open from secure storage after the customer signs in.' }),
       channels: chNames.map((n, i) => ({ label: n, on: st.ch[i], fg: st.ch[i] ? '#0a1426' : '#e2e8f0', bg: st.ch[i] ? '#e2e8f0' : 'transparent', bd: st.ch[i] ? '#e2e8f0' : '#475569', toggle: () => this.setState({ ch: st.ch.map((v, j) => j === i ? !v : v) }) })),
-      alerts: alNames.map((n, i) => ({ label: n, mark: st.al[i] ? '✓' : '○', on: st.al[i], fg: st.al[i] ? '#ffffff' : '#cbd5e1', bg: st.al[i] ? '#1e3a6e' : 'transparent', bd: st.al[i] ? '#c9a45c' : '#475569', toggle: () => this.setState({ al: st.al.map((v, j) => j === i ? !v : v) }) }))
+      alerts: alNames.map((n, i) => ({ label: n, mark: st.al[i] ? '✓' : '○', on: st.al[i], fg: st.al[i] ? '#ffffff' : '#cbd5e1', bg: st.al[i] ? '#1e3a6e' : 'transparent', bd: st.al[i] ? '#c9a45c' : '#475569', toggle: () => this.setState({ al: st.al.map((v, j) => j === i ? !v : v) }) })),
+      notificationEmail: notificationEmail || 'No email attached',
+      notifications: notifications,
+      emailDraft
     };
   }
 }

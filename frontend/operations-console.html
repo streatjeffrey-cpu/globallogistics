@@ -113,6 +113,7 @@ button,input,select,textarea{font-family:inherit}
 <input type="text" aria-label="Customer" placeholder="Customer" value="{{nCustomer}}" onInput="{{onNCustomer}}" style="flex:1 1 200px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
 <input type="text" aria-label="Sender" placeholder="Sender" value="{{nSender}}" onInput="{{onNSender}}" style="flex:1 1 200px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
 <input type="text" aria-label="Recipient" placeholder="Recipient" value="{{nRecipient}}" onInput="{{onNRecipient}}" style="flex:1 1 200px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
+<input type="email" aria-label="Recipient notification email" placeholder="Recipient email for updates" value="{{nNotificationEmail}}" onInput="{{onNNotificationEmail}}" style="flex:1 1 200px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
 <input type="text" aria-label="Carrier" placeholder="Carrier" value="{{nCarrier}}" onInput="{{onNCarrier}}" style="flex:1 1 200px;min-width:0;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #94a3b8;border-radius:8px">
 <select aria-label="Origin" value="{{nOrigin}}" onChange="{{onNOrigin}}" style="flex:1 1 200px;min-width:0;height:42px;padding:0 10px;font-size:14px;border:1px solid #94a3b8;border-radius:8px;background:#fff"><option value="Shanghai">Origin: Shanghai</option><option value="Rotterdam">Origin: Rotterdam</option><option value="Hamburg">Origin: Hamburg</option><option value="New York">Origin: New York</option><option value="Los Angeles">Origin: Los Angeles</option><option value="Tijuana">Origin: Tijuana</option></select>
 <select aria-label="Destination" value="{{nDest}}" onChange="{{onNDest}}" style="flex:1 1 200px;min-width:0;height:42px;padding:0 10px;font-size:14px;border:1px solid #94a3b8;border-radius:8px;background:#fff"><option value="Shanghai">Destination: Shanghai</option><option value="Rotterdam">Destination: Rotterdam</option><option value="Hamburg">Destination: Hamburg</option><option value="New York">Destination: New York</option><option value="Los Angeles">Destination: Los Angeles</option><option value="Tijuana">Destination: Tijuana</option></select>
@@ -209,7 +210,7 @@ class Component extends DCLogic {
     try { clientAccounts = JSON.parse(localStorage.getItem('primeway_client_accounts') || '[]'); } catch (err) {}
     this.state = {
       lEmail: '', lPw: '', lErr: '', loggedIn: false, fMode: 'All', fStatus: 'All', fText: '', sel: 'GLX-48210731',
-      nCustomer: '', nSender: '', nRecipient: '', nCarrier: '', nOrigin: 'Shanghai', nDest: 'Rotterdam', nMode: 'Air', createMsg: '', nextNo: 1,
+      nCustomer: '', nSender: '', nRecipient: '', nNotificationEmail: '', nCarrier: '', nOrigin: 'Shanghai', nDest: 'Rotterdam', nMode: 'Air', createMsg: '', nextNo: 1,
       cCompany: '', cEmail: '', cPassword: '', cMsg: '', clientAccounts,
       uLoc: '', uDate: '', uTime: '', uStatus: 'In transit', uNotes: '', recordMsg: '',
       list: [
@@ -254,7 +255,8 @@ class Component extends DCLogic {
       dots: shown.map((x) => ({ x: x.x, y: x.y, c: x.status === 'On hold' ? '#94a3b8' : col[x.mode], glyph: glyph[x.mode], label: x.status === 'On hold' ? x.code + ' (ON HOLD)' : x.code })),
       shown: shown.length, total: st.list.length,
       rows: shown.map((x) => ({ code: x.code, customer: x.customer, route: x.origin + ' to ' + x.dest, mode: x.mode, carrier: x.carrier, status: x.status, choose: () => this.setState({ sel: x.code, recordMsg: '' }) })),
-      nCustomer: st.nCustomer, onNCustomer: setS('nCustomer'), nSender: st.nSender, onNSender: setS('nSender'), nRecipient: st.nRecipient, onNRecipient: setS('nRecipient'), nCarrier: st.nCarrier, onNCarrier: setS('nCarrier'),
+      nCustomer: st.nCustomer, onNCustomer: setS('nCustomer'), nSender: st.nSender, onNSender: setS('nSender'), nRecipient: st.nRecipient, onNRecipient: setS('nRecipient'),
+      nNotificationEmail: st.nNotificationEmail, onNNotificationEmail: setS('nNotificationEmail'), nCarrier: st.nCarrier, onNCarrier: setS('nCarrier'),
       nOrigin: st.nOrigin, onNOrigin: setS('nOrigin'), nDest: st.nDest, onNDest: setS('nDest'), nMode: st.nMode, onNMode: setS('nMode'),
       isAir: st.nMode === 'Air', isOcean: st.nMode === 'Ocean', isGround: st.nMode === 'Ground',
       cCompany: st.cCompany, onCCompany: setS('cCompany'), cEmail: st.cEmail, onCEmail: setS('cEmail'),
@@ -281,11 +283,17 @@ class Component extends DCLogic {
       createMsg: st.createMsg,
       create: () => {
         if (!st.nCustomer.trim() || !st.nCarrier.trim()) { this.setState({ createMsg: 'Customer and carrier are required.' }); return; }
+        if (st.nNotificationEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.nNotificationEmail.trim())) { this.setState({ createMsg: 'Enter a valid recipient notification email.' }); return; }
         if (st.nOrigin === st.nDest) { this.setState({ createMsg: 'Origin and destination must differ.' }); return; }
         const c = cities[st.nOrigin];
         const code = 'GLX-9000' + String(st.nextNo).padStart(4, '0');
-        const rec = { code, customer: st.nCustomer.trim(), origin: st.nOrigin, dest: st.nDest, mode: st.nMode, carrier: st.nCarrier.trim(), status: 'At origin', x: c[0], y: c[1], events: [{ status: 'At origin', loc: st.nOrigin, when: 'Created in this demo', notes: 'Shipment created' }] };
-        this.setState({ list: [...st.list, rec], nextNo: st.nextNo + 1, nCustomer: '', nSender: '', nRecipient: '', nCarrier: '', createMsg: 'Created ' + code + ' (demo, not saved).', sel: code });
+        const rec = { code, customer: st.nCustomer.trim(), origin: st.nOrigin, dest: st.nDest, mode: st.nMode, carrier: st.nCarrier.trim(), notificationEmail: st.nNotificationEmail.trim(), status: 'At origin', x: c[0], y: c[1], events: [{ status: 'At origin', loc: st.nOrigin, when: 'Created in this demo', notes: 'Shipment created' }] };
+        try {
+          const packages = JSON.parse(localStorage.getItem('primeway_packages') || '{}');
+          packages[code] = { notificationEmail: st.nNotificationEmail.trim() };
+          localStorage.setItem('primeway_packages', JSON.stringify(packages));
+        } catch (err) {}
+        this.setState({ list: [...st.list, rec], nextNo: st.nextNo + 1, nCustomer: '', nSender: '', nRecipient: '', nNotificationEmail: '', nCarrier: '', createMsg: 'Created ' + code + ' and attached the notification email.', sel: code });
       },
       selCode: sel.code,
       uLoc: st.uLoc, onULoc: setS('uLoc'), uDate: st.uDate, onUDate: setS('uDate'), uTime: st.uTime, onUTime: setS('uTime'), uStatus: st.uStatus, onUStatus: setS('uStatus'), uNotes: st.uNotes, onUNotes: setS('uNotes'),
@@ -294,9 +302,17 @@ class Component extends DCLogic {
         if (!st.uLoc.trim() || !st.uDate.trim() || !st.uTime.trim()) { this.setState({ recordMsg: 'Location, date and time are required.' }); return; }
         const ev = { status: st.uStatus, loc: st.uLoc.trim(), when: st.uDate.trim() + ', ' + st.uTime.trim(), notes: st.uNotes.trim() || 'No notes' };
         const au = { code: sel.code, by: 'admin (demo)', date: st.uDate.trim(), time: st.uTime.trim(), prev: sel.status, next: st.uStatus };
+        let notificationEmail = '';
+        try {
+          const packages = JSON.parse(localStorage.getItem('primeway_packages') || '{}');
+          notificationEmail = packages[sel.code]?.notificationEmail || '';
+          const notifications = JSON.parse(localStorage.getItem('primeway_notifications') || '{}');
+          notifications[sel.code] = [...(notifications[sel.code] || []), { status: st.uStatus, location: st.uLoc.trim(), date: st.uDate.trim(), time: st.uTime.trim(), notes: st.uNotes.trim() || 'No notes', email: notificationEmail }];
+          localStorage.setItem('primeway_notifications', JSON.stringify(notifications));
+        } catch (err) {}
         this.setState({
           list: st.list.map((x) => x.code === sel.code ? { ...x, status: st.uStatus, events: [ev, ...x.events] } : x),
-          audit: [au, ...st.audit], uLoc: '', uNotes: '', recordMsg: 'Event recorded and added to the timeline.'
+          audit: [au, ...st.audit], uLoc: '', uNotes: '', recordMsg: notificationEmail ? 'Event recorded. Email notification queued for ' + notificationEmail + '.' : 'Event recorded and added to the timeline.'
         });
       },
       timeline: sel.events,
