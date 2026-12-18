@@ -8,6 +8,7 @@ from sqlalchemy import text
 from . import models
 from .config import settings
 from .database import SessionLocal, engine
+from .emails import send_contact_notification, send_customer_acknowledgement
 from .routers import admin, auth, tracking, ws
 from .security import hash_password
 
@@ -75,3 +76,18 @@ async def home():
         "application": "GlobalLogistics",
         "version": "1.0.0",
     }
+
+
+@app.post("/api/contact/quote")
+async def submit_quote(payload: dict):
+    name = str(payload.get("name", "")).strip()
+    email = str(payload.get("email", "")).strip()
+    subject = str(payload.get("subject", "Shipping quote request")).strip()
+    message = str(payload.get("message", "")).strip()
+
+    if not name or "@" not in email:
+        return {"ok": False, "error": "Name and a valid email address are required."}
+
+    notified = send_contact_notification(name, email, subject, message)
+    acknowledged = send_customer_acknowledgement(name, email, subject)
+    return {"ok": notified or acknowledged, "notified": notified, "acknowledged": acknowledged}
