@@ -152,7 +152,7 @@ button,input{font-family:inherit}
 <template data-sc="for" list="{{docs}}" as="d" hint-placeholder-count="6">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #e5e7eb;padding-bottom:10px;font-size:15px">
 <span>{{d.name}}</span>
-<span style="display:flex;gap:8px"><button onClick="{{showDocNote}}" style="height:34px;padding:0 14px;font-size:13px;font-weight:600;color:#0b1220;background:#fff;border:1px solid #94a3b8;border-radius:8px;cursor:pointer">VIEW</button><button onClick="{{showDocNote}}" style="height:34px;padding:0 14px;font-size:13px;font-weight:600;color:#fff;background:#0a1426;border:0;border-radius:8px;cursor:pointer">DOWNLOAD</button></span>
+<span style="display:flex;gap:8px"><button onClick="{{d.view}}" style="height:34px;padding:0 14px;font-size:13px;font-weight:600;color:#0b1220;background:#fff;border:1px solid #94a3b8;border-radius:8px;cursor:pointer">VIEW</button><button onClick="{{d.download}}" style="height:34px;padding:0 14px;font-size:13px;font-weight:600;color:#fff;background:#0a1426;border:0;border-radius:8px;cursor:pointer">DOWNLOAD</button></span>
 </div>
 </template>
 <div style="font-size:13px;line-height:1.5;color:#475569">{{docNote}}</div>
@@ -172,6 +172,12 @@ button,input{font-family:inherit}
 <button onClick="{{a.toggle}}" aria-pressed="{{a.on}}" style="height:44px;padding:0 16px;font-size:14px;color:{{a.fg}};background:{{a.bg}};border:1px solid {{a.bd}};border-radius:10px;cursor:pointer;text-align:left">{{a.mark}} {{a.label}}</button>
 </template>
 </div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<input type="email" aria-label="Shipment alert email" placeholder="Alert email" value="{{alertEmail}}" onInput="{{onAlertEmail}}" style="flex:1 1 220px;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #475569;border-radius:8px;background:#fff;color:#0b1220">
+<input type="tel" aria-label="Shipment alert phone" placeholder="SMS phone number" value="{{alertPhone}}" onInput="{{onAlertPhone}}" style="flex:1 1 220px;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #475569;border-radius:8px;background:#fff;color:#0b1220">
+<button onClick="{{saveAlerts}}" style="height:42px;padding:0 18px;font-size:13px;font-weight:700;color:#0a1426;background:#c9a45c;border:0;border-radius:8px;cursor:pointer">SAVE ALERTS</button>
+</div>
+<div style="font-size:13px;color:{{alertMsgColor}}">{{alertMsg}}</div>
 <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,0.12);padding-top:16px">
 <div style="font-size:14px;color:#e2e8f0">Package email: <strong>{{notificationEmail}}</strong></div>
 <template data-sc="for" list="{{notifications}}" as="n" hint-placeholder-count="3">
@@ -191,7 +197,7 @@ button,input{font-family:inherit}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { sel: 0, q: '', method: 0, docNote: '', ch: [true, false, true], al: [true, true, false, true, true, true, true, true, true, true], notFound: false, searched: false };
+    this.state = { sel: 0, q: '', method: 0, docNote: '', ch: [true, false, true], al: [true, true, false, true, true, true, true, true, true, true], alertEmail: '', alertPhone: '', alertMsg: '', alertMsgColor: '#94a3b8', notFound: false, searched: false };
   }
   pt(poly, t) {
     const n = poly.length - 1;
@@ -223,7 +229,38 @@ class Component extends DCLogic {
     ];
     const s = ships[st.sel];
     const status = s.status;
-    const pick = (i) => () => this.setState({ sel: i, q: ships[i].code, notFound: false });
+    const loadAlertPrefs = (code) => {
+      let prefs = null;
+      try { prefs = JSON.parse(localStorage.getItem('primeway_alert_preferences') || '{}')[code]; } catch (err) {}
+      return prefs || null;
+    };
+    const applyAlertPrefs = (code) => {
+      const prefs = loadAlertPrefs(code);
+      this.setState(prefs ? {
+        ch: prefs.channels || st.ch,
+        al: prefs.alerts || st.al,
+        alertEmail: prefs.email || '',
+        alertPhone: prefs.phone || '',
+        alertMsg: 'Saved alert preferences loaded.',
+        alertMsgColor: '#86efac'
+      } : {
+        alertEmail: '',
+        alertPhone: '',
+        alertMsg: '',
+        alertMsgColor: '#94a3b8'
+      });
+    };
+    const persistAlertPrefs = (code, channels, alerts, email, phone) => {
+      let prefs = {};
+      try { prefs = JSON.parse(localStorage.getItem('primeway_alert_preferences') || '{}'); } catch (err) {}
+      prefs[code] = { channels, alerts, email, phone };
+      localStorage.setItem('primeway_alert_preferences', JSON.stringify(prefs));
+    };
+    const pick = (i) => () => {
+      const code = ships[i].code;
+      this.setState({ sel: i, q: code, notFound: false, searched: true });
+      applyAlertPrefs(code);
+    };
     const point = (t) => s.bez ? (() => { const p0 = [815, 170], c = [650, 330], p1 = [485, 100]; const u = 1 - t; return [u*u*p0[0] + 2*u*t*c[0] + t*t*p1[0], u*u*p0[1] + 2*u*t*c[1] + t*t*p1[1]]; })() : this.pt(s.route.length > 3 || !s.bez ? s.route : s.route, t);
     const cp = point(s.pct);
     let done = '';
@@ -258,11 +295,45 @@ class Component extends DCLogic {
       };
     });
     const common = ['Commercial Invoice', 'Packing List', 'Shipping Documentation', 'Customs Documentation', 'Proof of Delivery', 'Delivery Confirmation'];
-    const docs = [...(s.mode === 'AIR' ? ['Air Waybill'] : s.mode === 'OCEAN' ? ['Bill of Lading'] : []), ...common].map((n) => ({ name: n }));
+    const docs = [...(s.mode === 'AIR' ? ['Air Waybill'] : s.mode === 'OCEAN' ? ['Bill of Lading'] : []), ...common].map((n) => {
+      const documentText =
+        'PRIMEWAY GLOBAL EXPRESS\n' +
+        n + '\n\n' +
+        'Tracking number: ' + s.code + '\n' +
+        'Shipment reference: ' + s.ref + '\n' +
+        'Transport mode: ' + s.mode + '\n' +
+        'Origin: ' + s.oname + '\n' +
+        'Destination: ' + s.dname + '\n' +
+        'Receiver: ' + (s.recipient || 'Not specified') + '\n' +
+        'Status: ' + s.status + '\n' +
+        'Package weight: ' + s.wt + '\n' +
+        'Contents: ' + s.dim + '\n';
+      const documentHtml = '<!doctype html><html><head><meta charset="utf-8"><title>' + n + '</title></head><body style="font-family:Arial,sans-serif;max-width:720px;margin:40px auto;padding:24px;border:1px solid #d1d5db"><h1>PrimeWay Global Express</h1><h2>' + n + '</h2><pre style="white-space:pre-wrap;font-family:Arial,sans-serif;line-height:1.6">' + documentText.replace(/[&<>]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c])) + '</pre></body></html>';
+      const view = () => {
+        const url = URL.createObjectURL(new Blob([documentHtml], { type: 'text/html' }));
+        window.open(url, '_blank', 'noopener');
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      };
+      const download = () => {
+        const url = URL.createObjectURL(new Blob([documentText], { type: 'text/plain;charset=utf-8' }));
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.download = s.code + '-' + n.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') + '.txt';
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+      return { name: n, view, download };
+    });
     const chNames = ['Email', 'SMS', 'In-portal'];
     const alNames = ['Shipment is picked up', 'Shipment departs origin', 'Transport mode changes', 'Reaches a port or airport', 'Shipment enters customs', 'Shipment clears customs', 'Arrives at destination facility', 'Goes out for delivery', 'Shipment is delivered', 'Delivery estimate changes'];
     const remain = Math.round(s.km * (1 - s.pct));
-    let notificationEmail = s.code === 'GLX-48210731' ? 'client@northwind.com' : '';
+    let notificationEmail = s.code === 'GLX-48210731'
+      ? 'client@northwind.com'
+      : s.code === 'TRK-EYVQ-P4HR-YZPC'
+        ? 'finian9962@gmail.com'
+        : '';
     let notifications = [];
     try {
       const packages = JSON.parse(localStorage.getItem('primeway_packages') || '{}');
@@ -281,7 +352,22 @@ class Component extends DCLogic {
     return {
       q: st.q, onQ: (e) => this.setState({ q: e.target.value, searched: false, notFound: false }), placeholder: phs[st.method],
       searched: st.searched,
-      search: () => { const i = find(st.q); if (i >= 0) this.setState({ sel: i, searched: true, notFound: false }); else this.setState({ searched: false, notFound: true }); },
+      search: () => {
+        const i = find(st.q);
+        if (i >= 0) {
+          const code = ships[i].code;
+          const prefs = loadAlertPrefs(code);
+          this.setState({
+            sel: i, searched: true, notFound: false,
+            ch: prefs?.channels || [true, false, true],
+            al: prefs?.alerts || [true, true, false, true, true, true, true, true, true, true],
+            alertEmail: prefs?.email || (code === 'TRK-EYVQ-P4HR-YZPC' ? 'finian9962@gmail.com' : ''),
+            alertPhone: prefs?.phone || '',
+            alertMsg: prefs ? 'Saved alert preferences loaded.' : '',
+            alertMsgColor: '#86efac'
+          });
+        } else this.setState({ searched: false, notFound: true });
+      },
       notFound: st.notFound,
       methods: methodNames.map((n, i) => ({ label: n, on: i === st.method, fg: i === st.method ? '#0a1426' : '#e2e8f0', bg: i === st.method ? '#e2e8f0' : 'transparent', bd: i === st.method ? '#e2e8f0' : '#475569', pick: () => this.setState({ method: i }) })),
       samples: ships.map((x, i) => ({ code: x.code, pick: pick(i) })),
@@ -299,9 +385,44 @@ class Component extends DCLogic {
         ['Receiver name', s.recipient || '—'], ['Package count', s.pk], ['Total weight', s.wt], ['Contents', s.dim], ['Service level', s.service], ['Estimated delivery', s.eta], ['Current status', status]
       ].map((r) => ({ k: r[0], v: r[1] })),
       journey, docs, docNote: st.docNote,
-      showDocNote: () => this.setState({ docNote: 'Document preview is available after the shipment has been verified.' }),
-      channels: chNames.map((n, i) => ({ label: n, on: st.ch[i], fg: st.ch[i] ? '#0a1426' : '#e2e8f0', bg: st.ch[i] ? '#e2e8f0' : 'transparent', bd: st.ch[i] ? '#e2e8f0' : '#475569', toggle: () => this.setState({ ch: st.ch.map((v, j) => j === i ? !v : v) }) })),
-      alerts: alNames.map((n, i) => ({ label: n, mark: st.al[i] ? '✓' : '○', on: st.al[i], fg: st.al[i] ? '#ffffff' : '#cbd5e1', bg: st.al[i] ? '#1e3a6e' : 'transparent', bd: st.al[i] ? '#c9a45c' : '#475569', toggle: () => this.setState({ al: st.al.map((v, j) => j === i ? !v : v) }) })),
+      channels: chNames.map((n, i) => ({
+        label: n, on: st.ch[i], fg: st.ch[i] ? '#0a1426' : '#e2e8f0', bg: st.ch[i] ? '#e2e8f0' : 'transparent', bd: st.ch[i] ? '#e2e8f0' : '#475569',
+        toggle: () => {
+          const channels = st.ch.map((v, j) => j === i ? !v : v);
+          persistAlertPrefs(s.code, channels, st.al, st.alertEmail, st.alertPhone);
+          this.setState({ ch: channels, alertMsg: 'Alert channel preferences updated.', alertMsgColor: '#86efac' });
+        }
+      })),
+      alerts: alNames.map((n, i) => ({
+        label: n, mark: st.al[i] ? '✓' : '○', on: st.al[i], fg: st.al[i] ? '#ffffff' : '#cbd5e1', bg: st.al[i] ? '#1e3a6e' : 'transparent', bd: st.al[i] ? '#c9a45c' : '#475569',
+        toggle: () => {
+          const alerts = st.al.map((v, j) => j === i ? !v : v);
+          persistAlertPrefs(s.code, st.ch, alerts, st.alertEmail, st.alertPhone);
+          this.setState({ al: alerts, alertMsg: 'Shipment alert preference updated.', alertMsgColor: '#86efac' });
+        }
+      })),
+      alertEmail: st.alertEmail,
+      onAlertEmail: (e) => this.setState({ alertEmail: e.target.value }),
+      alertPhone: st.alertPhone,
+      onAlertPhone: (e) => this.setState({ alertPhone: e.target.value }),
+      alertMsg: st.alertMsg,
+      alertMsgColor: st.alertMsgColor,
+      saveAlerts: () => {
+        if (st.ch[0] && st.alertEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.alertEmail.trim())) {
+          this.setState({ alertMsg: 'Enter a valid alert email address.', alertMsgColor: '#fca5a5' });
+          return;
+        }
+        if (st.ch[1] && st.alertPhone.trim().length < 7) {
+          this.setState({ alertMsg: 'Enter a valid SMS phone number.', alertMsgColor: '#fca5a5' });
+          return;
+        }
+        persistAlertPrefs(s.code, st.ch, st.al, st.alertEmail.trim(), st.alertPhone.trim());
+        let packages = {};
+        try { packages = JSON.parse(localStorage.getItem('primeway_packages') || '{}'); } catch (err) {}
+        packages[s.code] = { ...(packages[s.code] || {}), notificationEmail: st.alertEmail.trim(), phone: st.alertPhone.trim() };
+        localStorage.setItem('primeway_packages', JSON.stringify(packages));
+        this.setState({ alertMsg: 'Shipment alerts saved for ' + s.code + '.', alertMsgColor: '#86efac' });
+      },
       notificationEmail: notificationEmail || 'No email attached',
       notifications: notifications,
       emailDraft
