@@ -62,26 +62,10 @@ button,input{font-family:inherit}
 
 <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
 <div style="flex:2 1 600px;min-width:0;background:#0f1a30;border:1px solid #1e2d4d;border-radius:16px;overflow:hidden">
-<svg viewBox="0 0 1000 500" style="width:100%;height:auto;display:block" role="img" aria-label="Map showing origin, current position and destination of the shipment">
-<path d="M90 70 L200 55 L290 80 L310 130 L270 190 L235 215 L215 250 L170 215 L130 170 L100 120 Z" fill="#1c2b4a"/>
-<path d="M330 35 L400 35 L390 85 L350 90 Z" fill="#1c2b4a"/>
-<path d="M235 260 L300 270 L330 320 L300 400 L265 450 L245 380 L225 310 Z" fill="#1c2b4a"/>
-<path d="M455 80 L520 70 L560 85 L545 130 L500 150 L460 130 Z" fill="#1c2b4a"/>
-<path d="M470 160 L550 160 L590 220 L570 320 L530 370 L500 330 L480 250 Z" fill="#1c2b4a"/>
-<path d="M560 65 L700 50 L850 70 L880 140 L830 200 L770 250 L720 220 L660 190 L600 160 L565 120 Z" fill="#1c2b4a"/>
-<path d="M790 320 L880 320 L890 380 L830 395 L790 360 Z" fill="#1c2b4a"/>
-<path d="{{m.full}}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="{{m.dash}}" stroke-linecap="round"/>
-<path d="{{m.done}}" fill="none" stroke="#c9a45c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="{{m.ox}}" cy="{{m.oy}}" r="7" fill="#e2e8f0"/>
-<circle cx="{{m.dx}}" cy="{{m.dy}}" r="8" fill="#0f1a30" stroke="#e2e8f0" stroke-width="3"/>
-<text x="{{m.olx}}" y="{{m.oly}}" font-size="15" fill="#e2e8f0" font-family="Inter,sans-serif">{{m.oname}}</text>
-<text x="{{m.dlx}}" y="{{m.dly}}" font-size="15" fill="#e2e8f0" font-family="Inter,sans-serif">{{m.dname}}</text>
-<g transform="translate({{m.mx}} {{m.my}})">
-<circle r="18" fill="none" stroke="#c9a45c" stroke-width="2" opacity="{{m.ring}}"><animate attributeName="r" values="16;28;16" dur="2.6s" repeatCount="indefinite"/></circle>
-<rect x="-19" y="-19" width="38" height="38" rx="7" transform="rotate(45)" fill="{{m.col}}"/>
-<text text-anchor="middle" dominant-baseline="central" font-size="22" fill="#0a1426">{{m.glyph}}</text>
-</g>
-</svg>
+<div style="position:relative;width:100%;height:500px;background:#0f1a30">
+<iframe src="{{m.mapUrl}}" title="Shipment location map" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(0.88) hue-rotate(175deg) saturate(0.55) brightness(0.75) contrast(1.12)"></iframe>
+<div style="position:absolute;right:18px;bottom:18px;padding:10px 14px;border-radius:8px;background:{{m.statusBg}};color:#ffffff;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.35)">{{m.statusLabel}}</div>
+</div>
 <div style="display:flex;flex-wrap:wrap;gap:20px;padding:14px 20px;border-top:1px solid #1e2d4d;font-size:13px;color:#cbd5e1">
 <span>● Origin</span><span>◆ Current position</span><span>○ Destination</span><span>{{m.routeNote}}</span>
 </div>
@@ -285,7 +269,18 @@ class Component extends DCLogic {
       samples: ships.map((x, i) => ({ code: x.code, pick: pick(i) })),
       selectedMode: s.mode,
       s: { status: status, statusColor: s.status === 'ON HOLD' ? '#ef4444' : '#c9a45c', code: s.code, cur: s.cur, eta: s.eta, updated: '14 Dec 14:20 UTC', window: s.window, destName: s.dest, changed: s.changed, prevEta: s.prevEta, reason: s.reason },
-      m: { full: s.full, done, dash: s.mode === 'AIR' ? '2 10' : s.mode === 'OCEAN' ? '10 8' : '0', ox: s.ox, oy: s.oy, dx: s.dx, dy: s.dy, olx: s.olx, oly: s.oly, dlx: s.dlx, dly: s.dly, oname: s.oname, dname: s.dname, mx: cp[0].toFixed(1), my: cp[1].toFixed(1), glyph: glyphs[s.mode], ring: 0.8, col: s.status === 'ON HOLD' ? '#ef4444' : '#c9a45c', routeNote: notes[s.mode], title: s.mode + ' FREIGHT' },
+      m: {
+        mapUrl: s.code === 'TRK-EYVQ-P4HR-YZPC'
+          ? 'https://www.openstreetmap.org/export/embed.html?bbox=-97.5%2C32.5%2C-76.0%2C41.5&layer=mapnik&marker=40.2732%2C-76.8867'
+          : s.mode === 'AIR'
+            ? 'https://www.openstreetmap.org/export/embed.html?bbox=3.5%2C45.0%2C121.5%2C52.0&layer=mapnik&marker=51.9244%2C4.4777'
+            : s.mode === 'OCEAN'
+              ? 'https://www.openstreetmap.org/export/embed.html?bbox=-74.5%2C38.0%2C4.5%2C53.0&layer=mapnik&marker=40.7128%2C-74.0060'
+              : 'https://www.openstreetmap.org/export/embed.html?bbox=-118.5%2C33.0%2C-87.5%2C42.0&layer=mapnik&marker=41.8781%2C-87.6298',
+        statusLabel: s.status,
+        statusBg: s.status === 'ON HOLD' ? '#dc2626' : '#166534',
+        routeNote: notes[s.mode], title: s.mode + ' FREIGHT'
+      },
       movement: [
         { k: 'Transportation', v: s.mode + ' FREIGHT' }, { k: 'Current location', v: s.cur }, { k: 'Destination', v: s.dest },
         { k: 'Distance remaining', v: remain.toLocaleString('en-US') + ' km (est.)' }, { k: 'Estimated arrival', v: s.eta + ' (est.)' },

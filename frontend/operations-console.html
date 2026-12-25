@@ -62,18 +62,10 @@ button,input,select,textarea{font-family:inherit}
 </div>
 
 <div style="background:#0f1a30;border:1px solid #1e2d4d;border-radius:16px;overflow:hidden">
-<svg viewBox="0 0 1000 500" style="width:100%;height:auto;display:block" role="img" aria-label="World map of active shipments">
-<path d="M90 70 L200 55 L290 80 L310 130 L270 190 L235 215 L215 250 L170 215 L130 170 L100 120 Z" fill="#1c2b4a"></path>
-<path d="M330 35 L400 35 L390 85 L350 90 Z" fill="#1c2b4a"></path>
-<path d="M235 260 L300 270 L330 320 L300 400 L265 450 L245 380 L225 310 Z" fill="#1c2b4a"></path>
-<path d="M455 80 L520 70 L560 85 L545 130 L500 150 L460 130 Z" fill="#1c2b4a"></path>
-<path d="M470 160 L550 160 L590 220 L570 320 L530 370 L500 330 L480 250 Z" fill="#1c2b4a"></path>
-<path d="M560 65 L700 50 L850 70 L880 140 L830 200 L770 250 L720 220 L660 190 L600 160 L565 120 Z" fill="#1c2b4a"></path>
-<path d="M790 320 L880 320 L890 380 L830 395 L790 360 Z" fill="#1c2b4a"></path>
-<template data-sc="for" list="{{dots}}" as="d" hint-placeholder-count="4">
-<g transform="translate({{d.x}} {{d.y}})"><circle r="16" fill="{{d.c}}" opacity="0.3"></circle><text text-anchor="middle" dominant-baseline="central" font-size="18" fill="#ffffff">{{d.glyph}}</text><text x="18" y="-12" font-size="13" fill="#e2e8f0" font-family="Inter,sans-serif">{{d.label}}</text></g>
-</template>
-</svg>
+<div style="position:relative;width:100%;height:500px;background:#0f1a30">
+<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-125.0%2C24.0%2C-65.0%2C50.0&layer=mapnik&marker=40.2732%2C-76.8867" title="Operations shipment map" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(0.88) hue-rotate(175deg) saturate(0.55) brightness(0.75) contrast(1.12)"></iframe>
+<div style="position:absolute;right:18px;bottom:18px;padding:10px 14px;border-radius:8px;background:#dc2626;color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.35)">TRK-EYVQ-P4HR-YZPC · ON HOLD</div>
+</div>
 <div style="display:flex;flex-wrap:wrap;gap:20px;padding:12px 20px;border-top:1px solid #1e2d4d;font-size:13px;color:#cbd5e1"><span style="color:#c9a45c">✈ Air</span><span style="color:#7aa2f7">🛳 Ocean</span><span style="color:#86efac">🚛 Ground</span><span>Showing {{shown}} of {{total}} shipments</span></div>
 </div>
 
@@ -271,7 +263,6 @@ class Component extends DCLogic {
         .map((m) => ({ label: m[0], n: typeof m[1] === 'number' ? m[1] : st.list.filter((x) => x.status === m[1]).length })),
       modeFilters: ['All', 'Air', 'Ocean', 'Ground'].map((n) => ({ label: n === 'All' ? 'All modes' : n, on: st.fMode === n, fg: st.fMode === n ? '#0a1426' : '#e2e8f0', bg: st.fMode === n ? '#c9a45c' : 'transparent', bd: st.fMode === n ? '#c9a45c' : '#475569', pick: () => this.setState({ fMode: n }) })),
       fStatus: st.fStatus, onFStatus: setS('fStatus'), fText: st.fText, onFText: setS('fText'),
-      dots: shown.map((x) => ({ x: x.x, y: x.y, c: x.status === 'On hold' ? '#94a3b8' : col[x.mode], glyph: glyph[x.mode], label: x.status === 'On hold' ? x.code + ' (ON HOLD)' : x.code })),
       shown: shown.length, total: st.list.length,
       rows: shown.map((x) => ({
         code: x.code, customer: x.customer, route: x.origin + ' to ' + x.dest, mode: x.mode, carrier: x.carrier, status: x.status,
