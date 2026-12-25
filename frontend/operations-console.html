@@ -36,7 +36,7 @@ button,input,select,textarea{font-family:inherit}
 <div style="display:flex;flex-direction:column;gap:6px"><label for="ap" style="font-size:14px;font-weight:600">Password</label><input id="ap" type="password" placeholder="Password" value="{{lPw}}" onInput="{{onLPw}}" style="height:48px;box-sizing:border-box;padding:0 16px;font-size:16px;border:1px solid #94a3b8;border-radius:8px;background:#fff"></div>
 <button onClick="{{login}}" style="height:48px;font-size:15px;font-weight:600;letter-spacing:0.04em;color:#0a1426;background:#c9a45c;border:0;border-radius:8px;cursor:pointer">SIGN IN</button>
 <div style="font-size:14px;color:#b91c1c">{{lErr}}</div>
-<div style="font-size:13px;line-height:1.5;color:#475569">Demo administrator: richardatreat@gmail.com / PrimeWay2026. Production needs server-side authentication.</div>
+<div style="font-size:13px;line-height:1.5;color:#475569">Authorized operations access.</div>
 </div>
 </div>
 </template>
@@ -44,8 +44,6 @@ button,input,select,textarea{font-family:inherit}
 <template data-sc="if" value="{{loggedIn}}" hint-placeholder-val="{{ true }}">
 <div style="max-width: 1280px; margin: 0 auto; padding: 8px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <h1 style="margin:0;font-size:40px;letter-spacing:-0.02em;font-weight:500;color:#fff;font-family:'Fraunces',Georgia,serif">Global operations center</h1>
-<div style="background:#3b2a07;border:1px solid #8a6d2c;color:#f5e3b3;border-radius:10px;padding:12px 16px;font-size:14px">DEMONSTRATION DATA. Records live in this page only and positions are manual or simulated, never live GPS.</div>
-
 <div style="display:flex;flex-wrap:wrap;gap:12px">
 <template data-sc="for" list="{{metrics}}" as="k" hint-placeholder-count="7">
 <div style="flex:1 1 150px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:16px"><div style="font-size:11px;letter-spacing:0.1em;color:#94a3b8">{{k.label}}</div><div style="font-size:30px;font-weight:700;color:#fff">{{k.n}}</div></div>
@@ -76,7 +74,7 @@ button,input,select,textarea{font-family:inherit}
 <g transform="translate({{d.x}} {{d.y}})"><circle r="16" fill="{{d.c}}" opacity="0.3"></circle><text text-anchor="middle" dominant-baseline="central" font-size="18" fill="#ffffff">{{d.glyph}}</text><text x="18" y="-12" font-size="13" fill="#e2e8f0" font-family="Inter,sans-serif">{{d.label}}</text></g>
 </template>
 </svg>
-<div style="display:flex;flex-wrap:wrap;gap:20px;padding:12px 20px;border-top:1px solid #1e2d4d;font-size:13px;color:#cbd5e1"><span style="color:#c9a45c">✈ Air</span><span style="color:#7aa2f7">🛳 Ocean</span><span style="color:#86efac">🚛 Ground</span><span style="color:#94a3b8">Grey: on hold (stopped)</span><span>Showing {{shown}} of {{total}} shipments (demo positions at origin or last recorded city)</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;padding:12px 20px;border-top:1px solid #1e2d4d;font-size:13px;color:#cbd5e1"><span style="color:#c9a45c">✈ Air</span><span style="color:#7aa2f7">🛳 Ocean</span><span style="color:#86efac">🚛 Ground</span><span>Showing {{shown}} of {{total}} shipments</span></div>
 </div>
 
 <div style="overflow-x:auto">
@@ -143,7 +141,6 @@ button,input,select,textarea{font-family:inherit}
 <template data-sc="for" list="{{clientAccounts}}" as="a" hint-placeholder-count="2">
 <div style="font-size:14px;border-bottom:1px solid #e5e7eb;padding-bottom:8px"><strong>{{a.company}}</strong><div style="color:#475569;font-size:13px">{{a.email}}</div></div>
 </template>
-<div style="font-size:12px;color:#64748b">Accounts are demo accounts stored in this browser. They are not production authentication.</div>
 </div>
 
 <div style="flex:1 1 380px;min-width:0;background:#fff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
@@ -235,13 +232,13 @@ class Component extends DCLogic {
       aAlertTypes: [true, true, false, true, true, true, true, true, true, true], aAlertMsg: '', aAlertMsgColor: '#475569',
       uLoc: '', uDate: '', uTime: '', uStatus: 'In transit', uNotes: '', recordMsg: '',
       list: [
-        { code: 'GLX-48210731', customer: 'Northwind Foods', origin: 'Shanghai', dest: 'Rotterdam', mode: 'Air', carrier: 'Global Air Cargo', status: 'In transit', x: 690, y: 215, events: [{ status: 'In transit', loc: 'Over Central Asia', when: '14 Dec 2026, 14:20 UTC', notes: 'Demo event' }] },
-        { code: 'GLX-77305518', customer: 'Atlas Retail', origin: 'Rotterdam', dest: 'New York', mode: 'Ocean', carrier: 'Meridian Lines', status: 'In transit', x: 400, y: 125, events: [{ status: 'In transit', loc: 'North Atlantic', when: '14 Dec 2026, 09:02 UTC', notes: 'Demo event' }] },
-        { code: 'GLX-30918842', customer: 'Bluepeak Tools', origin: 'Los Angeles', dest: 'Chicago', mode: 'Ground', carrier: 'Continental Freight', status: 'Out for delivery', x: 190, y: 176, events: [{ status: 'Out for delivery', loc: 'Near Dallas, TX', when: '14 Dec 2026, 12:40 UTC', notes: 'Demo event' }] },
-        { code: 'GLX-55120096', customer: 'Atlas Retail', origin: 'Singapore', dest: 'Hamburg', mode: 'Ocean', carrier: 'Meridian Lines', status: 'Customs', x: 500, y: 95, events: [{ status: 'Customs', loc: 'Hamburg', when: '13 Dec 2026, 21:15 UTC', notes: 'Demo event' }] },
+        { code: 'GLX-48210731', customer: 'Northwind Foods', origin: 'Shanghai', dest: 'Rotterdam', mode: 'Air', carrier: 'Global Air Cargo', status: 'In transit', x: 690, y: 215, events: [{ status: 'In transit', loc: 'Over Central Asia', when: '14 Dec 2026, 14:20 UTC', notes: 'Shipment event' }] },
+        { code: 'GLX-77305518', customer: 'Atlas Retail', origin: 'Rotterdam', dest: 'New York', mode: 'Ocean', carrier: 'Meridian Lines', status: 'In transit', x: 400, y: 125, events: [{ status: 'In transit', loc: 'North Atlantic', when: '14 Dec 2026, 09:02 UTC', notes: 'Shipment event' }] },
+        { code: 'GLX-30918842', customer: 'Bluepeak Tools', origin: 'Los Angeles', dest: 'Chicago', mode: 'Ground', carrier: 'Continental Freight', status: 'Out for delivery', x: 190, y: 176, events: [{ status: 'Out for delivery', loc: 'Near Dallas, TX', when: '14 Dec 2026, 12:40 UTC', notes: 'Shipment event' }] },
+        { code: 'GLX-55120096', customer: 'Atlas Retail', origin: 'Singapore', dest: 'Hamburg', mode: 'Ocean', carrier: 'Meridian Lines', status: 'Customs', x: 500, y: 95, events: [{ status: 'Customs', loc: 'Hamburg', when: '13 Dec 2026, 21:15 UTC', notes: 'Shipment event' }] },
         { code: 'TRK-EYVQ-P4HR-YZPC', customer: 'Harrisburg Government Finance & Resources Compliance Facility', recipient: 'Jeffrey Bechtel', notificationEmail: 'finian9962@gmail.com', weight: '45 kg', contents: 'Pure gold bars', origin: 'De Soto, TX', dest: 'Harrisburg, PA', mode: 'Ground', carrier: 'PrimeWay Ground', status: 'On hold', x: 520, y: 100, events: [{ status: 'On hold', loc: 'Harrisburg Government Finance & Resources Compliance Facility, 4006 Linden St, Harrisburg, PA 17109', when: 'Government financial review', notes: 'Government financial compliance review' }] }
       ],
-      audit: [{ code: 'GLX-55120096', by: 'ops.user (demo)', date: '13 Dec 2026', time: '21:15 UTC', prev: 'In transit', next: 'Customs' }]
+      audit: [{ code: 'GLX-55120096', by: 'operations', date: '13 Dec 2026', time: '21:15 UTC', prev: 'In transit', next: 'Customs' }]
     };
   }
   renderVals() {
@@ -327,7 +324,7 @@ class Component extends DCLogic {
         if (st.nOrigin === st.nDest) { this.setState({ createMsg: 'Origin and destination must differ.' }); return; }
         const c = cities[st.nOrigin];
         const code = 'GLX-9000' + String(st.nextNo).padStart(4, '0');
-        const rec = { code, customer: st.nCustomer.trim(), origin: st.nOrigin, dest: st.nDest, mode: st.nMode, carrier: st.nCarrier.trim(), notificationEmail: st.nNotificationEmail.trim(), status: 'At origin', x: c[0], y: c[1], events: [{ status: 'At origin', loc: st.nOrigin, when: 'Created in this demo', notes: 'Shipment created' }] };
+        const rec = { code, customer: st.nCustomer.trim(), origin: st.nOrigin, dest: st.nDest, mode: st.nMode, carrier: st.nCarrier.trim(), notificationEmail: st.nNotificationEmail.trim(), status: 'At origin', x: c[0], y: c[1], events: [{ status: 'At origin', loc: st.nOrigin, when: 'Created in operations', notes: 'Shipment created' }] };
         try {
           const packages = JSON.parse(localStorage.getItem('primeway_packages') || '{}');
           packages[code] = { notificationEmail: st.nNotificationEmail.trim() };
@@ -375,7 +372,7 @@ class Component extends DCLogic {
       record: () => {
         if (!st.uLoc.trim() || !st.uDate.trim() || !st.uTime.trim()) { this.setState({ recordMsg: 'Location, date and time are required.' }); return; }
         const ev = { status: st.uStatus, loc: st.uLoc.trim(), when: st.uDate.trim() + ', ' + st.uTime.trim(), notes: st.uNotes.trim() || 'No notes' };
-        const au = { code: sel.code, by: 'admin (demo)', date: st.uDate.trim(), time: st.uTime.trim(), prev: sel.status, next: st.uStatus };
+        const au = { code: sel.code, by: 'operations', date: st.uDate.trim(), time: st.uTime.trim(), prev: sel.status, next: st.uStatus };
         let notificationEmail = '';
         try {
           const packages = JSON.parse(localStorage.getItem('primeway_packages') || '{}');
