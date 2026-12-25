@@ -19,16 +19,18 @@ button,input{font-family:inherit}
 <div id="app"></div>
 <template id="tpl">
 
-<div style="width:100%;background:linear-gradient(180deg,#0a1426 0%,#0f1f3d 100%);min-height:1800px">
+<div style="width:100%;min-height:1800px;position:relative;overflow:hidden;background:#0a1426">
+<img src="assets/truck.jpg" alt="" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:55%;object-fit:cover;object-position:center 55%;opacity:0.22;pointer-events:none">
+<div style="position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(180deg,#0a1426 0%,rgba(10,20,38,0.78) 32%,rgba(10,20,38,0.92) 100%);pointer-events:none"></div>
 
-<div style="max-width:1280px;margin:0 auto;padding:24px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;box-sizing:border-box">
+<div style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:24px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;box-sizing:border-box">
 <a href="index.html" style="font-weight:600;font-size:22px;letter-spacing:0.02em;color:#ffffff;font-family:'Fraunces',Georgia,serif">PrimeWay Global Express</a>
 <nav style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px;font-weight:500;align-items:center">
 <a href="index.html">Home</a><a href="tracking.html" style="color:#c9a45c">Track</a><a href="portal.html">Client portal</a><a href="operations-console.html" style="color:#0a1426;background:#c9a45c;padding:9px 18px;border-radius:8px;font-weight:600">Operations</a>
 </nav>
 </div>
 
-<div style="max-width:1280px;margin:0 auto;padding:16px 32px 96px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<div style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:16px 32px 96px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
 
 <div style="display:flex;flex-direction:column;gap:14px;max-width:760px">
 <div style="font-size:13px;font-weight:600;color:#c9a45c;letter-spacing:0.14em;text-transform:uppercase">Track your shipment</div>
