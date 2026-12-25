@@ -46,6 +46,7 @@ button,input{font-family:inherit}
 </template>
 </div>
 
+<template data-sc="if" value="{{showTransportCards}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:16px;width:100%">
 <div style="height:420px;width:100%;position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,0.14)">
 <img src="assets/air-cargo.jpg" alt="Air freight cargo aircraft" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
@@ -63,6 +64,7 @@ button,input{font-family:inherit}
 <div style="position:absolute;left:18px;right:18px;bottom:16px"><div style="font-size:11px;color:#c9a45c;font-weight:700;letter-spacing:0.12em">GROUND FREIGHT</div><div style="font-size:17px;color:#fff;font-weight:700;margin-top:4px">🚛 Cargo Truck</div></div>
 </div>
 </div>
+</template>
 
 <template data-sc="if" value="{{searched}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-wrap:wrap;gap:12px">
@@ -300,6 +302,7 @@ class Component extends DCLogic {
     return {
       q: st.q, onQ: (e) => this.setState({ q: e.target.value, searched: false, notFound: false }), placeholder: phs[st.method],
       searched: st.searched,
+      showTransportCards: !st.searched,
       search: () => {
         const i = find(st.q);
         if (i >= 0) this.setState({ sel: i, searched: true, notFound: false });
