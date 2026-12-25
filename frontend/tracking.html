@@ -46,6 +46,24 @@ button,input{font-family:inherit}
 </template>
 </div>
 
+<div style="display:flex;flex-wrap:nowrap;gap:12px;width:100%;overflow-x:auto">
+<div style="flex:1 1 260px;min-width:240px;height:170px;position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,0.14)">
+<img src="assets/air-cargo.jpg" alt="Air freight cargo aircraft" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,38,0.05),rgba(10,20,38,0.88))"></div>
+<div style="position:absolute;left:18px;right:18px;bottom:16px"><div style="font-size:11px;color:#c9a45c;font-weight:700;letter-spacing:0.12em">AIR FREIGHT</div><div style="font-size:17px;color:#fff;font-weight:700;margin-top:4px">✈ Cargo Aircraft</div></div>
+</div>
+<div style="flex:1 1 260px;min-width:240px;height:170px;position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,0.14)">
+<img src="assets/port-night.jpg" alt="Ocean cargo ship at port" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,38,0.05),rgba(10,20,38,0.88))"></div>
+<div style="position:absolute;left:18px;right:18px;bottom:16px"><div style="font-size:11px;color:#c9a45c;font-weight:700;letter-spacing:0.12em">OCEAN FREIGHT</div><div style="font-size:17px;color:#fff;font-weight:700;margin-top:4px">🚢 Cargo Ship</div></div>
+</div>
+<div style="flex:1 1 260px;min-width:240px;height:170px;position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,0.14)">
+<img src="assets/truck.jpg" alt="Ground cargo truck" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,38,0.05),rgba(10,20,38,0.88))"></div>
+<div style="position:absolute;left:18px;right:18px;bottom:16px"><div style="font-size:11px;color:#c9a45c;font-weight:700;letter-spacing:0.12em">GROUND FREIGHT</div><div style="font-size:17px;color:#fff;font-weight:700;margin-top:4px">🚛 Cargo Truck</div></div>
+</div>
+</div>
+
 <template data-sc="if" value="{{searched}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-wrap:wrap;gap:12px">
 <div style="flex:1 1 200px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:16px"><div style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">SHIPMENT STATUS</div><div style="font-size:20px;font-weight:700;color:{{s.statusColor}};margin-top:6px">{{s.status}}</div></div>
@@ -151,24 +169,6 @@ button,input{font-family:inherit}
 </template>
 <div style="font-size:13px;line-height:1.5;color:#475569">{{docNote}}</div>
 </div>
-</div>
-</div>
-
-<div style="display:flex;flex-wrap:nowrap;gap:12px;width:100%;overflow-x:auto;margin-top:8px">
-<div style="flex:1 1 260px;min-width:240px;height:170px;position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,0.14)">
-<img src="assets/air-cargo.jpg" alt="Air freight cargo aircraft" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,38,0.05),rgba(10,20,38,0.88))"></div>
-<div style="position:absolute;left:18px;right:18px;bottom:16px"><div style="font-size:11px;color:#c9a45c;font-weight:700;letter-spacing:0.12em">AIR FREIGHT</div><div style="font-size:17px;color:#fff;font-weight:700;margin-top:4px">✈ Cargo Aircraft</div></div>
-</div>
-<div style="flex:1 1 260px;min-width:240px;height:170px;position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,0.14)">
-<img src="assets/port-night.jpg" alt="Ocean cargo ship at port" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,38,0.05),rgba(10,20,38,0.88))"></div>
-<div style="position:absolute;left:18px;right:18px;bottom:16px"><div style="font-size:11px;color:#c9a45c;font-weight:700;letter-spacing:0.12em">OCEAN FREIGHT</div><div style="font-size:17px;color:#fff;font-weight:700;margin-top:4px">🚢 Cargo Ship</div></div>
-</div>
-<div style="flex:1 1 260px;min-width:240px;height:170px;position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,0.14)">
-<img src="assets/truck.jpg" alt="Ground cargo truck" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,38,0.05),rgba(10,20,38,0.88))"></div>
-<div style="position:absolute;left:18px;right:18px;bottom:16px"><div style="font-size:11px;color:#c9a45c;font-weight:700;letter-spacing:0.12em">GROUND FREIGHT</div><div style="font-size:17px;color:#fff;font-weight:700;margin-top:4px">🚛 Cargo Truck</div></div>
 </div>
 </div>
 
