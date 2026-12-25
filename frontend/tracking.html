@@ -202,38 +202,7 @@ class Component extends DCLogic {
     ];
     const s = ships[st.sel];
     const status = s.status;
-    const loadAlertPrefs = (code) => {
-      let prefs = null;
-      try { prefs = JSON.parse(localStorage.getItem('primeway_alert_preferences') || '{}')[code]; } catch (err) {}
-      return prefs || null;
-    };
-    const applyAlertPrefs = (code) => {
-      const prefs = loadAlertPrefs(code);
-      this.setState(prefs ? {
-        ch: prefs.channels || st.ch,
-        al: prefs.alerts || st.al,
-        alertEmail: prefs.email || '',
-        alertPhone: prefs.phone || '',
-        alertMsg: 'Saved alert preferences loaded.',
-        alertMsgColor: '#86efac'
-      } : {
-        alertEmail: '',
-        alertPhone: '',
-        alertMsg: '',
-        alertMsgColor: '#94a3b8'
-      });
-    };
-    const persistAlertPrefs = (code, channels, alerts, email, phone) => {
-      let prefs = {};
-      try { prefs = JSON.parse(localStorage.getItem('primeway_alert_preferences') || '{}'); } catch (err) {}
-      prefs[code] = { channels, alerts, email, phone };
-      localStorage.setItem('primeway_alert_preferences', JSON.stringify(prefs));
-    };
-    const pick = (i) => () => {
-      const code = ships[i].code;
-      this.setState({ sel: i, q: code, notFound: false, searched: true });
-      applyAlertPrefs(code);
-    };
+    const pick = (i) => () => this.setState({ sel: i, q: ships[i].code, notFound: false, searched: true });
     const point = (t) => s.bez ? (() => { const p0 = [815, 170], c = [650, 330], p1 = [485, 100]; const u = 1 - t; return [u*u*p0[0] + 2*u*t*c[0] + t*t*p1[0], u*u*p0[1] + 2*u*t*c[1] + t*t*p1[1]]; })() : this.pt(s.route.length > 3 || !s.bez ? s.route : s.route, t);
     const cp = point(s.pct);
     let done = '';
@@ -302,44 +271,13 @@ class Component extends DCLogic {
     const chNames = ['Email', 'SMS', 'In-portal'];
     const alNames = ['Shipment is picked up', 'Shipment departs origin', 'Transport mode changes', 'Reaches a port or airport', 'Shipment enters customs', 'Shipment clears customs', 'Arrives at destination facility', 'Goes out for delivery', 'Shipment is delivered', 'Delivery estimate changes'];
     const remain = Math.round(s.km * (1 - s.pct));
-    let notificationEmail = s.code === 'GLX-48210731'
-      ? 'client@northwind.com'
-      : s.code === 'TRK-EYVQ-P4HR-YZPC'
-        ? 'finian9962@gmail.com'
-        : '';
-    let notifications = [];
-    try {
-      const packages = JSON.parse(localStorage.getItem('primeway_packages') || '{}');
-      const history = JSON.parse(localStorage.getItem('primeway_notifications') || '{}');
-      notificationEmail = packages[s.code]?.notificationEmail || notificationEmail;
-      notifications = (history[s.code] || []).slice(-3).reverse();
-    } catch (err) {}
-    const latest = notifications[0];
-    const subject = encodeURIComponent('Shipment update: ' + s.code);
-    const body = encodeURIComponent(
-      'Hello,\n\nYour shipment ' + s.code + ' has been updated.\n\n'
-      + (latest ? 'Status: ' + latest.status + '\nLocation: ' + latest.location + '\nUpdate: ' + latest.date + ' ' + latest.time + '\nNotes: ' + latest.notes : 'Please check the tracking portal for the latest status.')
-      + '\n\nPrimeWay Global Express'
-    );
-    const emailDraft = notificationEmail ? ('mailto:' + notificationEmail + '?subject=' + subject + '&body=' + body) : 'mailto:?subject=' + subject + '&body=' + body;
     return {
       q: st.q, onQ: (e) => this.setState({ q: e.target.value, searched: false, notFound: false }), placeholder: phs[st.method],
       searched: st.searched,
       search: () => {
         const i = find(st.q);
-        if (i >= 0) {
-          const code = ships[i].code;
-          const prefs = loadAlertPrefs(code);
-          this.setState({
-            sel: i, searched: true, notFound: false,
-            ch: prefs?.channels || [true, false, true],
-            al: prefs?.alerts || [true, true, false, true, true, true, true, true, true, true],
-            alertEmail: prefs?.email || (code === 'TRK-EYVQ-P4HR-YZPC' ? 'finian9962@gmail.com' : ''),
-            alertPhone: prefs?.phone || '',
-            alertMsg: prefs ? 'Saved alert preferences loaded.' : '',
-            alertMsgColor: '#86efac'
-          });
-        } else this.setState({ searched: false, notFound: true });
+        if (i >= 0) this.setState({ sel: i, searched: true, notFound: false });
+        else this.setState({ searched: false, notFound: true });
       },
       notFound: st.notFound,
       methods: methodNames.map((n, i) => ({ label: n, on: i === st.method, fg: i === st.method ? '#0a1426' : '#e2e8f0', bg: i === st.method ? '#e2e8f0' : 'transparent', bd: i === st.method ? '#e2e8f0' : '#475569', pick: () => this.setState({ method: i }) })),
@@ -357,48 +295,7 @@ class Component extends DCLogic {
         ['Tracking number', s.code], ['Shipment reference', s.ref], ['Shipment type', s.type], ['Transport mode', s.mode], ['Origin', s.oname], ['Destination', s.dname],
         ['Receiver name', s.recipient || '—'], ['Package count', s.pk], ['Total weight', s.wt], ['Contents', s.dim], ['Service level', s.service], ['Estimated delivery', s.eta], ['Current status', status]
       ].map((r) => ({ k: r[0], v: r[1] })),
-      journey, docs, docNote: st.docNote,
-      channels: chNames.map((n, i) => ({
-        label: n, on: st.ch[i], fg: st.ch[i] ? '#0a1426' : '#e2e8f0', bg: st.ch[i] ? '#e2e8f0' : 'transparent', bd: st.ch[i] ? '#e2e8f0' : '#475569',
-        toggle: () => {
-          const channels = st.ch.map((v, j) => j === i ? !v : v);
-          persistAlertPrefs(s.code, channels, st.al, st.alertEmail, st.alertPhone);
-          this.setState({ ch: channels, alertMsg: 'Alert channel preferences updated.', alertMsgColor: '#86efac' });
-        }
-      })),
-      alerts: alNames.map((n, i) => ({
-        label: n, mark: st.al[i] ? '✓' : '○', on: st.al[i], fg: st.al[i] ? '#ffffff' : '#cbd5e1', bg: st.al[i] ? '#1e3a6e' : 'transparent', bd: st.al[i] ? '#c9a45c' : '#475569',
-        toggle: () => {
-          const alerts = st.al.map((v, j) => j === i ? !v : v);
-          persistAlertPrefs(s.code, st.ch, alerts, st.alertEmail, st.alertPhone);
-          this.setState({ al: alerts, alertMsg: 'Shipment alert preference updated.', alertMsgColor: '#86efac' });
-        }
-      })),
-      alertEmail: st.alertEmail,
-      onAlertEmail: (e) => this.setState({ alertEmail: e.target.value }),
-      alertPhone: st.alertPhone,
-      onAlertPhone: (e) => this.setState({ alertPhone: e.target.value }),
-      alertMsg: st.alertMsg,
-      alertMsgColor: st.alertMsgColor,
-      saveAlerts: () => {
-        if (st.ch[0] && st.alertEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.alertEmail.trim())) {
-          this.setState({ alertMsg: 'Enter a valid alert email address.', alertMsgColor: '#fca5a5' });
-          return;
-        }
-        if (st.ch[1] && st.alertPhone.trim().length < 7) {
-          this.setState({ alertMsg: 'Enter a valid SMS phone number.', alertMsgColor: '#fca5a5' });
-          return;
-        }
-        persistAlertPrefs(s.code, st.ch, st.al, st.alertEmail.trim(), st.alertPhone.trim());
-        let packages = {};
-        try { packages = JSON.parse(localStorage.getItem('primeway_packages') || '{}'); } catch (err) {}
-        packages[s.code] = { ...(packages[s.code] || {}), notificationEmail: st.alertEmail.trim(), phone: st.alertPhone.trim() };
-        localStorage.setItem('primeway_packages', JSON.stringify(packages));
-        this.setState({ alertMsg: 'Shipment alerts saved for ' + s.code + '.', alertMsgColor: '#86efac' });
-      },
-      notificationEmail: notificationEmail || 'No email attached',
-      notifications: notifications,
-      emailDraft
+      journey, docs, docNote: st.docNote
     };
   }
 }
