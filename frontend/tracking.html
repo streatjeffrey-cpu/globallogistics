@@ -7,6 +7,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#0b1220;background:#0a1426}
 a{color:#cbd5e1;text-decoration:none}a:hover{color:#ffffff}
@@ -63,11 +64,20 @@ button,input{font-family:inherit}
 <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
 <div style="flex:2 1 600px;min-width:0;background:#0f1a30;border:1px solid #1e2d4d;border-radius:16px;overflow:hidden">
 <div style="position:relative;width:100%;height:500px;background:#0f1a30">
-<iframe src="{{m.mapUrl}}" title="Shipment location map" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(0.88) hue-rotate(175deg) saturate(0.55) brightness(0.75) contrast(1.12)"></iframe>
+<div id="shipment-map" style="position:absolute;inset:0;width:100%;height:100%;background:#0f1a30"></div>
 <div style="position:absolute;right:18px;bottom:18px;padding:10px 14px;border-radius:8px;background:{{m.statusBg}};color:#ffffff;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.35)">{{m.statusLabel}}</div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:20px;padding:14px 20px;border-top:1px solid #1e2d4d;font-size:13px;color:#cbd5e1">
 <span>● Origin</span><span>◆ Current position</span><span>○ Destination</span><span>{{m.routeNote}}</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:0;padding:18px 20px;border-top:1px solid #1e2d4d;background:#0a1426">
+<template data-sc="for" list="{{carrierSteps}}" as="step" hint-placeholder-count="5">
+<div style="flex:1 1 140px;min-width:120px;padding:0 10px 0 0;display:flex;flex-direction:column;gap:5px;border-right:1px solid #334155">
+<div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:{{step.fg}}">{{step.status}}</div>
+<div style="font-size:13px;font-weight:700;color:#ffffff">{{step.location}}</div>
+<div style="font-size:12px;color:#94a3b8">{{step.detail}}</div>
+</div>
+</template>
 </div>
 </div>
 
@@ -256,6 +266,19 @@ class Component extends DCLogic {
     const chNames = ['Email', 'SMS', 'In-portal'];
     const alNames = ['Shipment is picked up', 'Shipment departs origin', 'Transport mode changes', 'Reaches a port or airport', 'Shipment enters customs', 'Shipment clears customs', 'Arrives at destination facility', 'Goes out for delivery', 'Shipment is delivered', 'Delivery estimate changes'];
     const remain = Math.round(s.km * (1 - s.pct));
+    const carrierSteps = s.code === 'TRK-EYVQ-P4HR-YZPC'
+      ? [
+          { status: 'COMPLETED', location: 'De Soto, TX', detail: 'Origin · Shipper', fg: '#86efac' },
+          { status: 'COMPLETED', location: 'Dallas, TX', detail: 'Processing center', fg: '#86efac' },
+          { status: 'COMPLETED', location: 'Memphis, TN', detail: 'Transit hub', fg: '#86efac' },
+          { status: 'ON HOLD', location: 'Harrisburg, PA', detail: 'Government facility', fg: '#ef4444' },
+          { status: 'PENDING', location: 'Harrisburg, PA', detail: 'Final destination', fg: '#cbd5e1' }
+        ]
+      : [
+          { status: 'ORIGIN', location: s.oname, detail: 'Shipping origin', fg: '#86efac' },
+          { status: 'IN PROCESS', location: s.cur, detail: 'Current carrier position', fg: '#c9a45c' },
+          { status: 'DESTINATION', location: s.dname, detail: 'Final destination', fg: '#cbd5e1' }
+        ];
     return {
       q: st.q, onQ: (e) => this.setState({ q: e.target.value, searched: false, notFound: false }), placeholder: phs[st.method],
       searched: st.searched,
@@ -286,6 +309,7 @@ class Component extends DCLogic {
         { k: 'Distance remaining', v: remain.toLocaleString('en-US') + ' km (est.)' }, { k: 'Estimated arrival', v: s.eta + ' (est.)' },
         { k: 'Last verified update', v: '14 Dec 2026, 14:20 UTC' }, { k: 'Movement status', v: s.status }
       ],
+      carrierSteps,
       modeRows: s.rows.map((r) => ({ k: r[0], v: r[1] })),
       details: [
         ['Tracking number', s.code], ['Shipment reference', s.ref], ['Shipment type', s.type], ['Transport mode', s.mode], ['Origin', s.oname], ['Destination', s.dname],
@@ -297,6 +321,54 @@ class Component extends DCLogic {
 }
 
 DCMount(Component, 'tpl', 'app');
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  let map = null;
+  let markerKey = '';
+  function initMap() {
+    const el = document.getElementById('shipment-map');
+    if (!el || !window.L) return;
+    const code = (document.querySelector('[aria-label="Tracking number"]') || {}).value || '';
+    const key = code.toUpperCase();
+    if (map && markerKey === key) return;
+    if (map) { map.remove(); map = null; }
+    markerKey = key;
+    const points = key === 'TRK-EYVQ-P4HR-YZPC'
+      ? [
+          { name: 'De Soto, TX', detail: 'Origin · Shipper', lat: 32.589, lng: -96.853, color: '#22c55e' },
+          { name: 'Dallas, TX', detail: 'Processing center', lat: 32.7767, lng: -96.7970, color: '#22c55e' },
+          { name: 'Memphis, TN', detail: 'Transit hub', lat: 35.1495, lng: -90.0490, color: '#22c55e' },
+          { name: 'Harrisburg Hold Facility', detail: '4006 Linden St · ON HOLD', lat: 40.2732, lng: -76.8867, color: '#ef4444' },
+          { name: 'Harrisburg, PA', detail: 'Final destination', lat: 40.2637, lng: -76.8800, color: '#cbd5e1' }
+        ]
+      : [
+          { name: 'Shipment route', detail: 'Tracked position', lat: 39.5, lng: -98.5, color: '#c9a45c' }
+        ];
+    map = L.map(el, { zoomControl: true, attributionControl: true }).setView([38.2, -84.0], 5);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    const latlngs = [];
+    points.forEach((p) => {
+      latlngs.push([p.lat, p.lng]);
+      const icon = L.divIcon({
+        className: '',
+        html: '<div style="width:18px;height:18px;border-radius:50%;background:' + p.color + ';border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6)"></div>',
+        iconSize: [18, 18],
+        iconAnchor: [9, 9]
+      });
+      L.marker([p.lat, p.lng], { icon }).addTo(map).bindPopup('<strong>' + p.name + '</strong><br>' + p.detail);
+    });
+    if (latlngs.length > 1) {
+      L.polyline(latlngs, { color: '#ef4444', weight: 4, opacity: 0.9, dashArray: '10 8' }).addTo(map);
+      map.fitBounds(latlngs, { padding: [45, 45] });
+    }
+  }
+  setInterval(initMap, 500);
+})();
 </script>
 </body>
 </html>
