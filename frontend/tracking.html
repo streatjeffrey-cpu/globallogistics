@@ -171,6 +171,7 @@ button,input{font-family:inherit}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
+    this.state = { sel: 0, q: '', method: 0, docNote: '', notFound: false, searched: false };
   }
   pt(poly, t) {
     const n = poly.length - 1;
