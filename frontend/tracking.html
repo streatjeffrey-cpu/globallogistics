@@ -160,32 +160,6 @@ button,input{font-family:inherit}
 </div>
 </div>
 
-<div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:20px">
-<div style="font-size:12px;letter-spacing:0.12em;color:#c9a45c;font-weight:600">SHIPMENT ALERTS</div>
-<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:#cbd5e1"><span>Channels:</span>
-<template data-sc="for" list="{{channels}}" as="c" hint-placeholder-count="3">
-<button onClick="{{c.toggle}}" aria-pressed="{{c.on}}" style="height:38px;padding:0 16px;font-size:13px;font-weight:600;color:{{c.fg}};background:{{c.bg}};border:1px solid {{c.bd}};border-radius:19px;cursor:pointer">{{c.label}}</button>
-</template>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:10px">
-<template data-sc="for" list="{{alerts}}" as="a" hint-placeholder-count="10">
-<button onClick="{{a.toggle}}" aria-pressed="{{a.on}}" style="height:44px;padding:0 16px;font-size:14px;color:{{a.fg}};background:{{a.bg}};border:1px solid {{a.bd}};border-radius:10px;cursor:pointer;text-align:left">{{a.mark}} {{a.label}}</button>
-</template>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:10px">
-<input type="email" aria-label="Shipment alert email" placeholder="Alert email" value="{{alertEmail}}" onInput="{{onAlertEmail}}" style="flex:1 1 220px;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #475569;border-radius:8px;background:#fff;color:#0b1220">
-<input type="tel" aria-label="Shipment alert phone" placeholder="SMS phone number" value="{{alertPhone}}" onInput="{{onAlertPhone}}" style="flex:1 1 220px;height:42px;box-sizing:border-box;padding:0 12px;font-size:14px;border:1px solid #475569;border-radius:8px;background:#fff;color:#0b1220">
-<button onClick="{{saveAlerts}}" style="height:42px;padding:0 18px;font-size:13px;font-weight:700;color:#0a1426;background:#c9a45c;border:0;border-radius:8px;cursor:pointer">SAVE ALERTS</button>
-</div>
-<div style="font-size:13px;color:{{alertMsgColor}}">{{alertMsg}}</div>
-<div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,0.12);padding-top:16px">
-<div style="font-size:14px;color:#e2e8f0">Package email: <strong>{{notificationEmail}}</strong></div>
-<template data-sc="for" list="{{notifications}}" as="n" hint-placeholder-count="3">
-<div style="font-size:13px;color:#cbd5e1">{{n.date}} {{n.time}} — {{n.status}} at {{n.location}}</div>
-</template>
-<a href="{{emailDraft}}" style="align-self:flex-start;height:38px;display:inline-flex;align-items:center;padding:0 16px;font-size:13px;font-weight:600;color:#0a1426;background:#c9a45c;border-radius:8px">OPEN EMAIL UPDATE DRAFT</a>
-</div>
-</div>
 </template>
 
 </div>
@@ -197,7 +171,6 @@ button,input{font-family:inherit}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { sel: 0, q: '', method: 0, docNote: '', ch: [true, false, true], al: [true, true, false, true, true, true, true, true, true, true], alertEmail: '', alertPhone: '', alertMsg: '', alertMsgColor: '#94a3b8', notFound: false, searched: false };
   }
   pt(poly, t) {
     const n = poly.length - 1;
