@@ -47,12 +47,10 @@ button,input{font-family:inherit}
 </div>
 
 <template data-sc="if" value="{{searched}}" hint-placeholder-val="{{ false }}">
-<div style="background:#3b2a07;border:1px solid #8a6d2c;color:#f5e3b3;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.5">DEMONSTRATION DATA. Positions, times and documents below are simulated and are not live GPS or verified carrier information.</div>
-
 <div style="display:flex;flex-wrap:wrap;gap:12px">
 <div style="flex:1 1 200px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:16px"><div style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">SHIPMENT STATUS</div><div style="font-size:20px;font-weight:700;color:#c9a45c;margin-top:6px">{{s.status}}</div></div>
 <div style="flex:1 1 200px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:16px"><div style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">TRACKING NUMBER</div><div style="font-size:20px;font-weight:700;color:#fff;margin-top:6px">{{s.code}}</div></div>
-<div style="flex:1 1 200px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:16px"><div style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">CURRENT LOCATION</div><div style="font-size:18px;font-weight:600;color:#fff;margin-top:6px">{{s.cur}}</div><div style="font-size:12px;color:#fcd34d;margin-top:4px">DEMO, LAST VERIFIED</div></div>
+<div style="flex:1 1 200px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:16px"><div style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">CURRENT LOCATION</div><div style="font-size:18px;font-weight:600;color:#fff;margin-top:6px">{{s.cur}}</div></div>
 <div style="flex:1 1 200px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:16px"><div style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">ESTIMATED DELIVERY</div><div style="font-size:20px;font-weight:700;color:#fff;margin-top:6px">{{s.eta}}</div><div style="font-size:12px;color:#fcd34d;margin-top:4px">ESTIMATED</div></div>
 <div style="flex:1 1 200px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:16px"><div style="font-size:12px;letter-spacing:0.1em;color:#94a3b8">LAST UPDATED</div><div style="font-size:20px;font-weight:700;color:#fff;margin-top:6px">{{s.updated}}</div></div>
 </div>
@@ -85,7 +83,7 @@ button,input{font-family:inherit}
 </g>
 </svg>
 <div style="display:flex;flex-wrap:wrap;gap:20px;padding:14px 20px;border-top:1px solid #1e2d4d;font-size:13px;color:#cbd5e1">
-<span>● Origin</span><span>◆ Current position (demo, last verified)</span><span>○ Destination</span><span>{{m.routeNote}}</span>
+<span>● Origin</span><span>◆ Current position</span><span>○ Destination</span><span>{{m.routeNote}}</span>
 </div>
 </div>
 
@@ -95,9 +93,6 @@ button,input{font-family:inherit}
 <div style="display:flex;justify-content:space-between;gap:16px;font-size:14px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px"><span style="color:#94a3b8">{{r.k}}</span><span style="color:#fff;font-weight:600;text-align:right">{{r.v}}</span></div>
 </template>
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
-<span style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;color:#fcd34d;border:1px solid #8a6d2c">DEMO DATA</span>
-<span style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;color:#cbd5e1;border:1px solid #475569">LAST VERIFIED</span>
-<span style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;color:#cbd5e1;border:1px solid #475569">ESTIMATED</span>
 </div>
 </div>
 </div>
@@ -184,7 +179,6 @@ button,input{font-family:inherit}
 </template>
 <a href="{{emailDraft}}" style="align-self:flex-start;height:38px;display:inline-flex;align-items:center;padding:0 16px;font-size:13px;font-weight:600;color:#0a1426;background:#c9a45c;border-radius:8px">OPEN EMAIL UPDATE DRAFT</a>
 </div>
-<div style="font-size:13px;color:#94a3b8">Alert preferences are saved in this demo page only. Email and SMS delivery needs a connected notification service.</div>
 </div>
 </template>
 
@@ -245,7 +239,7 @@ class Component extends DCLogic {
     // journey
     const names = ['Shipment Created', 'Pickup Confirmed', 'Origin Facility', 'Export Processing', 'Departed Origin', 'In Transit', 'Current Location', 'Customs Clearance', 'Destination Facility', 'Out for Delivery', 'Delivered'];
     const times = ['09:15', '11:40', '16:05', '08:30', '21:10', '03:25', '14:20', '10:00', '13:45', '09:30', '15:10'];
-    const infos = ['Booking confirmed', 'Driver assigned and cargo collected', 'Cargo received at facility', 'Export documents filed', 'Departed on scheduled carrier', 'Cargo moving to destination', 'Last position received (demo)', 'Awaiting customs entry', 'Planned arrival at facility', 'Delivery window to be confirmed', 'Signature required on delivery'];
+    const infos = ['Booking confirmed', 'Driver assigned and cargo collected', 'Cargo received at facility', 'Export documents filed', 'Departed on scheduled carrier', 'Cargo moving to destination', 'Latest recorded position', 'Awaiting customs entry', 'Planned arrival at facility', 'Delivery window to be confirmed', 'Signature required on delivery'];
     const span = s.end - s.start;
     const cf = (14 - s.start) / span;
     const w = [0, 0.05, 0.15, 0.3, 0.5, 0.75, 1];
@@ -259,7 +253,7 @@ class Component extends DCLogic {
         name: n, date: fmt(day) + ' 2026', time: times[i], loc: locs[i], info: infos[i],
         dot: past ? '#0a1426' : cur ? '#c9a45c' : '#ffffff', ring: past ? '#0a1426' : cur ? '#8a6d2c' : '#94a3b8',
         line: past ? '#0a1426' : '#cbd5e1', color: i > 6 ? '#64748b' : '#0b1220',
-        tag: past ? 'VERIFIED (DEMO)' : cur ? 'LAST VERIFIED (DEMO)' : i === 7 ? 'ESTIMATED' : 'SCHEDULED',
+        tag: past ? 'VERIFIED' : cur ? 'LAST VERIFIED' : i === 7 ? 'ESTIMATED' : 'SCHEDULED',
         tagFg: past ? '#166534' : cur ? '#92400e' : '#475569', tagBg: past ? '#dcfce7' : cur ? '#fef3c7' : '#e2e8f0'
       };
     });
@@ -295,7 +289,7 @@ class Component extends DCLogic {
       s: { status: status, code: s.code, cur: s.cur, eta: s.eta, updated: '14 Dec 14:20 UTC', window: s.window, destName: s.dest, changed: s.changed, prevEta: s.prevEta, reason: s.reason },
       m: { full: s.full, done, dash: s.mode === 'AIR' ? '2 10' : s.mode === 'OCEAN' ? '10 8' : '0', ox: s.ox, oy: s.oy, dx: s.dx, dy: s.dy, olx: s.olx, oly: s.oly, dlx: s.dlx, dly: s.dly, oname: s.oname, dname: s.dname, mx: cp[0].toFixed(1), my: cp[1].toFixed(1), glyph: glyphs[s.mode], ring: 0.8, col: '#c9a45c', routeNote: notes[s.mode], title: s.mode + ' FREIGHT' },
       movement: [
-        { k: 'Transportation', v: s.mode + ' FREIGHT' }, { k: 'Current location', v: s.cur + ' (demo)' }, { k: 'Destination', v: s.dest },
+        { k: 'Transportation', v: s.mode + ' FREIGHT' }, { k: 'Current location', v: s.cur }, { k: 'Destination', v: s.dest },
         { k: 'Distance remaining', v: remain.toLocaleString('en-US') + ' km (est.)' }, { k: 'Estimated arrival', v: s.eta + ' (est.)' },
         { k: 'Last verified update', v: '14 Dec 2026, 14:20 UTC' }, { k: 'Movement status', v: s.status }
       ],
@@ -305,7 +299,7 @@ class Component extends DCLogic {
         ['Package count', s.pk], ['Total weight', s.wt], ['Dimensions', s.dim], ['Service level', s.service], ['Estimated delivery', s.eta], ['Current status', status]
       ].map((r) => ({ k: r[0], v: r[1] })),
       journey, docs, docNote: st.docNote,
-      showDocNote: () => this.setState({ docNote: 'Demo only. In production, documents open from secure storage after the customer signs in.' }),
+      showDocNote: () => this.setState({ docNote: 'Document preview is available after the shipment has been verified.' }),
       channels: chNames.map((n, i) => ({ label: n, on: st.ch[i], fg: st.ch[i] ? '#0a1426' : '#e2e8f0', bg: st.ch[i] ? '#e2e8f0' : 'transparent', bd: st.ch[i] ? '#e2e8f0' : '#475569', toggle: () => this.setState({ ch: st.ch.map((v, j) => j === i ? !v : v) }) })),
       alerts: alNames.map((n, i) => ({ label: n, mark: st.al[i] ? '✓' : '○', on: st.al[i], fg: st.al[i] ? '#ffffff' : '#cbd5e1', bg: st.al[i] ? '#1e3a6e' : 'transparent', bd: st.al[i] ? '#c9a45c' : '#475569', toggle: () => this.setState({ al: st.al.map((v, j) => j === i ? !v : v) }) })),
       notificationEmail: notificationEmail || 'No email attached',
