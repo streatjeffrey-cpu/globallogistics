@@ -68,11 +68,11 @@ button,input,select,textarea{font-family:inherit}
 <div style="position:absolute;right:18px;bottom:18px;padding:10px 14px;border-radius:8px;background:#dc2626;color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.35)">TRK-EYVQ-P4HR-YZPC · ON HOLD</div>
 </div>
 <div style="display:flex;flex-wrap:wrap;padding:18px 20px;border-top:1px solid #1e2d4d;background:#0a1426">
-<div style="flex:1 1 140px;padding:0 10px;border-right:1px solid #334155"><div style="font-size:11px;font-weight:700;color:#86efac">COMPLETED</div><div style="font-size:13px;font-weight:700;color:#fff;margin-top:5px">De Soto, TX</div><div style="font-size:12px;color:#94a3b8;margin-top:5px">Origin · Shipper</div></div>
-<div style="flex:1 1 140px;padding:0 10px;border-right:1px solid #334155"><div style="font-size:11px;font-weight:700;color:#86efac">COMPLETED</div><div style="font-size:13px;font-weight:700;color:#fff;margin-top:5px">Dallas, TX</div><div style="font-size:12px;color:#94a3b8;margin-top:5px">Processing center</div></div>
-<div style="flex:1 1 140px;padding:0 10px;border-right:1px solid #334155"><div style="font-size:11px;font-weight:700;color:#86efac">COMPLETED</div><div style="font-size:13px;font-weight:700;color:#fff;margin-top:5px">Memphis, TN</div><div style="font-size:12px;color:#94a3b8;margin-top:5px">Transit hub</div></div>
-<div style="flex:1 1 140px;padding:0 10px;border-right:1px solid #334155"><div style="font-size:11px;font-weight:700;color:#ef4444">ON HOLD</div><div style="font-size:13px;font-weight:700;color:#fff;margin-top:5px">Harrisburg, PA</div><div style="font-size:12px;color:#94a3b8;margin-top:5px">Government facility</div></div>
-<div style="flex:1 1 140px;padding:0 10px"><div style="font-size:11px;font-weight:700;color:#cbd5e1">PENDING</div><div style="font-size:13px;font-weight:700;color:#fff;margin-top:5px">Harrisburg, PA</div><div style="font-size:12px;color:#94a3b8;margin-top:5px">Final destination</div></div>
+<div style="flex:1 1 140px;padding:0 10px;border-right:1px solid #334155"><div style="font-size:18px">🚛</div><div style="font-size:11px;font-weight:700;color:#86efac">COMPLETED</div><div style="font-size:13px;font-weight:700;color:#fff;margin-top:5px">De Soto, TX</div><div style="font-size:12px;color:#94a3b8;margin-top:5px">Origin · Shipper</div></div>
+<div style="flex:1 1 140px;padding:0 10px;border-right:1px solid #334155"><div style="font-size:18px">🚛</div><div style="font-size:11px;font-weight:700;color:#86efac">COMPLETED</div><div style="font-size:13px;font-weight:700;color:#fff;margin-top:5px">Dallas, TX</div><div style="font-size:12px;color:#94a3b8;margin-top:5px">Processing center</div></div>
+<div style="flex:1 1 140px;padding:0 10px;border-right:1px solid #334155"><div style="font-size:18px">🚛</div><div style="font-size:11px;font-weight:700;color:#86efac">COMPLETED</div><div style="font-size:13px;font-weight:700;color:#fff;margin-top:5px">Memphis, TN</div><div style="font-size:12px;color:#94a3b8;margin-top:5px">Transit hub</div></div>
+<div style="flex:1 1 140px;padding:0 10px;border-right:1px solid #334155"><div style="font-size:18px">🚛</div><div style="font-size:11px;font-weight:700;color:#ef4444">ON HOLD</div><div style="font-size:13px;font-weight:700;color:#fff;margin-top:5px">Harrisburg, PA</div><div style="font-size:12px;color:#94a3b8;margin-top:5px">Government facility</div></div>
+<div style="flex:1 1 140px;padding:0 10px"><div style="font-size:18px">🚛</div><div style="font-size:11px;font-weight:700;color:#cbd5e1">PENDING</div><div style="font-size:13px;font-weight:700;color:#fff;margin-top:5px">Harrisburg, PA</div><div style="font-size:12px;color:#94a3b8;margin-top:5px">Final destination</div></div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:20px;padding:12px 20px;border-top:1px solid #1e2d4d;font-size:13px;color:#cbd5e1"><span style="color:#c9a45c">✈ Air</span><span style="color:#7aa2f7">🛳 Ocean</span><span style="color:#86efac">🚛 Ground</span><span>Showing {{shown}} of {{total}} shipments</span></div>
 </div>
@@ -400,11 +400,11 @@ DCMount(Component, 'tpl', 'app');
     const el = document.getElementById('operations-shipment-map');
     if (!el || !window.L || el._leaflet_id) return;
     const points = [
-      { name: 'De Soto, TX', detail: 'Origin · Shipper', lat: 32.589, lng: -96.853, color: '#22c55e' },
-      { name: 'Dallas, TX', detail: 'Processing center', lat: 32.7767, lng: -96.7970, color: '#22c55e' },
-      { name: 'Memphis, TN', detail: 'Transit hub', lat: 35.1495, lng: -90.0490, color: '#22c55e' },
-      { name: 'Harrisburg Hold Facility', detail: '4006 Linden St · ON HOLD', lat: 40.2732, lng: -76.8867, color: '#ef4444' },
-      { name: 'Harrisburg, PA', detail: 'Final destination', lat: 40.2637, lng: -76.8800, color: '#cbd5e1' }
+      { name: 'De Soto, TX', detail: 'Origin · Shipper', lat: 32.589, lng: -96.853, color: '#22c55e', glyph: '🚛' },
+      { name: 'Dallas, TX', detail: 'Processing center', lat: 32.7767, lng: -96.7970, color: '#22c55e', glyph: '🚛' },
+      { name: 'Memphis, TN', detail: 'Transit hub', lat: 35.1495, lng: -90.0490, color: '#22c55e', glyph: '🚛' },
+      { name: 'Harrisburg Hold Facility', detail: '4006 Linden St · ON HOLD', lat: 40.2732, lng: -76.8867, color: '#ef4444', glyph: '🚛' },
+      { name: 'Harrisburg, PA', detail: 'Final destination', lat: 40.2637, lng: -76.8800, color: '#cbd5e1', glyph: '🚛' }
     ];
     const map = L.map(el, { zoomControl: true, attributionControl: true }).setView([36.8, -86.5], 5);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -416,9 +416,9 @@ DCMount(Component, 'tpl', 'app');
       latlngs.push([p.lat, p.lng]);
       const icon = L.divIcon({
         className: '',
-        html: '<div style="width:18px;height:18px;border-radius:50%;background:' + p.color + ';border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6)"></div>',
-        iconSize: [18, 18],
-        iconAnchor: [9, 9]
+        html: '<div style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:' + p.color + ';border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.65);font-size:18px">' + p.glyph + '</div>',
+        iconSize: [34, 34],
+        iconAnchor: [17, 17]
       });
       L.marker([p.lat, p.lng], { icon }).addTo(map).bindPopup('<strong>' + p.name + '</strong><br>' + p.detail);
     });

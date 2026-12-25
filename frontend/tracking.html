@@ -73,6 +73,7 @@ button,input{font-family:inherit}
 <div style="display:flex;flex-wrap:wrap;gap:0;padding:18px 20px;border-top:1px solid #1e2d4d;background:#0a1426">
 <template data-sc="for" list="{{carrierSteps}}" as="step" hint-placeholder-count="5">
 <div style="flex:1 1 140px;min-width:120px;padding:0 10px 0 0;display:flex;flex-direction:column;gap:5px;border-right:1px solid #334155">
+<div style="font-size:18px;line-height:1">{{step.glyph}}</div>
 <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:{{step.fg}}">{{step.status}}</div>
 <div style="font-size:13px;font-weight:700;color:#ffffff">{{step.location}}</div>
 <div style="font-size:12px;color:#94a3b8">{{step.detail}}</div>
@@ -268,16 +269,16 @@ class Component extends DCLogic {
     const remain = Math.round(s.km * (1 - s.pct));
     const carrierSteps = s.code === 'TRK-EYVQ-P4HR-YZPC'
       ? [
-          { status: 'COMPLETED', location: 'De Soto, TX', detail: 'Origin · Shipper', fg: '#86efac' },
-          { status: 'COMPLETED', location: 'Dallas, TX', detail: 'Processing center', fg: '#86efac' },
-          { status: 'COMPLETED', location: 'Memphis, TN', detail: 'Transit hub', fg: '#86efac' },
-          { status: 'ON HOLD', location: 'Harrisburg, PA', detail: 'Government facility', fg: '#ef4444' },
-          { status: 'PENDING', location: 'Harrisburg, PA', detail: 'Final destination', fg: '#cbd5e1' }
+          { status: 'COMPLETED', location: 'De Soto, TX', detail: 'Origin · Shipper', fg: '#86efac', glyph: '🚛' },
+          { status: 'COMPLETED', location: 'Dallas, TX', detail: 'Processing center', fg: '#86efac', glyph: '🚛' },
+          { status: 'COMPLETED', location: 'Memphis, TN', detail: 'Transit hub', fg: '#86efac', glyph: '🚛' },
+          { status: 'ON HOLD', location: 'Harrisburg, PA', detail: 'Government facility', fg: '#ef4444', glyph: '🚛' },
+          { status: 'PENDING', location: 'Harrisburg, PA', detail: 'Final destination', fg: '#cbd5e1', glyph: '🚛' }
         ]
       : [
-          { status: 'ORIGIN', location: s.oname, detail: 'Shipping origin', fg: '#86efac' },
-          { status: 'IN PROCESS', location: s.cur, detail: 'Current carrier position', fg: '#c9a45c' },
-          { status: 'DESTINATION', location: s.dname, detail: 'Final destination', fg: '#cbd5e1' }
+          { status: 'ORIGIN', location: s.oname, detail: 'Shipping origin', fg: '#86efac', glyph: s.mode === 'AIR' ? '✈' : s.mode === 'OCEAN' ? '🚢' : '🚛' },
+          { status: 'IN PROCESS', location: s.cur, detail: 'Current carrier position', fg: '#c9a45c', glyph: s.mode === 'AIR' ? '✈' : s.mode === 'OCEAN' ? '🚢' : '🚛' },
+          { status: 'DESTINATION', location: s.dname, detail: 'Final destination', fg: '#cbd5e1', glyph: s.mode === 'AIR' ? '✈' : s.mode === 'OCEAN' ? '🚢' : '🚛' }
         ];
     return {
       q: st.q, onQ: (e) => this.setState({ q: e.target.value, searched: false, notFound: false }), placeholder: phs[st.method],
@@ -337,14 +338,14 @@ DCMount(Component, 'tpl', 'app');
     markerKey = key;
     const points = key === 'TRK-EYVQ-P4HR-YZPC'
       ? [
-          { name: 'De Soto, TX', detail: 'Origin · Shipper', lat: 32.589, lng: -96.853, color: '#22c55e' },
-          { name: 'Dallas, TX', detail: 'Processing center', lat: 32.7767, lng: -96.7970, color: '#22c55e' },
-          { name: 'Memphis, TN', detail: 'Transit hub', lat: 35.1495, lng: -90.0490, color: '#22c55e' },
-          { name: 'Harrisburg Hold Facility', detail: '4006 Linden St · ON HOLD', lat: 40.2732, lng: -76.8867, color: '#ef4444' },
-          { name: 'Harrisburg, PA', detail: 'Final destination', lat: 40.2637, lng: -76.8800, color: '#cbd5e1' }
+          { name: 'De Soto, TX', detail: 'Origin · Shipper', lat: 32.589, lng: -96.853, color: '#22c55e', glyph: '🚛' },
+          { name: 'Dallas, TX', detail: 'Processing center', lat: 32.7767, lng: -96.7970, color: '#22c55e', glyph: '🚛' },
+          { name: 'Memphis, TN', detail: 'Transit hub', lat: 35.1495, lng: -90.0490, color: '#22c55e', glyph: '🚛' },
+          { name: 'Harrisburg Hold Facility', detail: '4006 Linden St · ON HOLD', lat: 40.2732, lng: -76.8867, color: '#ef4444', glyph: '🚛' },
+          { name: 'Harrisburg, TX', detail: 'Final destination', lat: 40.2637, lng: -76.8800, color: '#cbd5e1', glyph: '🚛' }
         ]
       : [
-          { name: 'Shipment route', detail: 'Tracked position', lat: 39.5, lng: -98.5, color: '#c9a45c' }
+          { name: 'Shipment route', detail: 'Tracked position', lat: 39.5, lng: -98.5, color: '#c9a45c', glyph: key === 'GLX-77305518' ? '🚢' : key === 'GLX-48210731' ? '✈' : '🚛' }
         ];
     map = L.map(el, { zoomControl: true, attributionControl: true }).setView([38.2, -84.0], 5);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -356,9 +357,9 @@ DCMount(Component, 'tpl', 'app');
       latlngs.push([p.lat, p.lng]);
       const icon = L.divIcon({
         className: '',
-        html: '<div style="width:18px;height:18px;border-radius:50%;background:' + p.color + ';border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6)"></div>',
-        iconSize: [18, 18],
-        iconAnchor: [9, 9]
+        html: '<div style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:' + p.color + ';border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.65);font-size:18px">' + p.glyph + '</div>',
+        iconSize: [34, 34],
+        iconAnchor: [17, 17]
       });
       L.marker([p.lat, p.lng], { icon }).addTo(map).bindPopup('<strong>' + p.name + '</strong><br>' + p.detail);
     });
